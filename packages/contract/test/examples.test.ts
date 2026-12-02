@@ -44,6 +44,11 @@ const schemaFor = (file: string): z.ZodTypeAny | null => {
   if (file === 'admin-error-patch-request.json') return ErrorGroupPatchSchema
   if (file === 'admin-problem-patch-request.json') return AdminProblemPatchSchema
   if (file === 'admin-user-patch-request.json') return z.object({ disabled: z.boolean() })
+  if (file === 'assistant-feedback-request.json') return z.object({
+    replyId: z.string().min(1).max(64), helpful: z.boolean(),
+    reason: z.enum(['wrong', 'unclear', 'missing', 'other']).optional(),
+    locale: z.enum(['en', 'ms', 'zh-Hans', 'ar']).optional(),
+  })
   if (file.startsWith('error-')) return ErrorBodySchema
   return null
 }
