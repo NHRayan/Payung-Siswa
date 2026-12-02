@@ -15,7 +15,7 @@ jobs:
       - run: pnpm gen:seed && git diff --exit-code supabase/migrations/0006_seed_reference.sql
       - run: pnpm typecheck
       - run: pnpm test
-      - run: sudo apt-get update && sudo apt-get install -y postgresql postgresql-contrib postgresql-16-pgtap libtap-parser-sourcehandler-pgtap-perl
+      - run: sudo apt-get update && sudo apt-get install -y postgresql postgresql-contrib pgtap libtap-parser-sourcehandler-pgtap-perl
       - run: pnpm db:test
       - run: pnpm build
       - run: pnpm check:secrets
