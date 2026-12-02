@@ -24,7 +24,7 @@ if [ -z "${PGURL:-}" ]; then
   psql "postgresql://postgres@localhost:$PORT/postgres?host=$SOCK" -qc "create database payung_test"
 fi
 
-psql "$PGURL" -v ON_ERROR_STOP=1 -q -f supabase/tests/support/local_stub.sql
+psql "$PGURL" -v ON_ERROR_STOP=1 -q -f supabase/test-support/local_stub.sql
 for f in supabase/migrations/*.sql; do
   echo "migrate $f"
   psql "$PGURL" -v ON_ERROR_STOP=1 -q -f "$f"
