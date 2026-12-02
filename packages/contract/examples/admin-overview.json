@@ -1,0 +1,27 @@
+{
+  "dailyStats": [
+    {
+      "day": "2026-12-01",
+      "signups": 3,
+      "visitors": 42,
+      "checkRuns": 60,
+      "kitOpens": 12,
+      "assistant": 8,
+      "apiP50Ms": 24,
+      "apiP95Ms": 190
+    }
+  ],
+  "users": 128,
+  "openProblems": 4,
+  "openErrorGroups": 2,
+  "lastCron": {
+    "at": "2026-12-01T20:00:00.000Z",
+    "ok": true
+  },
+  "versions": {
+    "contract": "2.5.0",
+    "releaseSha": "dev",
+    "ruleSet": 1,
+    "kit": 1
+  }
+}

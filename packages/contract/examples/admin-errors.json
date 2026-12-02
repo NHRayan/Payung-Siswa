@@ -1,0 +1,15 @@
+[
+  {
+    "fingerprint": "5a4d3f2b1c0e9a8b7c6d5e4f3a2b1c0d9e8f7a6b",
+    "source": "server",
+    "route": "me.update",
+    "message": "Profile not found.",
+    "topFrame": null,
+    "status": "open",
+    "regressed": false,
+    "count": 3,
+    "firstSeen": "2026-12-01T00:00:00.000Z",
+    "lastSeen": "2026-12-01T12:00:00.000Z",
+    "resolvedAt": null
+  }
+]

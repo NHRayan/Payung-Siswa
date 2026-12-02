@@ -1,0 +1,18 @@
+{
+  "data": [
+    {
+      "id": "7c1f3a5e-2b8d-4c6a-9e0f-1a2b3c4d5e60",
+      "email": "student@example.test",
+      "locale": "en",
+      "campus": "kl",
+      "disabled": false,
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "lastSeenAt": "2026-12-01T08:30:00.000Z",
+      "obligationCount": 2,
+      "consentScopes": [
+        "telemetry"
+      ]
+    }
+  ],
+  "nextCursor": null
+}

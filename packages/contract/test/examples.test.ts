@@ -7,6 +7,8 @@ import {
   SearchIndexSchema, KnowledgePackSchema, ProblemRequestSchema, ProblemResponseSchema, ErrorBodySchema,
   AssistantReplyLiteSchema, SyncClaimRequestSchema, SyncClaimResponseSchema, TelemetryBatchSchema, ClientErrorSchema,
   MeProfileSchema, MeUpdateSchema, ConsentsUpsertRequestSchema, ConsentsStateSchema,
+  AdminOverviewSchema, AdminHealthSchema, AdminUserRowSchema, ErrorGroupSchema, AdminProblemSchema,
+  AdminSettingsSchema, AdminSettingsUpdateSchema, ErrorGroupPatchSchema, AdminProblemPatchSchema,
   ERROR_CODES,
 } from '../src'
 import { z } from 'zod'
@@ -32,6 +34,16 @@ const schemaFor = (file: string): z.ZodTypeAny | null => {
   if (file === 'me-update-request.json') return MeUpdateSchema
   if (file === 'consents-request.json') return ConsentsUpsertRequestSchema
   if (file === 'consents-response.json') return ConsentsStateSchema
+  if (file === 'admin-overview.json') return AdminOverviewSchema
+  if (file === 'admin-health.json') return AdminHealthSchema
+  if (file === 'admin-users.json') return z.object({ data: z.array(AdminUserRowSchema), nextCursor: z.string().nullable() })
+  if (file === 'admin-errors.json') return z.array(ErrorGroupSchema)
+  if (file === 'admin-problems.json') return z.array(AdminProblemSchema)
+  if (file === 'admin-settings.json') return AdminSettingsSchema
+  if (file === 'admin-settings-request.json') return AdminSettingsUpdateSchema
+  if (file === 'admin-error-patch-request.json') return ErrorGroupPatchSchema
+  if (file === 'admin-problem-patch-request.json') return AdminProblemPatchSchema
+  if (file === 'admin-user-patch-request.json') return z.object({ disabled: z.boolean() })
   if (file.startsWith('error-')) return ErrorBodySchema
   return null
 }
