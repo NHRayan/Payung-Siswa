@@ -6,6 +6,7 @@ import {
   ConfigSchema, RuleSetSchema, CheckResultSchema, OfficeSchema, HelpTaskSchema, KitSnapshotSchema,
   SearchIndexSchema, KnowledgePackSchema, ProblemRequestSchema, ProblemResponseSchema, ErrorBodySchema,
   AssistantReplyLiteSchema, SyncClaimRequestSchema, SyncClaimResponseSchema, TelemetryBatchSchema, ClientErrorSchema,
+  MeProfileSchema, MeUpdateSchema, ConsentsUpsertRequestSchema, ConsentsStateSchema,
   ERROR_CODES,
 } from '../src'
 import { z } from 'zod'
@@ -27,6 +28,10 @@ const schemaFor = (file: string): z.ZodTypeAny | null => {
   if (file === 'sync-claim-response.json') return SyncClaimResponseSchema
   if (file === 'telemetry-events.json') return TelemetryBatchSchema
   if (file === 'telemetry-error.json') return ClientErrorSchema
+  if (file === 'me.json') return z.object({ profile: MeProfileSchema, consents: ConsentsStateSchema })
+  if (file === 'me-update-request.json') return MeUpdateSchema
+  if (file === 'consents-request.json') return ConsentsUpsertRequestSchema
+  if (file === 'consents-response.json') return ConsentsStateSchema
   if (file.startsWith('error-')) return ErrorBodySchema
   return null
 }

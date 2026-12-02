@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "privacyVersion": "2026-12-01",
+  "scopes": [
+    {
+      "scope": "telemetry",
+      "granted": true
+    },
+    {
+      "scope": "email_reminders",
+      "granted": false
+    }
+  ]
+}

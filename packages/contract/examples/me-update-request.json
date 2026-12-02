@@ -1,0 +1,12 @@
+{
+  "locale": "ms",
+  "shareWithOffice": true,
+  "reminderPrefs": {
+    "email": true,
+    "leadDays": [
+      14,
+      7,
+      3
+    ]
+  }
+}

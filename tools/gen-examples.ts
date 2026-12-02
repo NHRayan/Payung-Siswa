@@ -74,6 +74,22 @@ write('telemetry-events.json', {
 })
 write('telemetry-error.json', { message: 'Cannot read properties of undefined', route: '/check', release: 'dev' })
 
+write('me.json', {
+  profile: {
+    id: '3f9d2b6c-8a41-4e7d-9c2f-5d6e8a1b4c70', email: 'student@example.test', locale: 'en',
+    campus: 'kl', faculty: 'Engineering', programmeLevel: 'undergraduate', intake: '2026-10',
+    shareWithOffice: false, reminderPrefs: { email: true, leadDays: [14, 3] },
+    privacyVersion: '2026-12-01', createdAt: '2026-12-01T00:00:00.000Z', updatedAt: '2026-12-01T00:00:00.000Z',
+  },
+  consents: { privacyVersion: '2026-12-01', scopes: ['telemetry', 'assistant'] },
+})
+write('me-update-request.json', { locale: 'ms', shareWithOffice: true, reminderPrefs: { email: true, leadDays: [14, 7, 3] } })
+write('consents-request.json', {
+  schemaVersion: 1, privacyVersion: '2026-12-01',
+  scopes: [{ scope: 'telemetry', granted: true }, { scope: 'email_reminders', granted: false }],
+})
+write('consents-response.json', { privacyVersion: '2026-12-01', scopes: ['telemetry'] })
+
 const status: Record<string, string> = {}
 for (const c of ERROR_CODES) write(`error-${c}.json`, { error: { code: c, message: `Example ${c} message.`, requestId: 'req_0123456789abcdef', ...(c === 'VALIDATION' ? { details: [{ path: ['message'], message: 'Required' }] } : {}) } })
 console.log('examples written:', readdirSync(out).length, status)
