@@ -125,6 +125,7 @@ interface OutboxRow {
   locale: string
   priority: number
   attempts: number
+  payload?: { body?: string } | null
 }
 
 export interface SendResult {
@@ -136,13 +137,13 @@ export interface SendResult {
 }
 
 /** One email through the Brevo transactional API. Returns the provider id or throws. */
-export async function sendViaBrevo(to: string, subject: string, text: string, html: string, senderName: string): Promise<string> {
+export async function sendViaBrevo(to: string, subject: string, text: string, html: string, senderName: string, headers: Record<string, string> = {}): Promise<string> {
   const key = env().BREVO_API_KEY
   if (!key) throw new Error('BREVO_API_KEY not set')
   const res = await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',
     headers: { 'api-key': key, 'content-type': 'application/json' },
-    body: JSON.stringify({ sender: { name: senderName, email: 'noreply@payungsiswa.app' }, to: [{ email: to }], subject, textContent: text, htmlContent: html }),
+    body: JSON.stringify({ sender: { name: senderName, email: 'noreply@payungsiswa.app' }, to: [{ email: to }], subject, textContent: text, htmlContent: html, headers }),
     signal: AbortSignal.timeout(8000),
   })
   if (!res.ok) throw new Error(`brevo ${res.status}`)
@@ -159,7 +160,7 @@ export async function sendOutbox(db: Sql, budget: number, opts: SendAllOptions =
   const send = opts.fetchImpl ?? sendViaBrevo
   const now = new Date(opts.nowMs ?? Date.now())
   const rows = await db<OutboxRow[]>`
-    select id, user_id, to_email, template, locale, priority, attempts
+    select id, user_id, to_email, template, locale, priority, attempts, payload
     from public.email_outbox
     where status = 'queued' and attempts < 3 and next_attempt_at <= now()
     order by priority, next_attempt_at
@@ -184,9 +185,17 @@ export async function sendOutbox(db: Sql, budget: number, opts: SendAllOptions =
       // The unsubscribe link is per user; the signed token is only good for this scope and 30 days.
       const unsubToken = row.user_id ? signUnsubscribe(row.user_id, 'email_reminders', now.getTime()) : null
       const unsubUrl = row.user_id ? `${env().SITE_URL}/api/v1/me/unsubscribe?u=${row.user_id}&t=${unsubToken}` : null
-      const text = t.text.replace(/\{unsubscribe\}/g, unsubUrl ?? '')
-      const html = t.html.replace(/\{unsubscribe\}/g, unsubUrl ?? '')
-      const providerId = await send(row.to_email, t.subject, text, html, 'Payung Siswa')
+      // The owner digest carries its alert lines in the outbox payload.
+      const body = row.payload?.body ?? ''
+      let text = t.text.replace(/\{unsubscribe\}/g, unsubUrl ?? '')
+      let html = t.html.replace(/\{unsubscribe\}/g, unsubUrl ?? '')
+      if (body) {
+        text = text.replace(/\{body\}/g, body)
+        html = html.replace(/\{body\}/g, body)
+      }
+      // List-Unsubscribe lets mail clients offer the one-click unsubscribe Gmail and others show.
+      const extraHeaders: Record<string, string> = unsubUrl ? { 'List-Unsubscribe': `<${unsubUrl}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } : {}
+      const providerId = await send(row.to_email, t.subject, text, html, 'Payung Siswa', extraHeaders)
       await db`update public.email_outbox set status = 'sent', sent_at = now(), provider_id = ${providerId} where id = ${row.id}`
       results.push({ id: row.id, ok: true, status: 'sent', attempts: row.attempts + 1 })
     } catch (e) {
