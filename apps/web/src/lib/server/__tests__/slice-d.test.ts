@@ -92,7 +92,8 @@ describe('sendOutbox', () => {
     const send = vi.fn(async () => 'brevo-id-1')
     const out = await sendOutbox(asSql(db), 250, { fetchImpl: send as never })
     expect(out).toEqual([{ id: 'ob-1', ok: true, status: 'sent', attempts: 1 }])
-    expect(send).toHaveBeenCalledWith('a@example.test', expect.any(String), expect.stringContaining('https://payung.example/api/v1/me/unsubscribe'), expect.any(String), 'Payung Siswa')
+    expect(send).toHaveBeenCalledWith('a@example.test', expect.any(String), expect.stringContaining('https://payung.example/api/v1/me/unsubscribe'), expect.any(String), 'Payung Siswa',
+      expect.objectContaining({ 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' }))
     expect(db.calls.some((t) => t.includes("set status = 'sent'"))).toBe(true)
   })
   it('skips a suppressed address', async () => {

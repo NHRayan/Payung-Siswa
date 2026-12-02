@@ -19,6 +19,7 @@ const Schema = z.object({
   AI_BASE_URL: z.string().optional(),
   AI_MODEL: z.string().optional(),
   ASSISTANT_DAILY_CAP: z.string().default('200'),
+  OWNER_EMAIL: z.string().email().optional(),
 })
 export type Env = z.infer<typeof Schema>
 

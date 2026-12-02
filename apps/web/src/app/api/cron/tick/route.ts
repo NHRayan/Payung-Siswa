@@ -6,6 +6,7 @@ import { CORE_STEPS, runAllSteps, stepContext, type JobStep, type StepOutcome } 
 import { checkKitLinks } from '@/lib/server/link-health'
 import { generateReminders, queueDueReminders } from '@/lib/server/reminders'
 import { sendOutbox } from '@/lib/server/email'
+import { collectDigest, decideDigest } from '@/lib/server/digest'
 import { getRuleSet } from '@/lib/server/repo'
 import { getSettings } from '@/lib/server/settings'
 import { env } from '@/lib/server/env'
@@ -53,6 +54,24 @@ const ALL_STEPS: readonly JobStep[] = [
       const results = await sendOutbox(ctx.db, budget)
       const failed = results.filter((r) => !r.ok).length
       if (failed > 0) throw new Error(`outbox: ${failed} failed send(s)`)
+    },
+  },
+  {
+    name: 'owner_digest',
+    cadence: 'daily',
+    run: async (ctx) => {
+      const owner = env().OWNER_EMAIL
+      if (!owner) return // no owner configured: the digest is off, not failing
+      const [sent] = await ctx.db<{ n: number }[]>`
+        select count(*)::int as n from public.email_outbox
+        where template = 'owner_digest' and sent_at::date = current_date`
+      const q = await collectDigest(ctx.db, ctx.nowMs)
+      const decision = decideDigest(q, (sent?.n ?? 0) > 0)
+      if (!decision.shouldSend) return
+      // The digest is priority 2 (support-level), never blocking reminder sends.
+      // Alert lines ride in payload; the sender substitutes them into {body}.
+      await ctx.db`insert into public.email_outbox (to_email, template, locale, priority, payload)
+        values (${owner}, 'owner_digest', 'en', 2, ${ctx.db.json({ body: decision.body } as never)})`
     },
   },
   {
