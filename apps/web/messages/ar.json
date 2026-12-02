@@ -1,0 +1,409 @@
+{
+  "nav": {
+    "check": "تحقق",
+    "plan": "خطتي",
+    "help": "مساعدة",
+    "me": "أنا",
+    "dates": "التواريخ",
+    "settings": "الإعدادات",
+    "skip": "تخطَّ إلى المحتوى",
+    "back": "رجوع",
+    "rules": "القواعد"
+  },
+  "header": {
+    "askNhr": "اسأل NHR",
+    "offline": "دون اتصال",
+    "offlineFull": "دون اتصال — النتائج من هاتفك",
+    "demoClock": "ساعة العرض: {date}",
+    "offlineSheetTitle": "Offline mode",
+    "offlineSheet1": "The rules and the checker are stored on your phone.",
+    "offlineSheet2": "Everything except maps and sharing works without internet.",
+    "offlineSheet3": "New rule versions arrive when you reconnect.",
+    "locale": "Language"
+  },
+  "common": {
+    "loading": "جارٍ العمل…",
+    "retry": "حاول مجددًا",
+    "cancel": "إلغاء",
+    "close": "إغلاق",
+    "share": "مشاركة",
+    "copy": "نسخ",
+    "copied": "تم النسخ",
+    "more": "المزيد",
+    "done": "تم",
+    "undo": "تراجع",
+    "view": "عرض",
+    "save": "حفظ الاختيارات",
+    "delete": "حذف",
+    "needsInternet": "يحتاج اتصالًا",
+    "offlineWorks": "يعمل دون اتصال",
+    "verified": "مُتحقق",
+    "needsVerification": "بحاجة إلى تحقق",
+    "draft": "مسودة",
+    "checkedRuleSet": "القواعد v{version} · تم التحقق {date}",
+    "disclaimer": "أداة تخطيط، وليست مشورة رسمية",
+    "lastVerified": "آخر تحقق: {date}",
+    "notYetVerified": "آخر تحقق: ليس بعد",
+    "notBuiltYet": "لم يُبنَ بعد",
+    "environmentStaging": "STAGING"
+  },
+  "landing": {
+    "tagline": "كن مستعدًا قبل المطر.",
+    "promise1": "اعرف دور من.",
+    "promise2": "اعرف موعد التقديم.",
+    "cta": "تحقق من تاريخي",
+    "noSignup": "بدون تسجيل. يعمل دون اتصال.",
+    "howWorks": "كيف يعمل",
+    "how1": "أضف تاريخ انتهاء صلاحيتك.",
+    "how2": "نتحقق من القواعد ونعرض الدليل.",
+    "how3": "تقدّم في الوقت المناسب.",
+    "footer": "لطلاب UTM كوالالمبور · غير رسمي"
+  },
+  "check": {
+    "title": "تحقق من تاريخك",
+    "whatExpires": "ما الذي تنتهي صلاحيته؟",
+    "whenExpires": "متى تنتهي صلاحيته؟",
+    "dateLabel": "تاريخ الانتهاء",
+    "checkButton": "تحقق",
+    "privacyNote": "لا نطلب رقم جواز سفرك أبدًا. تاريخ الانتهاء فقط يبقى على هاتفك.",
+    "pastDate": "هذا التاريخ مضى — ستُظهر النتيجة ما يجب فعله",
+    "invalidDate": "أدخل تاريخًا حقيقيًا، مثل 2027-03-15",
+    "typeRequired": "اختر أولًا ما ينتهي",
+    "obligation": {
+      "student_pass": "تصريح الطالب",
+      "passport": "جواز السفر",
+      "insurance": "التأمين",
+      "ikad": "بطاقة i-Kad",
+      "medical_checkup": "الفحص الطبي"
+    },
+    "checkedAt": "تم التحقق اليوم في {time} · بتوقيت كوالالمبور",
+    "whereDate": "أين أجد هذا التاريخ؟",
+    "askAboutResult": "اسأل NHR عن هذه النتيجة",
+    "skeletonTitle": "جارٍ التحقق من القواعد",
+    "retryTitle": "حدث خلل",
+    "retryBody": "تعذّر التحقق من القواعد على هاتفك.",
+    "whereDateBody": "The expiry date is printed on the document itself, not in any app. On the student pass and i-Kad it is the last line of validity. On a passport it is the date of expiry field. On your insurance certificate it is under coverage period.",
+    "simulate": "What if I apply on …",
+    "simulateTitle": "Try another apply date",
+    "simulateHint": "Move the date to see how the fine changes.",
+    "simulateApplyOn": "If you apply on {date}",
+    "simulatorReset": "Back to today"
+  },
+  "result": {
+    "applyBy": "قدّم قبل",
+    "daysBefore": "{days} يومًا قبل انتهاء {type} في {expiry}",
+    "noFinePassed": "مرّ تاريخ عدم الغرامة",
+    "bandRow": {
+      "none": "لا غرامة مدرجة",
+      "w5_7": "غرامة RM{amount} الآن",
+      "w2_4": "غرامة RM{amount} الآن",
+      "w0_2": "RM{amount} + تسوية RM{compound}",
+      "expired": "انتهت صلاحية هذا التصريح",
+      "cannot_renew": "لا يمكن تجديده",
+      "gap": "لا شريحة تغطي هذا التاريخ",
+      "overlap": "شريحتان تطابقان هذا التاريخ"
+    },
+    "totalMayPay": "المجموع الذي قد تدفعه: {total}",
+    "applyNow": "قدّم الآن — ماذا تحضر",
+    "applyNowShort": "قدّم الآن — الخطوات",
+    "contactOffice": "تواصل مع المكتب",
+    "whyThisDate": "لماذا هذا التاريخ؟ {count} حقائق",
+    "nextBand": "Next band: {date} (RM{amount})",
+    "missedWindow": "Applying before {date} keeps it at RM{amount}. After that: {total}.",
+    "bandLadder": {
+      "title": "The fine ladder",
+      "days": "Days before expiry",
+      "fine": "Fine",
+      "total": "Total",
+      "noFine": "No fine",
+      "current": "Today"
+    },
+    "passport": {
+      "ok": "Your passport has {months} months of validity",
+      "warn": "Less than {months} months remain on your passport",
+      "expired": "Your passport has expired"
+    },
+    "insurance": {
+      "not_yet": "The renewal window has not opened",
+      "open": "The renewal window is open",
+      "urgent": "The renewal window closes soon",
+      "expired": "This has expired"
+    },
+    "medical": {
+      "ok": "No timing rule is confirmed yet",
+      "expired": "This has expired"
+    }
+  },
+  "verify": {
+    "title": "لا يمكننا تحديد الغرامة المطبقة اليوم",
+    "whatWeKnow": "ما نعرفه",
+    "whatToDo": "ما يجب فعله الآن",
+    "askUtm": "اسأل UTM الدولية",
+    "copyMessage": "نسخ الرسالة",
+    "whatsapp": "واتساب",
+    "adviceGap": "قدّم الآن. لن تُفرض غرامة أعلى على طلبٍ يُقدَّم اليوم بسبب الانتظار.",
+    "message": "مرحبًا. ينتهي تصريح الطالب الخاص بي في {expiry}. قيل لي إن مبلغ الغرامة لتاريخ تجديدي منشور بشكل غير متسق. هل يمكنكم تأكيد المبلغ المطبق؟ شكرًا لكم.",
+    "conflict": {
+      "GAP": "UTM's pages disagree for {days} days before expiry.",
+      "OVERLAP": "UTM's pages disagree for {days} days before expiry.",
+      "default": "The sources disagree for {days} days before expiry."
+    },
+    "adviceDefault": "Apply now, then confirm the amount with the office."
+  },
+  "plan": {
+    "title": "خطتك",
+    "today": "اليوم · {date}، كوالالمبور",
+    "markDone": "وضع علامة تم",
+    "safeToWait": "من الآمن الانتظار في الباقي",
+    "nextApplyBy": "التالي: موعد التقديم لديك هو {date} — بعد {days} يومًا.",
+    "startPlan": "ابدأ خطتك",
+    "datesTab": "التواريخ",
+    "roadmapTab": "الخطوات",
+    "safeToWaitBody": "Your next action is more than 14 days away.",
+    "startPlanBody": "A nine-step renewal plan on this phone.",
+    "step": {
+      "gather_documents": "Gather your documents",
+      "pay_fees": "Pay the fees",
+      "submit_application": "Submit the application",
+      "emgs_processing": "EMGS processing",
+      "passport_hand_in": "Passport hand-in",
+      "passport_returned": "Passport returned",
+      "immigration_stamp": "Immigration stamp",
+      "collect_pass": "Collect the new pass",
+      "update_records": "Update your records"
+    },
+    "owner": {
+      "S": "Student",
+      "U": "UTM",
+      "E": "EMGS",
+      "I": "Immigration"
+    },
+    "deadline": "By {date}",
+    "markDoneStep": "Mark done",
+    "undoStep": "Undo",
+    "askAboutStep": "Ask NHR about this step",
+    "emgsProgress": "EMGS progress",
+    "handinWidget": "50% {reached1} · 90% {reached2} · the office confirms which applies",
+    "handinReached": "reached",
+    "handinNotReached": "not yet",
+    "dwellWarning": "Past its deadline — the office can help reschedule.",
+    "addDate": "Add a date",
+    "capNotice": "You are near the 20-date limit. Dates you no longer need can be removed in Me.",
+    "journeyFor": "For your {type} expiring {expiry}",
+    "ownerExplainer": "{owner} handles this step with you"
+  },
+  "help": {
+    "title": "مساعدة",
+    "searchPlaceholder": "ابحث في الأدلة والمكاتب والقواعد",
+    "searchNoResults": "لا نتائج. جرّب «غرامة» أو «جواز». أو اسأل NHR.",
+    "tasksTitle": "What do you need to do?",
+    "searchGroups": {
+      "kit": "Kit",
+      "guide_step": "Guide steps",
+      "office": "Offices",
+      "rule": "Rules",
+      "faq": "FAQ",
+      "task": "Tasks"
+    },
+    "contact": {
+      "title": "Contact us",
+      "type": "What is this about?",
+      "types": {
+        "wrong_info": "Wrong information",
+        "confusing": "Something is confusing",
+        "idea": "An idea",
+        "contact": "I need to contact you"
+      },
+      "message": "Your message",
+      "messagePlaceholder": "Tell us what you found. No passport numbers.",
+      "counter": "{used} of {max} characters",
+      "email": "Email (optional)",
+      "replyRequested": "I would like a reply",
+      "quotable": "You may quote me",
+      "submit": "Send",
+      "sent": "Sent. We read everything.",
+      "rateLimited": "Too many messages this hour. Try again later.",
+      "validation": "Check the message and try again."
+    },
+    "emergency": {
+      "title": "If it can't wait",
+      "health": "Health & counselling",
+      "security": "Campus security"
+    },
+    "hours": "Hours to be confirmed",
+    "openMaps": "Open in Maps",
+    "call": "Call",
+    "email2": "Email"
+  },
+  "kit": {
+    "title": "حقيبة الطالب",
+    "categories": {
+      "student_pass": "Student pass",
+      "documents": "Documents",
+      "academic": "Academic",
+      "university": "University"
+    },
+    "stepsDone": "{done} of {total} done",
+    "addToCalendar": "Add to calendar",
+    "added": "Added. Check your calendar app.",
+    "open": "Open"
+  },
+  "rules": {
+    "title": "القواعد التي نتحقق منها",
+    "checked": "checked {date}",
+    "conflictsTitle": "Open conflicts",
+    "conflictIntro": "Why we can't tell you which fine applies",
+    "source": "Source",
+    "affected": "Affects"
+  },
+  "nhr": {
+    "title": "NHR",
+    "disclosure": "NHR مساعد ذكي. يجيب من مصادر مُتحققة وقد يخطئ.",
+    "inputPlaceholder": "اسأل أي شيء عن تجديدك",
+    "send": "إرسال",
+    "you": "أنت",
+    "nhrLabel": "NHR",
+    "sources": "المصادر:",
+    "tryTitle": "جرّب:",
+    "needsVerificationLabel": "بحاجة إلى تحقق",
+    "clearConfirmBody": "يؤدي هذا إلى إزالة المحادثة من هذا الهاتف.",
+    "clearConfirmTitle": "إفراغ المحادثة؟",
+    "clear": "إفراغ المحادثة",
+    "prompts": {
+      "when": "When must I apply?",
+      "fine": "What is the fine?",
+      "passport": "When do I hand in my passport?"
+    },
+    "notSure": "NHR is not sure. These may help:",
+    "contactOffice": "Contact the office",
+    "searchGuides": "Search guides",
+    "guideOption": "Guide: step by step",
+    "officeOption": "Where is the office",
+    "thinking": "Thinking"
+  },
+  "account": {
+    "signIn": "تسجيل الدخول",
+    "signInTitle": "Sign in to Payung",
+    "email": "Email",
+    "sendLink": "Continue with email",
+    "sentLink": "Check your email for the link.",
+    "signedOutTitle": "No account needed",
+    "signedOutBody": "Everything works without an account. Signing in only keeps your dates on more than one device.",
+    "claimTitle": "Add your dates?",
+    "claimBody": "You have {count} dates on this phone. Add them to your account?",
+    "claimAdd": "Add them",
+    "claimKeep": "Keep them on this phone",
+    "claimResult": "Added {added}, kept {kept}",
+    "download": "Download my data",
+    "downloaded": "Download started",
+    "deleteTitle": "Delete my account",
+    "deleteWarning": "This removes your dates from our servers. It cannot be undone.",
+    "deleteTyped": "Type DELETE to confirm",
+    "deleteConfirm": "Delete my account",
+    "deleted": "Your data is gone from our servers",
+    "deletedBody": "Everything still works on this phone.",
+    "signOut": "Sign out",
+    "signedInAs": "Signed in as {email}",
+    "storageLocal": "Dates stored on this phone",
+    "storageRemote": "Dates synced to your account"
+  },
+  "privacy": {
+    "title": "الخصوصية",
+    "storedTitle": "What is stored",
+    "storedBody": "Dates you add, on your phone by default. Synced only if you sign in.",
+    "neverTitle": "What is never stored",
+    "neverBody": "Passport numbers, names you did not type, or anything personal in a link.",
+    "telemetryTitle": "Telemetry",
+    "telemetryBody": "Opt-in, anonymous counts. A 'days bucket' means we know 30–60 days remained, not your date.",
+    "thirdPartyTitle": "Third parties",
+    "thirdPartyBody": "NHR answers from checked sources. Unverified facts are labelled.",
+    "linksTitle": "Your data",
+    "version": "Version {version}"
+  },
+  "settings": {
+    "title": "الإعدادات",
+    "language": "Language",
+    "demoClock": "Demo clock",
+    "demoClockBody": "Freeze the clock for demonstrations.",
+    "clearData": "Clear local data",
+    "clearWarning": "This removes dates, progress and choices from this phone.",
+    "clearTyped": "Type DELETE to confirm",
+    "about": "About",
+    "rulesVersion": "Rules version",
+    "contractVersion": "Contract version",
+    "releaseSha": "Release",
+    "copySha": "Copy"
+  },
+  "errors": {
+    "NETWORK": "لا يوجد اتصال. بياناتك على الهاتف بأمان.",
+    "VALIDATION": "That did not look right. Check the fields and try again.",
+    "RATE_LIMITED": "Too many requests. Wait a moment and try again.",
+    "UNAUTHENTICATED": "Please sign in again.",
+    "FORBIDDEN": "You do not have access to that.",
+    "NOT_FOUND": "We could not find that.",
+    "MAINTENANCE": "Payung is being updated. Try again shortly.",
+    "ACCOUNTS_REQUIRED": "Accounts are required right now.",
+    "PAYLOAD_TOO_LARGE": "That was too large.",
+    "INTERNAL": "Something went wrong on our side."
+  },
+  "proof": {
+    "title": "Why this date?",
+    "facts": "{count} facts",
+    "fact": "Fact",
+    "rule": "Rule",
+    "source": "Source",
+    "rows": {
+      "days_before_expiry": "{d} days before expiry",
+      "apply_by": "{days} days before expiry on {expiry}",
+      "fine_window": "Fine band {band}: RM{fine}",
+      "compound": "Compound RM{min}–{max}",
+      "gap": "No published band covers {d} days",
+      "overlap": "Two published bands cover {d} days",
+      "expired": "Expired {d} days ago",
+      "cannot_renew": "More than {limit} days past expiry",
+      "passport_months": "{months} months of validity, warn below {warnBelow}",
+      "renewal_window": "Renewal window {fromDays} to {toDays} days before expiry"
+    },
+    "checkedAt": "Checked {date}"
+  },
+  "consent": {
+    "title": "Choices for this phone",
+    "analytics": "Help improve",
+    "analyticsBody": "Anonymous counts of which screens help. No dates, no text.",
+    "reminders": "Receive reminders",
+    "remindersBody": "A nudge before your apply-by date.",
+    "assistantContext": "Show my conversation to NHR",
+    "assistantContextBody": "Lets NHR use this phone's check results to answer.",
+    "save": "Save choices"
+  },
+  "offline": {
+    "banner": "Offline — results from your phone",
+    "sheetTitle": "Offline mode"
+  },
+  "share": {
+    "title": "Share",
+    "copyLink": "Copy link",
+    "whatsapp": "WhatsApp",
+    "qr": "QR code",
+    "saveImage": "Save image",
+    "message": "My apply-by date is {date}. Checked with Payung.",
+    "qrTooLong": "هذا الرابط طويل جدًا لرمز QR. انسخه بدلاً من ذلك."
+  },
+  "calendar": {
+    "summary": "Apply by: {type} renewal",
+    "description": "Payung reminder: apply for the {type} renewal at least 50 days before {expiry}. Planning aid, not official advice.",
+    "alarm7": "7 days before",
+    "alarm1": "1 day before"
+  },
+  "pwa": {
+    "updateReady": "إصدار جديد جاهز — إعادة تحميل",
+    "reload": "إعادة تحميل",
+    "installHint": "ثبّت Payung على هذا الهاتف للاستخدام دون اتصال.",
+    "dismiss": "ليس الآن"
+  },
+  "notFound": {
+    "title": "لم نجد تلك الصفحة",
+    "body": "قد يكون الرابط قديمًا. كل شيء آخر يعمل.",
+    "cta": "تحقق من تاريخي"
+  }
+}
