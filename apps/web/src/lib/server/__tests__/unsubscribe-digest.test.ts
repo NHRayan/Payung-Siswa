@@ -21,8 +21,8 @@ const stubDb = Object.assign(
     values.push(...vals)
     const text = strings.join('$?')
     if (profileExists && text.includes('from public.profiles where id')) {
-      if (text.includes('select email')) return [{ email: 'a@example.test' }]
-      return [{ id: USER }]
+      // One merged query returns id and email together.
+      return [{ id: USER, email: 'a@example.test' }]
     }
     return []
   },
