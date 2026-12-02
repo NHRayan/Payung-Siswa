@@ -3,5 +3,7 @@ packages:
   - "apps/*"
 allowBuilds:
   esbuild: true
+  "@swc/core": true
+  "@parcel/watcher": true
 overrides:
   vite: 8.4.0

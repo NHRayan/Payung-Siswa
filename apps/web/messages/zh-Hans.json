@@ -1,0 +1,409 @@
+{
+  "nav": {
+    "check": "查询",
+    "plan": "计划",
+    "help": "帮助",
+    "me": "我的",
+    "dates": "日期",
+    "settings": "设置",
+    "skip": "跳到正文",
+    "back": "返回",
+    "rules": "规则"
+  },
+  "header": {
+    "askNhr": "问 NHR",
+    "offline": "离线",
+    "offlineFull": "离线 — 结果来自你的手机",
+    "demoClock": "演示时钟：{date}",
+    "offlineSheetTitle": "Offline mode",
+    "offlineSheet1": "The rules and the checker are stored on your phone.",
+    "offlineSheet2": "Everything except maps and sharing works without internet.",
+    "offlineSheet3": "New rule versions arrive when you reconnect.",
+    "locale": "Language"
+  },
+  "common": {
+    "loading": "处理中…",
+    "retry": "重试",
+    "cancel": "取消",
+    "close": "关闭",
+    "share": "分享",
+    "copy": "复制",
+    "copied": "已复制",
+    "more": "更多",
+    "done": "完成",
+    "undo": "撤销",
+    "view": "查看",
+    "save": "保存选择",
+    "delete": "删除",
+    "needsInternet": "需要网络",
+    "offlineWorks": "离线可用",
+    "verified": "已核实",
+    "needsVerification": "待核实",
+    "draft": "草稿",
+    "checkedRuleSet": "规则 v{version} · 查于 {date}",
+    "disclaimer": "规划辅助工具，非官方建议",
+    "lastVerified": "上次核实：{date}",
+    "notYetVerified": "上次核实：尚未",
+    "notBuiltYet": "尚未构建",
+    "environmentStaging": "STAGING"
+  },
+  "landing": {
+    "tagline": "未雨绸缪。",
+    "promise1": "知道该谁负责。",
+    "promise2": "知道申请截止日期。",
+    "cta": "查询我的日期",
+    "noSignup": "无需注册。离线可用。",
+    "howWorks": "如何使用",
+    "how1": "输入你的到期日。",
+    "how2": "我们核对规则并展示依据。",
+    "how3": "你按时申请。",
+    "footer": "为 UTM KL 学生制作 · 非官方"
+  },
+  "check": {
+    "title": "查询你的日期",
+    "whatExpires": "什么到期？",
+    "whenExpires": "什么时候到期？",
+    "dateLabel": "到期日",
+    "checkButton": "查询",
+    "privacyNote": "我们绝不会询问你的护照号。只有到期日保存在你的手机上。",
+    "pastDate": "该日期已过 — 结果会告诉你该怎么做",
+    "invalidDate": "请输入真实日期，例如 2027-03-15",
+    "typeRequired": "请先选择到期项目",
+    "obligation": {
+      "student_pass": "学生准证",
+      "passport": "护照",
+      "insurance": "保险",
+      "ikad": "i-Kad",
+      "medical_checkup": "体检"
+    },
+    "checkedAt": "今日 {time} 查询 · 吉隆坡时间",
+    "whereDate": "在哪里找到这个日期？",
+    "askAboutResult": "就此结果问 NHR",
+    "skeletonTitle": "正在核对规则",
+    "retryTitle": "出了点问题",
+    "retryBody": "无法在你的手机上核对规则。",
+    "whereDateBody": "The expiry date is printed on the document itself, not in any app. On the student pass and i-Kad it is the last line of validity. On a passport it is the date of expiry field. On your insurance certificate it is under coverage period.",
+    "simulate": "What if I apply on …",
+    "simulateTitle": "Try another apply date",
+    "simulateHint": "Move the date to see how the fine changes.",
+    "simulateApplyOn": "If you apply on {date}",
+    "simulatorReset": "Back to today"
+  },
+  "result": {
+    "applyBy": "申请截止",
+    "daysBefore": "{days} 天后你的{type}于 {expiry} 到期",
+    "noFinePassed": "免罚款日期已过",
+    "bandRow": {
+      "none": "未列出罚款",
+      "w5_7": "现罚款 RM{amount}",
+      "w2_4": "现罚款 RM{amount}",
+      "w0_2": "RM{amount} + 罚金 RM{compound}",
+      "expired": "该准证已过期",
+      "cannot_renew": "无法续签",
+      "gap": "没有档位覆盖该日期",
+      "overlap": "两个档位同时匹配该日期"
+    },
+    "totalMayPay": "你可能需付总额：{total}",
+    "applyNow": "立即申请 — 需带材料",
+    "applyNowShort": "立即申请 — 步骤",
+    "contactOffice": "联系办公室",
+    "whyThisDate": "为什么是这个日期？{count} 条依据",
+    "nextBand": "Next band: {date} (RM{amount})",
+    "missedWindow": "Applying before {date} keeps it at RM{amount}. After that: {total}.",
+    "bandLadder": {
+      "title": "The fine ladder",
+      "days": "Days before expiry",
+      "fine": "Fine",
+      "total": "Total",
+      "noFine": "No fine",
+      "current": "Today"
+    },
+    "passport": {
+      "ok": "Your passport has {months} months of validity",
+      "warn": "Less than {months} months remain on your passport",
+      "expired": "Your passport has expired"
+    },
+    "insurance": {
+      "not_yet": "The renewal window has not opened",
+      "open": "The renewal window is open",
+      "urgent": "The renewal window closes soon",
+      "expired": "This has expired"
+    },
+    "medical": {
+      "ok": "No timing rule is confirmed yet",
+      "expired": "This has expired"
+    }
+  },
+  "verify": {
+    "title": "我们无法判断今天适用哪档罚款",
+    "whatWeKnow": "已知信息",
+    "whatToDo": "现在该做什么",
+    "askUtm": "咨询 UTM INTERNATIONAL",
+    "copyMessage": "复制信息",
+    "whatsapp": "WhatsApp",
+    "adviceGap": "现在就申请。今天提交的申请不会因等待而被加重罚款。",
+    "message": "您好。我的学生准证将于 {expiry} 到期。据我所知，我的续签日期对应的罚款金额存在不一致的版本。能否请您确认适用哪一档？谢谢。",
+    "conflict": {
+      "GAP": "UTM's pages disagree for {days} days before expiry.",
+      "OVERLAP": "UTM's pages disagree for {days} days before expiry.",
+      "default": "The sources disagree for {days} days before expiry."
+    },
+    "adviceDefault": "Apply now, then confirm the amount with the office."
+  },
+  "plan": {
+    "title": "你的计划",
+    "today": "今天 · {date}，吉隆坡",
+    "markDone": "标记完成",
+    "safeToWait": "其余事项可以安心等待",
+    "nextApplyBy": "下一步：你的申请截止日是 {date} — 还有 {days} 天。",
+    "startPlan": "开始你的计划",
+    "datesTab": "日期",
+    "roadmapTab": "步骤",
+    "safeToWaitBody": "Your next action is more than 14 days away.",
+    "startPlanBody": "A nine-step renewal plan on this phone.",
+    "step": {
+      "gather_documents": "Gather your documents",
+      "pay_fees": "Pay the fees",
+      "submit_application": "Submit the application",
+      "emgs_processing": "EMGS processing",
+      "passport_hand_in": "Passport hand-in",
+      "passport_returned": "Passport returned",
+      "immigration_stamp": "Immigration stamp",
+      "collect_pass": "Collect the new pass",
+      "update_records": "Update your records"
+    },
+    "owner": {
+      "S": "Student",
+      "U": "UTM",
+      "E": "EMGS",
+      "I": "Immigration"
+    },
+    "deadline": "By {date}",
+    "markDoneStep": "Mark done",
+    "undoStep": "Undo",
+    "askAboutStep": "Ask NHR about this step",
+    "emgsProgress": "EMGS progress",
+    "handinWidget": "50% {reached1} · 90% {reached2} · the office confirms which applies",
+    "handinReached": "reached",
+    "handinNotReached": "not yet",
+    "dwellWarning": "Past its deadline — the office can help reschedule.",
+    "addDate": "Add a date",
+    "capNotice": "You are near the 20-date limit. Dates you no longer need can be removed in Me.",
+    "journeyFor": "For your {type} expiring {expiry}",
+    "ownerExplainer": "{owner} handles this step with you"
+  },
+  "help": {
+    "title": "帮助",
+    "searchPlaceholder": "搜索指南、办公室、规则",
+    "searchNoResults": "没有匹配。试试“罚款”或“护照”。或问 NHR。",
+    "tasksTitle": "What do you need to do?",
+    "searchGroups": {
+      "kit": "Kit",
+      "guide_step": "Guide steps",
+      "office": "Offices",
+      "rule": "Rules",
+      "faq": "FAQ",
+      "task": "Tasks"
+    },
+    "contact": {
+      "title": "Contact us",
+      "type": "What is this about?",
+      "types": {
+        "wrong_info": "Wrong information",
+        "confusing": "Something is confusing",
+        "idea": "An idea",
+        "contact": "I need to contact you"
+      },
+      "message": "Your message",
+      "messagePlaceholder": "Tell us what you found. No passport numbers.",
+      "counter": "{used} of {max} characters",
+      "email": "Email (optional)",
+      "replyRequested": "I would like a reply",
+      "quotable": "You may quote me",
+      "submit": "Send",
+      "sent": "Sent. We read everything.",
+      "rateLimited": "Too many messages this hour. Try again later.",
+      "validation": "Check the message and try again."
+    },
+    "emergency": {
+      "title": "If it can't wait",
+      "health": "Health & counselling",
+      "security": "Campus security"
+    },
+    "hours": "Hours to be confirmed",
+    "openMaps": "Open in Maps",
+    "call": "Call",
+    "email2": "Email"
+  },
+  "kit": {
+    "title": "学生工具包",
+    "categories": {
+      "student_pass": "Student pass",
+      "documents": "Documents",
+      "academic": "Academic",
+      "university": "University"
+    },
+    "stepsDone": "{done} of {total} done",
+    "addToCalendar": "Add to calendar",
+    "added": "Added. Check your calendar app.",
+    "open": "Open"
+  },
+  "rules": {
+    "title": "我们核对的规则",
+    "checked": "checked {date}",
+    "conflictsTitle": "Open conflicts",
+    "conflictIntro": "Why we can't tell you which fine applies",
+    "source": "Source",
+    "affected": "Affects"
+  },
+  "nhr": {
+    "title": "NHR",
+    "disclosure": "NHR 是一个 AI 助手。它依据已核实的来源回答，也可能出错。",
+    "inputPlaceholder": "咨询任何续签问题",
+    "send": "发送",
+    "you": "你",
+    "nhrLabel": "NHR",
+    "sources": "来源：",
+    "tryTitle": "试试：",
+    "needsVerificationLabel": "待核实",
+    "clearConfirmBody": "这将从手机中移除该对话。",
+    "clearConfirmTitle": "清空对话？",
+    "clear": "清空对话",
+    "prompts": {
+      "when": "When must I apply?",
+      "fine": "What is the fine?",
+      "passport": "When do I hand in my passport?"
+    },
+    "notSure": "NHR is not sure. These may help:",
+    "contactOffice": "Contact the office",
+    "searchGuides": "Search guides",
+    "guideOption": "Guide: step by step",
+    "officeOption": "Where is the office",
+    "thinking": "Thinking"
+  },
+  "account": {
+    "signIn": "登录",
+    "signInTitle": "Sign in to Payung",
+    "email": "Email",
+    "sendLink": "Continue with email",
+    "sentLink": "Check your email for the link.",
+    "signedOutTitle": "No account needed",
+    "signedOutBody": "Everything works without an account. Signing in only keeps your dates on more than one device.",
+    "claimTitle": "Add your dates?",
+    "claimBody": "You have {count} dates on this phone. Add them to your account?",
+    "claimAdd": "Add them",
+    "claimKeep": "Keep them on this phone",
+    "claimResult": "Added {added}, kept {kept}",
+    "download": "Download my data",
+    "downloaded": "Download started",
+    "deleteTitle": "Delete my account",
+    "deleteWarning": "This removes your dates from our servers. It cannot be undone.",
+    "deleteTyped": "Type DELETE to confirm",
+    "deleteConfirm": "Delete my account",
+    "deleted": "Your data is gone from our servers",
+    "deletedBody": "Everything still works on this phone.",
+    "signOut": "Sign out",
+    "signedInAs": "Signed in as {email}",
+    "storageLocal": "Dates stored on this phone",
+    "storageRemote": "Dates synced to your account"
+  },
+  "privacy": {
+    "title": "隐私",
+    "storedTitle": "What is stored",
+    "storedBody": "Dates you add, on your phone by default. Synced only if you sign in.",
+    "neverTitle": "What is never stored",
+    "neverBody": "Passport numbers, names you did not type, or anything personal in a link.",
+    "telemetryTitle": "Telemetry",
+    "telemetryBody": "Opt-in, anonymous counts. A 'days bucket' means we know 30–60 days remained, not your date.",
+    "thirdPartyTitle": "Third parties",
+    "thirdPartyBody": "NHR answers from checked sources. Unverified facts are labelled.",
+    "linksTitle": "Your data",
+    "version": "Version {version}"
+  },
+  "settings": {
+    "title": "设置",
+    "language": "Language",
+    "demoClock": "Demo clock",
+    "demoClockBody": "Freeze the clock for demonstrations.",
+    "clearData": "Clear local data",
+    "clearWarning": "This removes dates, progress and choices from this phone.",
+    "clearTyped": "Type DELETE to confirm",
+    "about": "About",
+    "rulesVersion": "Rules version",
+    "contractVersion": "Contract version",
+    "releaseSha": "Release",
+    "copySha": "Copy"
+  },
+  "errors": {
+    "NETWORK": "无网络连接。手机上的数据不受影响。",
+    "VALIDATION": "That did not look right. Check the fields and try again.",
+    "RATE_LIMITED": "Too many requests. Wait a moment and try again.",
+    "UNAUTHENTICATED": "Please sign in again.",
+    "FORBIDDEN": "You do not have access to that.",
+    "NOT_FOUND": "We could not find that.",
+    "MAINTENANCE": "Payung is being updated. Try again shortly.",
+    "ACCOUNTS_REQUIRED": "Accounts are required right now.",
+    "PAYLOAD_TOO_LARGE": "That was too large.",
+    "INTERNAL": "Something went wrong on our side."
+  },
+  "proof": {
+    "title": "Why this date?",
+    "facts": "{count} facts",
+    "fact": "Fact",
+    "rule": "Rule",
+    "source": "Source",
+    "rows": {
+      "days_before_expiry": "{d} days before expiry",
+      "apply_by": "{days} days before expiry on {expiry}",
+      "fine_window": "Fine band {band}: RM{fine}",
+      "compound": "Compound RM{min}–{max}",
+      "gap": "No published band covers {d} days",
+      "overlap": "Two published bands cover {d} days",
+      "expired": "Expired {d} days ago",
+      "cannot_renew": "More than {limit} days past expiry",
+      "passport_months": "{months} months of validity, warn below {warnBelow}",
+      "renewal_window": "Renewal window {fromDays} to {toDays} days before expiry"
+    },
+    "checkedAt": "Checked {date}"
+  },
+  "consent": {
+    "title": "Choices for this phone",
+    "analytics": "Help improve",
+    "analyticsBody": "Anonymous counts of which screens help. No dates, no text.",
+    "reminders": "Receive reminders",
+    "remindersBody": "A nudge before your apply-by date.",
+    "assistantContext": "Show my conversation to NHR",
+    "assistantContextBody": "Lets NHR use this phone's check results to answer.",
+    "save": "Save choices"
+  },
+  "offline": {
+    "banner": "Offline — results from your phone",
+    "sheetTitle": "Offline mode"
+  },
+  "share": {
+    "title": "Share",
+    "copyLink": "Copy link",
+    "whatsapp": "WhatsApp",
+    "qr": "QR code",
+    "saveImage": "Save image",
+    "message": "My apply-by date is {date}. Checked with Payung.",
+    "qrTooLong": "此链接过长，无法生成二维码。请改用复制。"
+  },
+  "calendar": {
+    "summary": "Apply by: {type} renewal",
+    "description": "Payung reminder: apply for the {type} renewal at least 50 days before {expiry}. Planning aid, not official advice.",
+    "alarm7": "7 days before",
+    "alarm1": "1 day before"
+  },
+  "pwa": {
+    "updateReady": "新版本已就绪 — 重新加载",
+    "reload": "重新加载",
+    "installHint": "在此手机上安装 Payung 以离线使用。",
+    "dismiss": "暂不"
+  },
+  "notFound": {
+    "title": "找不到该页面",
+    "body": "链接可能已过期。其他功能一切正常。",
+    "cta": "查询我的日期"
+  }
+}
