@@ -80,7 +80,9 @@ export function route<B = undefined>(opts: RouteOpts, handler: Handler<B>) {
       if (user && opts.rate.by === 'user') await limit(`${opts.rate.scope}:u:${user.id}`, opts.rate.max, opts.rate.windowSec)
       if (opts.stateChanging && opts.auth !== 'admin' && (await getSettings()).maintenance) throw new ApiError('MAINTENANCE', 'The service is in maintenance. Reading still works.')
       let body: unknown
-      if (opts.body) {
+      // A body schema on a GET route would be a mistake (GETs carry no body);
+      // parsing only non-GET methods keeps requests off the text() await.
+      if (opts.body && req.method !== 'GET') {
         const parsed = opts.body.safeParse(await readBody(req, opts.maxBytes ?? 16_384))
         if (!parsed.success) throw new ApiError('VALIDATION', 'Request is not valid.', parsed.error.issues.map((i) => ({ path: i.path, message: i.message })))
         body = parsed.data

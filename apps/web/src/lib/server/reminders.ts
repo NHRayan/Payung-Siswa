@@ -75,26 +75,28 @@ export async function generateReminders(db: Sql, ruleSet: RuleSet, today: string
   return plans.length
 }
 
-/** Sends due reminders into the outbox (verified-looking email + consent + not disabled). */
+/**
+ * Sends due reminders into the outbox. Only reminders that were actually
+ * queued are marked sent: a user without consent, a disabled profile or an
+ * empty email leaves the row unsent so a later consent grant still gets the
+ * next reminder in the series. One query resolves the eligibility join.
+ */
 export async function queueDueReminders(db: Sql, today: string): Promise<number> {
-  const rows = await db<{ id: string; user_id: string; kind: string }[]>`
-    select r.id, r.user_id, r.kind from public.reminders r
-    where r.send_on = ${today} and r.sent_at is null`
+  const rows = await db<{ id: string; user_id: string; kind: string; email: string; locale: string }[]>`
+    select r.id, r.user_id, r.kind, p.email, p.locale
+    from public.reminders r
+    join public.profiles p on p.id = r.user_id
+    where r.send_on = ${today} and r.sent_at is null
+      and not p.disabled and p.email <> ''
+      and exists (select 1 from public.consents c where c.user_id = r.user_id and c.scope = 'email_reminders' and c.granted)`
   if (rows.length === 0) return 0
   const templateFor = (kind: string): string =>
     kind === 'apply_by' ? 'reminder_apply_by' : kind === 'insurance_window' ? 'reminder_window' : 'reminder_expiry'
-  let queued = 0
-  for (const r of rows) {
-    const [target] = await db<{ email: string; locale: string }[]>`
-      select p.email, p.locale from public.profiles p
-      where p.id = ${r.user_id} and not p.disabled and p.email <> ''
-        and exists (select 1 from public.consents c where c.user_id = ${r.user_id} and c.scope = 'email_reminders' and c.granted)`
-    if (!target) continue
-    await db`insert into public.email_outbox (user_id, to_email, template, locale, priority)
-      values (${r.user_id}, ${target.email}, ${templateFor(r.kind)}, ${target.locale}, 3)`
-    queued++
-  }
+  const values = rows.map((r) => ({ user_id: r.user_id, to_email: r.email, template: templateFor(r.kind), locale: r.locale, priority: 3 }))
+  await db`insert into public.email_outbox ${db(values, 'user_id', 'to_email', 'template', 'locale', 'priority')}`
+  // Mark exactly the queued rows; unqueued reminders stay pending for a future consent.
   await db`update public.reminders set sent_at = now()
-    where send_on = ${today} and sent_at is null`
-  return queued
+    where send_on = ${today} and sent_at is null
+      and id in (${db(rows.map((r) => r.id))})`
+  return rows.length
 }
