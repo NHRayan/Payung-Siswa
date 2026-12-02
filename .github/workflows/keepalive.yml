@@ -1,0 +1,11 @@
+# Author: Nahid Hasan Rayan (NHR)
+# Hourly call keeps Supabase awake and drives the job runner. Needs SITE_URL and CRON_SECRET in repository secrets.
+name: keepalive
+on:
+  schedule: [{ cron: "7 * * * *" }]
+  workflow_dispatch:
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS --max-time 50 -X POST -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" "${{ secrets.SITE_URL }}/api/cron/tick"

@@ -1,0 +1,33 @@
+{
+  "type": "ikad",
+  "expiry": "2026-12-11",
+  "today": "2026-12-01",
+  "daysBeforeExpiry": 10,
+  "status": "ok",
+  "band": null,
+  "window": "urgent",
+  "applyBy": null,
+  "fine": null,
+  "compound": null,
+  "total": null,
+  "monthsRemaining": null,
+  "action": "renew_now",
+  "reasons": [],
+  "conflicts": [],
+  "proof": [
+    {
+      "key": "days_before_expiry",
+      "params": {
+        "d": 10
+      }
+    },
+    {
+      "key": "renewal_window",
+      "params": {
+        "fromDays": 90,
+        "toDays": 21
+      }
+    }
+  ],
+  "ruleSetVersion": 1
+}

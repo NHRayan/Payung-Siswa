@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "UNAUTHENTICATED",
+    "message": "Example UNAUTHENTICATED message.",
+    "requestId": "req_0123456789abcdef"
+  }
+}

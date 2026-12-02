@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "PAYLOAD_TOO_LARGE",
+    "message": "Example PAYLOAD_TOO_LARGE message.",
+    "requestId": "req_0123456789abcdef"
+  }
+}

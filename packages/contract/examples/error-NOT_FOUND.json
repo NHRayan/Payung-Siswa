@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "Example NOT_FOUND message.",
+    "requestId": "req_0123456789abcdef"
+  }
+}

@@ -1,0 +1,79 @@
+// Author: Nahid Hasan Rayan (NHR)
+// Regenerates packages/contract/examples from the seed data and the engine, so examples cannot drift from behaviour.
+import { mkdirSync, writeFileSync, readdirSync, unlinkSync } from 'node:fs'
+import { join } from 'node:path'
+import { ERROR_CODES, LOCALES, CONTRACT_VERSION, RTL_LOCALES, type RuleSet, type CheckInput } from '@payung/contract'
+import {
+  SEED_RULESET, SEED_OFFICES, SEED_TASKS, SEED_KIT, SEED_FAQ, SEED_PUBLISHED_AT, SEED_SETTINGS,
+} from '@payung/contract/seed'
+import { checkObligation, addDays } from '@payung/engine'
+import { buildSearchIndex, buildKnowledgePack } from '@payung/engine/search'
+import { matchKnowledge } from '@payung/engine/assistant'
+
+const out = join(process.cwd(), 'packages/contract/examples')
+mkdirSync(out, { recursive: true })
+for (const f of readdirSync(out)) if (f.endsWith('.json')) unlinkSync(join(out, f))
+const write = (name: string, data: unknown) => writeFileSync(join(out, name), JSON.stringify(data, null, 2) + '\n')
+
+const TODAY = '2026-12-01'
+const VERIFIED: RuleSet = {
+  ...SEED_RULESET,
+  rules: SEED_RULESET.rules.map((r) => ({ ...r, status: 'verified' as const, source: 'Official source title', verifiedAt: '2026-12-01' })),
+  fineWindows: SEED_RULESET.fineWindows.map((w) => ({ ...w, status: 'verified' as const })),
+  conflicts: SEED_RULESET.conflicts.map((c) => ({ ...c, status: 'resolved' as const })),
+}
+const check = (type: CheckInput['type'], d: number, rs = SEED_RULESET, today = TODAY, expiry?: string) =>
+  checkObligation({ type, today, expiry: expiry ?? addDays(today, d) }, rs)
+
+write('config.json', {
+  contractVersion: CONTRACT_VERSION, releaseSha: 'dev', accountsRequired: false, maintenance: false,
+  telemetryEnabled: true, assistantMode: 'lite', locales: [...LOCALES], rtlLocales: [...RTL_LOCALES],
+  ruleSetVersion: 1, kitVersion: 1, privacyVersion: SEED_SETTINGS.privacy_version, flags: SEED_SETTINGS.flags,
+})
+write('rules-current.json', SEED_RULESET)
+
+write('check-none.json', check('student_pass', 90))
+write('check-w5-7.json', check('student_pass', 40))
+write('check-w2-4.json', check('student_pass', 20))
+write('check-w0-2.json', check('student_pass', 5))
+write('check-gap.json', check('student_pass', 31))
+write('check-overlap.json', check('student_pass', 14))
+write('check-expired.json', check('student_pass', -10))
+write('check-cannot-renew.json', check('student_pass', -120))
+write('check-w5-7-verified.json', check('student_pass', 40, VERIFIED))
+write('check-stale-rule.json', check('student_pass', 100, VERIFIED, '2027-01-15'))
+write('check-passport-warn.json', check('passport', 0, VERIFIED, TODAY, '2028-05-01'))
+write('check-passport-ok.json', check('passport', 0, VERIFIED, TODAY, '2029-01-01'))
+write('check-insurance-open.json', check('insurance', 60, VERIFIED))
+write('check-ikad-urgent.json', check('ikad', 10, VERIFIED))
+
+write('offices.json', SEED_OFFICES)
+write('help-tasks.json', SEED_TASKS)
+const snapshot = { version: 1, publishedAt: SEED_PUBLISHED_AT, items: SEED_KIT }
+write('kit-snapshot.json', snapshot)
+
+const sources = { ruleSetVersion: 1, kitVersion: 1, rules: SEED_RULESET.rules, kit: SEED_KIT, offices: SEED_OFFICES, tasks: SEED_TASKS, faq: SEED_FAQ }
+for (const l of LOCALES) write(`search-index.${l}.json`, buildSearchIndex(l, sources))
+const pack = buildKnowledgePack(sources)
+write('assistant-knowledge.json', pack)
+write('assistant-reply.lite.json', matchKnowledge('where is the MJIIT office', pack, 'en'))
+
+write('problem-request.json', {
+  type: 'wrong_info', message: 'The fine for 20 days before expiry looks different from what the office told me.',
+  page: '/check', locale: 'en', replyRequested: false, quotable: false,
+})
+write('problem-response.json', { ok: true, id: '2b1c7a9e-3f4d-4c55-9a52-5f1d0a0f6a11' })
+write('sync-claim-request.json', {
+  schemaVersion: 1,
+  items: [{ type: 'student_pass', expiry: '2027-03-15', label: null, updatedAt: '2026-12-01T08:00:00.000Z' }],
+})
+write('sync-claim-response.json', { changes: [{ index: 0, action: 'created', obligationId: '7d9f3c52-0e1b-4a8d-8f6e-2a4b9c1d5e30' }] })
+write('telemetry-events.json', {
+  anonId: 'a1b2c3d4-e5f6', telemetryEnabled: true, locale: 'en',
+  events: [{ name: 'check_run', props: { type: 'student_pass', band: 'w5_7' } }, { name: 'search', q: 'passport', hits: 3, props: {} }],
+})
+write('telemetry-error.json', { message: 'Cannot read properties of undefined', route: '/check', release: 'dev' })
+
+const status: Record<string, string> = {}
+for (const c of ERROR_CODES) write(`error-${c}.json`, { error: { code: c, message: `Example ${c} message.`, requestId: 'req_0123456789abcdef', ...(c === 'VALIDATION' ? { details: [{ path: ['message'], message: 'Required' }] } : {}) } })
+console.log('examples written:', readdirSync(out).length, status)

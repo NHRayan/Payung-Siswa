@@ -1,0 +1,33 @@
+{
+  "type": "passport",
+  "expiry": "2028-05-01",
+  "today": "2026-12-01",
+  "daysBeforeExpiry": 517,
+  "status": "ok",
+  "band": null,
+  "window": "warn",
+  "applyBy": null,
+  "fine": null,
+  "compound": null,
+  "total": null,
+  "monthsRemaining": 17,
+  "action": "renew_soon",
+  "reasons": [],
+  "conflicts": [],
+  "proof": [
+    {
+      "key": "days_before_expiry",
+      "params": {
+        "d": 517
+      }
+    },
+    {
+      "key": "passport_months",
+      "params": {
+        "months": 17,
+        "warnBelow": 18
+      }
+    }
+  ],
+  "ruleSetVersion": 1
+}

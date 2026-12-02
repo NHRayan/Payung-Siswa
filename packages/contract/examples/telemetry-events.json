@@ -1,0 +1,20 @@
+{
+  "anonId": "a1b2c3d4-e5f6",
+  "telemetryEnabled": true,
+  "locale": "en",
+  "events": [
+    {
+      "name": "check_run",
+      "props": {
+        "type": "student_pass",
+        "band": "w5_7"
+      }
+    },
+    {
+      "name": "search",
+      "q": "passport",
+      "hits": 3,
+      "props": {}
+    }
+  ]
+}

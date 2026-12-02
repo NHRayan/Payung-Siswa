@@ -1,0 +1,46 @@
+{
+  "type": "student_pass",
+  "expiry": "2026-08-03",
+  "today": "2026-12-01",
+  "daysBeforeExpiry": -120,
+  "status": "needs_verification",
+  "band": "cannot_renew",
+  "window": null,
+  "applyBy": null,
+  "fine": null,
+  "compound": null,
+  "total": null,
+  "monthsRemaining": null,
+  "action": "contact_office",
+  "reasons": [
+    "RULE_UNVERIFIED",
+    "CONFLICT_OPEN"
+  ],
+  "conflicts": [
+    "C6"
+  ],
+  "proof": [
+    {
+      "key": "days_before_expiry",
+      "params": {
+        "d": -120
+      }
+    },
+    {
+      "key": "apply_by",
+      "params": {
+        "expiry": "2026-08-03",
+        "days": 50,
+        "applyBy": null
+      }
+    },
+    {
+      "key": "cannot_renew",
+      "params": {
+        "d": -120,
+        "limit": -90
+      }
+    }
+  ],
+  "ruleSetVersion": 1
+}

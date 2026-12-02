@@ -1,0 +1,22 @@
+# Author: Nahid Hasan Rayan (NHR)
+name: ci
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check:headers
+      - run: pnpm gen:examples && git diff --exit-code packages/contract/examples
+      - run: pnpm gen:seed && git diff --exit-code supabase/migrations/0006_seed_reference.sql
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: sudo apt-get update && sudo apt-get install -y postgresql postgresql-contrib postgresql-16-pgtap libtap-parser-sourcehandler-pgtap-perl
+      - run: pnpm db:test
+      - run: pnpm build
+      - run: pnpm check:secrets
+      - run: pnpm audit --audit-level high

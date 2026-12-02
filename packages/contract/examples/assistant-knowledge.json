@@ -1,0 +1,788 @@
+{
+  "ruleSetVersion": 1,
+  "kitVersion": 1,
+  "rules": [
+    {
+      "id": "R01",
+      "status": "needs_verification",
+      "source": null,
+      "verifiedAt": null,
+      "title": {
+        "en": "Apply at least 50 days before the pass expires",
+        "ms": "Mohon sekurang-kurangnya 50 hari sebelum pas tamat tempoh",
+        "zh-Hans": "须在准证到期前至少50天申请",
+        "ar": "قدّم الطلب قبل 50 يومًا على الأقل من انتهاء صلاحية تصريح الطالب"
+      },
+      "summary": {
+        "en": "The apply-by date is the expiry date minus 50 days."
+      }
+    },
+    {
+      "id": "R02",
+      "status": "needs_verification",
+      "source": null,
+      "verifiedAt": null,
+      "title": {
+        "en": "Late renewal fine bands",
+        "ms": "Kadar denda pembaharuan lewat",
+        "zh-Hans": "逾期续签罚款档位",
+        "ar": "شرائح غرامة التجديد المتأخر"
+      },
+      "summary": {
+        "en": "The fine depends on how many days before expiry you apply."
+      }
+    },
+    {
+      "id": "R03",
+      "status": "needs_verification",
+      "source": null,
+      "verifiedAt": null,
+      "title": {
+        "en": "Compound for the latest renewal band",
+        "ms": "Kompaun untuk kategori pembaharuan paling lewat",
+        "zh-Hans": "最晚续签档位的罚金（Compound）",
+        "ar": "غرامة التسوية (Compound) لأحدث شريحة تجديد"
+      },
+      "summary": {
+        "en": "The latest band adds a compound amount on top of the fine."
+      }
+    },
+    {
+      "id": "R04",
+      "status": "needs_verification",
+      "source": null,
+      "verifiedAt": null,
+      "title": {
+        "en": "Passport hand-in point during EMGS processing",
+        "ms": "Waktu serahan pasport semasa proses EMGS",
+        "zh-Hans": "EMGS处理期间的护照递交时点",
+        "ar": "موعد تسليم جواز السفر أثناء معالجة EMGS"
+      },
+      "summary": {
+        "en": "Two thresholds are in circulation (50% and 90% progress). Ask the office."
+      }
+    },
+    {
+      "id": "R05",
+      "status": "needs_verification",
+      "source": null,
+      "verifiedAt": null,
+      "title": {
+        "en": "Medical check-up timing",
+        "ms": "Masa pemeriksaan kesihatan",
+        "zh-Hans": "体检时间",
+        "ar": "موعد الفحص الطبي"
+      },
+      "summary": {
+        "en": "No confirmed timing rule yet."
+      }
+    },
+    {
+      "id": "R06",
+      "status": "needs_verification",
+      "source": null,
+      "verifiedAt": null,
+      "title": {
+        "en": "Passport should have at least 18 months of validity",
+        "ms": "Pasport perlu sah sekurang-kurangnya 18 bulan",
+        "zh-Hans": "护照有效期应至少剩18个月",
+        "ar": "يجب أن يكون جواز السفر صالحًا 18 شهرًا على الأقل"
+      },
+      "summary": {
+        "en": "You are warned when less than 18 months remain."
+      }
+    },
+    {
+      "id": "R07",
+      "status": "needs_verification",
+      "source": null,
+      "verifiedAt": null,
+      "title": {
+        "en": "Insurance and i-Kad renewal window: 90 to 21 days before expiry",
+        "ms": "Tempoh pembaharuan insurans dan i-Kad: 90 hingga 21 hari sebelum tamat",
+        "zh-Hans": "保险与i-Kad续期窗口：到期前90至21天",
+        "ar": "فترة تجديد التأمين وبطاقة i-Kad: من 90 إلى 21 يومًا قبل الانتهاء"
+      },
+      "summary": {
+        "en": "Renew inside this window."
+      }
+    },
+    {
+      "id": "R08",
+      "status": "needs_verification",
+      "source": null,
+      "verifiedAt": null,
+      "title": {
+        "en": "A pass expired for more than 90 days cannot be renewed",
+        "ms": "Pas yang tamat lebih 90 hari tidak boleh diperbaharui",
+        "zh-Hans": "过期超过90天的准证无法续签",
+        "ar": "لا يمكن تجديد التصريح بعد مرور أكثر من 90 يومًا على انتهائه"
+      },
+      "summary": {
+        "en": "Contact the office. Needs verification."
+      }
+    }
+  ],
+  "kit": [
+    {
+      "audience": {},
+      "status": "needs_verification",
+      "trackChanges": false,
+      "linkState": "unchecked",
+      "synonyms": {
+        "en": [
+          "visa",
+          "emgs",
+          "renewal"
+        ],
+        "ar": [
+          "تأشيرة",
+          "تجديد",
+          "اقامة"
+        ],
+        "zh-Hans": [
+          "签证",
+          "续签",
+          "准证"
+        ]
+      },
+      "guide": {
+        "steps": [
+          {
+            "key": "check_expiry",
+            "title": {
+              "en": "Check your student pass expiry date",
+              "ms": "Semak tarikh tamat pas pelajar",
+              "zh-Hans": "查看学生准证到期日",
+              "ar": "تحقق من تاريخ انتهاء تصريح الطالب"
+            },
+            "body": {
+              "en": "Add the pass to the app so it can count the days for you."
+            }
+          },
+          {
+            "key": "apply_by",
+            "title": {
+              "en": "Mark your apply-by date (50 days before expiry)",
+              "ms": "Tandakan tarikh akhir memohon (50 hari sebelum tamat)",
+              "zh-Hans": "标记最迟申请日（到期前50天）",
+              "ar": "حدّد آخر موعد للتقديم (قبل 50 يومًا من الانتهاء)"
+            },
+            "body": {
+              "en": "The app shows the date. Apply on or before it to avoid any fine."
+            }
+          },
+          {
+            "key": "passport_validity",
+            "title": {
+              "en": "Confirm passport validity (18 months)",
+              "ms": "Pastikan pasport sah (18 bulan)",
+              "zh-Hans": "确认护照有效期（18个月）",
+              "ar": "تأكد من صلاحية جواز السفر (18 شهرًا)"
+            },
+            "body": {
+              "en": "You are warned when less than 18 months remain."
+            }
+          },
+          {
+            "key": "insurance",
+            "title": {
+              "en": "Confirm your insurance is valid",
+              "ms": "Pastikan insurans masih sah",
+              "zh-Hans": "确认保险仍然有效",
+              "ar": "تأكد من سريان التأمين"
+            },
+            "body": {
+              "en": "Renew insurance in its own 90 to 21 day window."
+            }
+          },
+          {
+            "key": "medical",
+            "title": {
+              "en": "Book the medical check-up",
+              "ms": "Tempah pemeriksaan kesihatan",
+              "zh-Hans": "预约体检",
+              "ar": "احجز الفحص الطبي"
+            },
+            "body": {
+              "en": "Timing is not confirmed. Ask the office what applies to you."
+            }
+          },
+          {
+            "key": "documents",
+            "title": {
+              "en": "Gather the documents the MJIIT office asks for",
+              "ms": "Sediakan dokumen yang diminta pejabat MJIIT",
+              "zh-Hans": "准备MJIIT办公室要求的文件",
+              "ar": "جهّز المستندات التي يطلبها مكتب MJIIT"
+            },
+            "body": {
+              "en": "Ask the office for the current checklist."
+            }
+          },
+          {
+            "key": "office_visit",
+            "title": {
+              "en": "Visit the MJIIT office, Level 2",
+              "ms": "Pergi ke pejabat MJIIT, Aras 2",
+              "zh-Hans": "前往MJIIT办公室（二楼）",
+              "ar": "توجّه إلى مكتب MJIIT في الطابق الثاني"
+            },
+            "body": {
+              "en": "The office is on the second floor of the MJIIT building."
+            }
+          },
+          {
+            "key": "submit",
+            "title": {
+              "en": "Submit the renewal application",
+              "ms": "Hantar permohonan pembaharuan",
+              "zh-Hans": "提交续签申请",
+              "ar": "قدّم طلب التجديد"
+            },
+            "body": {
+              "en": "Keep a copy of every receipt."
+            }
+          },
+          {
+            "key": "track",
+            "title": {
+              "en": "Track the EMGS progress",
+              "ms": "Jejak kemajuan EMGS",
+              "zh-Hans": "跟踪EMGS进度",
+              "ar": "تابع تقدّم EMGS"
+            },
+            "body": {
+              "en": "Note the percentage in the app."
+            }
+          },
+          {
+            "key": "hand_in",
+            "title": {
+              "en": "Hand in your passport when the office confirms",
+              "ms": "Serahkan pasport apabila pejabat mengesahkan",
+              "zh-Hans": "办公室确认后递交护照",
+              "ar": "سلّم جواز السفر عندما يؤكد المكتب ذلك"
+            },
+            "body": {
+              "en": "The 50% and 90% points are both quoted, so wait for the office to confirm."
+            }
+          },
+          {
+            "key": "collect",
+            "title": {
+              "en": "Collect your passport and new pass",
+              "ms": "Ambil pasport dan pas baharu",
+              "zh-Hans": "领取护照和新准证",
+              "ar": "استلم جواز السفر والتصريح الجديد"
+            },
+            "body": {
+              "en": "Check the new expiry date on the pass."
+            }
+          },
+          {
+            "key": "update",
+            "title": {
+              "en": "Update your records in the app",
+              "ms": "Kemas kini rekod anda dalam aplikasi",
+              "zh-Hans": "在应用中更新记录",
+              "ar": "حدّث سجلاتك في التطبيق"
+            },
+            "body": {
+              "en": "Enter the new expiry date."
+            }
+          }
+        ]
+      },
+      "id": "guide-student-pass-renewal",
+      "category": "student_pass",
+      "kind": "guide",
+      "sort": 1,
+      "title": {
+        "en": "Student pass renewal, step by step",
+        "ms": "Pembaharuan pas pelajar, langkah demi langkah",
+        "zh-Hans": "学生准证续签分步指南",
+        "ar": "تجديد تصريح الطالب خطوة بخطوة"
+      },
+      "summary": {
+        "en": "Twelve steps from checking the date to updating your records."
+      },
+      "url": "https://mjiit.utm.my/undergraduate/",
+      "sourceTitle": "MJIIT undergraduate page"
+    },
+    {
+      "audience": {},
+      "status": "needs_verification",
+      "trackChanges": true,
+      "linkState": "unchecked",
+      "synonyms": {
+        "en": [
+          "undergraduate",
+          "programme",
+          "student kit"
+        ],
+        "ar": [
+          "طالب",
+          "جامعي"
+        ],
+        "zh-Hans": [
+          "本科",
+          "学生"
+        ]
+      },
+      "guide": null,
+      "id": "link-mjiit-undergraduate",
+      "category": "academic",
+      "kind": "link",
+      "sort": 3,
+      "title": {
+        "en": "MJIIT undergraduate information",
+        "ms": "Maklumat prasiswazah MJIIT",
+        "zh-Hans": "MJIIT本科信息",
+        "ar": "معلومات المرحلة الجامعية في MJIIT"
+      },
+      "summary": {
+        "en": "The official page the student kit is based on."
+      },
+      "url": "https://mjiit.utm.my/undergraduate/",
+      "sourceTitle": "MJIIT undergraduate page"
+    },
+    {
+      "audience": {},
+      "status": "needs_verification",
+      "trackChanges": false,
+      "linkState": "unchecked",
+      "synonyms": {},
+      "guide": null,
+      "id": "link-mjiit-home",
+      "category": "academic",
+      "kind": "link",
+      "sort": 4,
+      "title": {
+        "en": "MJIIT home page",
+        "ms": "Laman utama MJIIT",
+        "zh-Hans": "MJIIT主页",
+        "ar": "الصفحة الرئيسية لـ MJIIT"
+      },
+      "summary": {
+        "en": "News and contacts from the institute."
+      },
+      "url": "https://mjiit.utm.my/",
+      "sourceTitle": "MJIIT website"
+    },
+    {
+      "audience": {},
+      "status": "needs_verification",
+      "trackChanges": false,
+      "linkState": "unchecked",
+      "synonyms": {},
+      "guide": null,
+      "id": "link-utm-home",
+      "category": "university",
+      "kind": "link",
+      "sort": 5,
+      "title": {
+        "en": "UTM home page",
+        "ms": "Laman utama UTM",
+        "zh-Hans": "UTM主页",
+        "ar": "الصفحة الرئيسية لـ UTM"
+      },
+      "summary": {
+        "en": "University-wide notices."
+      },
+      "url": "https://www.utm.my/",
+      "sourceTitle": "UTM website"
+    },
+    {
+      "audience": {},
+      "status": "needs_verification",
+      "trackChanges": false,
+      "linkState": "unchecked",
+      "synonyms": {},
+      "guide": null,
+      "id": "link-utm-international",
+      "category": "university",
+      "kind": "link",
+      "sort": 6,
+      "title": {
+        "en": "UTM international students (to confirm)",
+        "ms": "Pelajar antarabangsa UTM (untuk disahkan)",
+        "zh-Hans": "UTM国际学生（待确认）",
+        "ar": "الطلاب الدوليون في UTM (بانتظار التأكيد)"
+      },
+      "summary": {
+        "en": "The link is unconfirmed. The weekly link check will flag it if it is broken."
+      },
+      "url": "https://international.utm.my/",
+      "sourceTitle": "UTM international (to verify)"
+    }
+  ],
+  "offices": [
+    {
+      "id": "mjiit-office",
+      "name": {
+        "en": "MJIIT General Office",
+        "ms": "Pejabat Am MJIIT",
+        "zh-Hans": "MJIIT综合办公室",
+        "ar": "المكتب العام لـ MJIIT"
+      },
+      "campus": "UTM Kuala Lumpur",
+      "building": "MJIIT Building",
+      "floor": "2",
+      "room": null,
+      "lat": null,
+      "lng": null,
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=MJIIT%20UTM%20Kuala%20Lumpur",
+      "hours": null,
+      "services": [
+        {
+          "en": "Student pass renewal questions"
+        },
+        {
+          "en": "Passport hand-in guidance"
+        },
+        {
+          "en": "General student enquiries"
+        }
+      ],
+      "taskKeywords": [
+        "renew_student_pass",
+        "general_enquiry"
+      ],
+      "status": "needs_verification"
+    },
+    {
+      "id": "intl-student-support",
+      "name": {
+        "en": "International Student Support (to confirm)",
+        "ms": "Sokongan Pelajar Antarabangsa (untuk disahkan)",
+        "zh-Hans": "国际学生支持（待确认）",
+        "ar": "دعم الطلاب الدوليين (بانتظار التأكيد)"
+      },
+      "campus": "UTM Kuala Lumpur",
+      "building": null,
+      "floor": null,
+      "room": null,
+      "lat": null,
+      "lng": null,
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=UTM%20Kuala%20Lumpur%20international%20student",
+      "hours": null,
+      "services": [
+        {
+          "en": "Visa and pass support"
+        }
+      ],
+      "taskKeywords": [
+        "renew_student_pass",
+        "renew_ikad"
+      ],
+      "status": "needs_verification"
+    },
+    {
+      "id": "student-affairs",
+      "name": {
+        "en": "Student Affairs (to confirm)",
+        "ms": "Hal Ehwal Pelajar (untuk disahkan)",
+        "zh-Hans": "学生事务处（待确认）",
+        "ar": "شؤون الطلاب (بانتظار التأكيد)"
+      },
+      "campus": "UTM Kuala Lumpur",
+      "building": null,
+      "floor": null,
+      "room": null,
+      "lat": null,
+      "lng": null,
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=UTM%20Kuala%20Lumpur%20student%20affairs",
+      "hours": null,
+      "services": [
+        {
+          "en": "Welfare and general support"
+        }
+      ],
+      "taskKeywords": [
+        "general_enquiry"
+      ],
+      "status": "needs_verification"
+    },
+    {
+      "id": "health-insurance-desk",
+      "name": {
+        "en": "Health and Insurance Desk (to confirm)",
+        "ms": "Kaunter Kesihatan dan Insurans (untuk disahkan)",
+        "zh-Hans": "健康与保险柜台（待确认）",
+        "ar": "مكتب الصحة والتأمين (بانتظار التأكيد)"
+      },
+      "campus": "UTM Kuala Lumpur",
+      "building": null,
+      "floor": null,
+      "room": null,
+      "lat": null,
+      "lng": null,
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=UTM%20Kuala%20Lumpur%20health%20centre",
+      "hours": null,
+      "services": [
+        {
+          "en": "Insurance questions"
+        },
+        {
+          "en": "Medical check-up guidance"
+        }
+      ],
+      "taskKeywords": [
+        "renew_insurance",
+        "medical_checkup"
+      ],
+      "status": "needs_verification"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "renew_student_pass",
+      "title": {
+        "en": "Renew my student pass",
+        "ms": "Perbaharui pas pelajar",
+        "zh-Hans": "续签学生准证",
+        "ar": "تجديد تصريح الطالب"
+      },
+      "summary": {
+        "en": "Dates, fine bands and the steps to follow."
+      },
+      "obligationType": "student_pass",
+      "kitIds": [
+        "guide-student-pass-renewal"
+      ],
+      "officeIds": [
+        "mjiit-office",
+        "intl-student-support"
+      ],
+      "keywords": [
+        "student pass",
+        "emgs",
+        "visa",
+        "renew"
+      ]
+    },
+    {
+      "id": "renew_passport",
+      "title": {
+        "en": "Check my passport validity",
+        "ms": "Semak kesahan pasport",
+        "zh-Hans": "检查护照有效期",
+        "ar": "التحقق من صلاحية جواز السفر"
+      },
+      "summary": {
+        "en": "You are warned when less than 18 months remain."
+      },
+      "obligationType": "passport",
+      "kitIds": [
+        "guide-passport-insurance"
+      ],
+      "officeIds": [
+        "intl-student-support"
+      ],
+      "keywords": [
+        "passport",
+        "validity"
+      ]
+    },
+    {
+      "id": "renew_insurance",
+      "title": {
+        "en": "Renew my insurance",
+        "ms": "Perbaharui insurans",
+        "zh-Hans": "续保",
+        "ar": "تجديد التأمين"
+      },
+      "summary": {
+        "en": "Renew between 90 and 21 days before expiry."
+      },
+      "obligationType": "insurance",
+      "kitIds": [
+        "guide-passport-insurance"
+      ],
+      "officeIds": [
+        "health-insurance-desk"
+      ],
+      "keywords": [
+        "insurance"
+      ]
+    },
+    {
+      "id": "renew_ikad",
+      "title": {
+        "en": "Renew my i-Kad",
+        "ms": "Perbaharui i-Kad",
+        "zh-Hans": "续期i-Kad",
+        "ar": "تجديد بطاقة i-Kad"
+      },
+      "summary": {
+        "en": "Renew between 90 and 21 days before expiry."
+      },
+      "obligationType": "ikad",
+      "kitIds": [],
+      "officeIds": [
+        "intl-student-support"
+      ],
+      "keywords": [
+        "ikad",
+        "i-kad"
+      ]
+    },
+    {
+      "id": "medical_checkup",
+      "title": {
+        "en": "Plan my medical check-up",
+        "ms": "Rancang pemeriksaan kesihatan",
+        "zh-Hans": "安排体检",
+        "ar": "التخطيط للفحص الطبي"
+      },
+      "summary": {
+        "en": "Timing is not confirmed yet."
+      },
+      "obligationType": "medical_checkup",
+      "kitIds": [],
+      "officeIds": [
+        "health-insurance-desk"
+      ],
+      "keywords": [
+        "medical",
+        "check-up"
+      ]
+    },
+    {
+      "id": "general_enquiry",
+      "title": {
+        "en": "Ask the office",
+        "ms": "Tanya pejabat",
+        "zh-Hans": "咨询办公室",
+        "ar": "اسأل المكتب"
+      },
+      "summary": {
+        "en": "Find who to ask and where they are."
+      },
+      "obligationType": null,
+      "kitIds": [
+        "link-mjiit-undergraduate"
+      ],
+      "officeIds": [
+        "mjiit-office",
+        "student-affairs"
+      ],
+      "keywords": [
+        "help",
+        "office",
+        "contact"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-apply-by",
+      "topic": {
+        "en": "When must I apply to renew?",
+        "ms": "Bilakah saya perlu memohon pembaharuan?",
+        "zh-Hans": "我什么时候必须申请续签？",
+        "ar": "متى يجب أن أقدّم طلب التجديد؟"
+      },
+      "question": {
+        "en": "When must I apply to renew?",
+        "ms": "Bilakah saya perlu memohon pembaharuan?",
+        "zh-Hans": "我什么时候必须申请续签？",
+        "ar": "متى يجب أن أقدّم طلب التجديد؟"
+      },
+      "answer": null,
+      "status": "draft",
+      "sourceTitle": null
+    },
+    {
+      "id": "faq-fine",
+      "topic": {
+        "en": "How much is the late fine?",
+        "ms": "Berapakah denda lewat?",
+        "zh-Hans": "逾期罚款是多少？",
+        "ar": "كم تبلغ غرامة التأخير؟"
+      },
+      "question": {
+        "en": "How much is the late fine?",
+        "ms": "Berapakah denda lewat?",
+        "zh-Hans": "逾期罚款是多少？",
+        "ar": "كم تبلغ غرامة التأخير؟"
+      },
+      "answer": null,
+      "status": "draft",
+      "sourceTitle": null
+    },
+    {
+      "id": "faq-passport",
+      "topic": {
+        "en": "When should I renew my passport?",
+        "ms": "Bila perlu saya perbaharui pasport?",
+        "zh-Hans": "我应该何时更换护照？",
+        "ar": "متى يجب أن أجدّد جواز السفر؟"
+      },
+      "question": {
+        "en": "When should I renew my passport?",
+        "ms": "Bila perlu saya perbaharui pasport?",
+        "zh-Hans": "我应该何时更换护照？",
+        "ar": "متى يجب أن أجدّد جواز السفر؟"
+      },
+      "answer": null,
+      "status": "draft",
+      "sourceTitle": null
+    },
+    {
+      "id": "faq-handin",
+      "topic": {
+        "en": "When do I hand in my passport?",
+        "ms": "Bila saya perlu serahkan pasport?",
+        "zh-Hans": "我什么时候递交护照？",
+        "ar": "متى أسلّم جواز السفر؟"
+      },
+      "question": {
+        "en": "When do I hand in my passport?",
+        "ms": "Bila saya perlu serahkan pasport?",
+        "zh-Hans": "我什么时候递交护照？",
+        "ar": "متى أسلّم جواز السفر؟"
+      },
+      "answer": null,
+      "status": "draft",
+      "sourceTitle": null
+    },
+    {
+      "id": "faq-office",
+      "topic": {
+        "en": "Where is the MJIIT office?",
+        "ms": "Di manakah pejabat MJIIT?",
+        "zh-Hans": "MJIIT办公室在哪里？",
+        "ar": "أين يقع مكتب MJIIT؟"
+      },
+      "question": {
+        "en": "Where is the MJIIT office?",
+        "ms": "Di manakah pejabat MJIIT?",
+        "zh-Hans": "MJIIT办公室在哪里？",
+        "ar": "أين يقع مكتب MJIIT؟"
+      },
+      "answer": null,
+      "status": "draft",
+      "sourceTitle": null
+    },
+    {
+      "id": "faq-expired",
+      "topic": {
+        "en": "What if my pass already expired?",
+        "ms": "Bagaimana jika pas saya sudah tamat?",
+        "zh-Hans": "如果我的准证已过期怎么办？",
+        "ar": "ماذا لو انتهى تصريحي بالفعل؟"
+      },
+      "question": {
+        "en": "What if my pass already expired?",
+        "ms": "Bagaimana jika pas saya sudah tamat?",
+        "zh-Hans": "如果我的准证已过期怎么办？",
+        "ar": "ماذا لو انتهى تصريحي بالفعل؟"
+      },
+      "answer": null,
+      "status": "draft",
+      "sourceTitle": null
+    }
+  ]
+}

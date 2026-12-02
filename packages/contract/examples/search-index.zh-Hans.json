@@ -1,0 +1,461 @@
+{
+  "locale": "zh-Hans",
+  "ruleSetVersion": 1,
+  "kitVersion": 1,
+  "items": [
+    {
+      "id": "guide-student-pass-renewal",
+      "type": "kit",
+      "title": "学生准证续签分步指南",
+      "text": "Twelve steps from checking the date to updating your records.",
+      "category": "student_pass",
+      "synonyms": [
+        "签证",
+        "续签",
+        "准证",
+        "visa",
+        "emgs",
+        "renewal"
+      ],
+      "target": "/kit/guide-student-pass-renewal",
+      "reviewed": false
+    },
+    {
+      "id": "guide-student-pass-renewal.check_expiry",
+      "type": "guide_step",
+      "title": "查看学生准证到期日",
+      "text": "Add the pass to the app so it can count the days for you.",
+      "category": "student_pass",
+      "synonyms": [],
+      "target": "/kit/guide-student-pass-renewal#check-expiry",
+      "reviewed": false
+    },
+    {
+      "id": "guide-student-pass-renewal.apply_by",
+      "type": "guide_step",
+      "title": "标记最迟申请日（到期前50天）",
+      "text": "The app shows the date. Apply on or before it to avoid any fine.",
+      "category": "student_pass",
+      "synonyms": [],
+      "target": "/kit/guide-student-pass-renewal#apply-by",
+      "reviewed": false
+    },
+    {
+      "id": "guide-student-pass-renewal.passport_validity",
+      "type": "guide_step",
+      "title": "确认护照有效期（18个月）",
+      "text": "You are warned when less than 18 months remain.",
+      "category": "student_pass",
+      "synonyms": [],
+      "target": "/kit/guide-student-pass-renewal#passport-validity",
+      "reviewed": false
+    },
+    {
+      "id": "guide-student-pass-renewal.insurance",
+      "type": "guide_step",
+      "title": "确认保险仍然有效",
+      "text": "Renew insurance in its own 90 to 21 day window.",
+      "category": "student_pass",
+      "synonyms": [],
+      "target": "/kit/guide-student-pass-renewal#insurance",
+      "reviewed": false
+    },
+    {
+      "id": "guide-student-pass-renewal.medical",
+      "type": "guide_step",
+      "title": "预约体检",
+      "text": "Timing is not confirmed. Ask the office what applies to you.",
+      "category": "student_pass",
+      "synonyms": [],
+      "target": "/kit/guide-student-pass-renewal#medical",
+      "reviewed": false
+    },
+    {
+      "id": "guide-student-pass-renewal.documents",
+      "type": "guide_step",
+      "title": "准备MJIIT办公室要求的文件",
+      "text": "Ask the office for the current checklist.",
+      "category": "student_pass",
+      "synonyms": [],
+      "target": "/kit/guide-student-pass-renewal#documents",
+      "reviewed": false
+    },
+    {
+      "id": "guide-student-pass-renewal.office_visit",
+      "type": "guide_step",
+      "title": "前往MJIIT办公室（二楼）",
+      "text": "The office is on the second floor of the MJIIT building.",
+      "category": "student_pass",
+      "synonyms": [],
+      "target": "/kit/guide-student-pass-renewal#office-visit",
+      "reviewed": false
+    },
+    {
+      "id": "guide-student-pass-renewal.submit",
+      "type": "guide_step",
+      "title": "提交续签申请",
+      "text": "Keep a copy of every receipt.",
+      "category": "student_pass",
+      "synonyms": [],
+      "target": "/kit/guide-student-pass-renewal#submit",
+      "reviewed": false
+    },
+    {
+      "id": "guide-student-pass-renewal.track",
+      "type": "guide_step",
+      "title": "跟踪EMGS进度",
+      "text": "Note the percentage in the app.",
+      "category": "student_pass",
+      "synonyms": [],
+      "target": "/kit/guide-student-pass-renewal#track",
+      "reviewed": false
+    },
+    {
+      "id": "guide-student-pass-renewal.hand_in",
+      "type": "guide_step",
+      "title": "办公室确认后递交护照",
+      "text": "The 50% and 90% points are both quoted, so wait for the office to confirm.",
+      "category": "student_pass",
+      "synonyms": [],
+      "target": "/kit/guide-student-pass-renewal#hand-in",
+      "reviewed": false
+    },
+    {
+      "id": "guide-student-pass-renewal.collect",
+      "type": "guide_step",
+      "title": "领取护照和新准证",
+      "text": "Check the new expiry date on the pass.",
+      "category": "student_pass",
+      "synonyms": [],
+      "target": "/kit/guide-student-pass-renewal#collect",
+      "reviewed": false
+    },
+    {
+      "id": "guide-student-pass-renewal.update",
+      "type": "guide_step",
+      "title": "在应用中更新记录",
+      "text": "Enter the new expiry date.",
+      "category": "student_pass",
+      "synonyms": [],
+      "target": "/kit/guide-student-pass-renewal#update",
+      "reviewed": false
+    },
+    {
+      "id": "link-mjiit-undergraduate",
+      "type": "kit",
+      "title": "MJIIT本科信息",
+      "text": "The official page the student kit is based on.",
+      "category": "academic",
+      "synonyms": [
+        "本科",
+        "学生",
+        "undergraduate",
+        "programme",
+        "student kit"
+      ],
+      "target": "/kit/link-mjiit-undergraduate",
+      "reviewed": false
+    },
+    {
+      "id": "link-mjiit-home",
+      "type": "kit",
+      "title": "MJIIT主页",
+      "text": "News and contacts from the institute.",
+      "category": "academic",
+      "synonyms": [],
+      "target": "/kit/link-mjiit-home",
+      "reviewed": false
+    },
+    {
+      "id": "link-utm-home",
+      "type": "kit",
+      "title": "UTM主页",
+      "text": "University-wide notices.",
+      "category": "university",
+      "synonyms": [],
+      "target": "/kit/link-utm-home",
+      "reviewed": false
+    },
+    {
+      "id": "link-utm-international",
+      "type": "kit",
+      "title": "UTM国际学生（待确认）",
+      "text": "The link is unconfirmed. The weekly link check will flag it if it is broken.",
+      "category": "university",
+      "synonyms": [],
+      "target": "/kit/link-utm-international",
+      "reviewed": false
+    },
+    {
+      "id": "mjiit-office",
+      "type": "office",
+      "title": "MJIIT综合办公室",
+      "text": "Student pass renewal questions. Passport hand-in guidance. General student enquiries. MJIIT Building Level 2",
+      "category": "UTM Kuala Lumpur",
+      "synonyms": [
+        "renew_student_pass",
+        "general_enquiry"
+      ],
+      "target": "/offices/mjiit-office",
+      "reviewed": false
+    },
+    {
+      "id": "intl-student-support",
+      "type": "office",
+      "title": "国际学生支持（待确认）",
+      "text": "Visa and pass support",
+      "category": "UTM Kuala Lumpur",
+      "synonyms": [
+        "renew_student_pass",
+        "renew_ikad"
+      ],
+      "target": "/offices/intl-student-support",
+      "reviewed": false
+    },
+    {
+      "id": "student-affairs",
+      "type": "office",
+      "title": "学生事务处（待确认）",
+      "text": "Welfare and general support",
+      "category": "UTM Kuala Lumpur",
+      "synonyms": [
+        "general_enquiry"
+      ],
+      "target": "/offices/student-affairs",
+      "reviewed": false
+    },
+    {
+      "id": "health-insurance-desk",
+      "type": "office",
+      "title": "健康与保险柜台（待确认）",
+      "text": "Insurance questions. Medical check-up guidance",
+      "category": "UTM Kuala Lumpur",
+      "synonyms": [
+        "renew_insurance",
+        "medical_checkup"
+      ],
+      "target": "/offices/health-insurance-desk",
+      "reviewed": false
+    },
+    {
+      "id": "R01",
+      "type": "rule",
+      "title": "须在准证到期前至少50天申请",
+      "text": "The apply-by date is the expiry date minus 50 days.",
+      "category": null,
+      "synonyms": [],
+      "target": "/rules#R01",
+      "reviewed": false
+    },
+    {
+      "id": "R02",
+      "type": "rule",
+      "title": "逾期续签罚款档位",
+      "text": "The fine depends on how many days before expiry you apply.",
+      "category": null,
+      "synonyms": [],
+      "target": "/rules#R02",
+      "reviewed": false
+    },
+    {
+      "id": "R03",
+      "type": "rule",
+      "title": "最晚续签档位的罚金（Compound）",
+      "text": "The latest band adds a compound amount on top of the fine.",
+      "category": null,
+      "synonyms": [],
+      "target": "/rules#R03",
+      "reviewed": false
+    },
+    {
+      "id": "R04",
+      "type": "rule",
+      "title": "EMGS处理期间的护照递交时点",
+      "text": "Two thresholds are in circulation (50% and 90% progress). Ask the office.",
+      "category": null,
+      "synonyms": [],
+      "target": "/rules#R04",
+      "reviewed": false
+    },
+    {
+      "id": "R05",
+      "type": "rule",
+      "title": "体检时间",
+      "text": "No confirmed timing rule yet.",
+      "category": null,
+      "synonyms": [],
+      "target": "/rules#R05",
+      "reviewed": false
+    },
+    {
+      "id": "R06",
+      "type": "rule",
+      "title": "护照有效期应至少剩18个月",
+      "text": "You are warned when less than 18 months remain.",
+      "category": null,
+      "synonyms": [],
+      "target": "/rules#R06",
+      "reviewed": false
+    },
+    {
+      "id": "R07",
+      "type": "rule",
+      "title": "保险与i-Kad续期窗口：到期前90至21天",
+      "text": "Renew inside this window.",
+      "category": null,
+      "synonyms": [],
+      "target": "/rules#R07",
+      "reviewed": false
+    },
+    {
+      "id": "R08",
+      "type": "rule",
+      "title": "过期超过90天的准证无法续签",
+      "text": "Contact the office. Needs verification.",
+      "category": null,
+      "synonyms": [],
+      "target": "/rules#R08",
+      "reviewed": false
+    },
+    {
+      "id": "renew_student_pass",
+      "type": "task",
+      "title": "续签学生准证",
+      "text": "Dates, fine bands and the steps to follow.",
+      "category": null,
+      "synonyms": [
+        "student pass",
+        "emgs",
+        "visa",
+        "renew"
+      ],
+      "target": "/help/renew_student_pass",
+      "reviewed": false
+    },
+    {
+      "id": "renew_passport",
+      "type": "task",
+      "title": "检查护照有效期",
+      "text": "You are warned when less than 18 months remain.",
+      "category": null,
+      "synonyms": [
+        "passport",
+        "validity"
+      ],
+      "target": "/help/renew_passport",
+      "reviewed": false
+    },
+    {
+      "id": "renew_insurance",
+      "type": "task",
+      "title": "续保",
+      "text": "Renew between 90 and 21 days before expiry.",
+      "category": null,
+      "synonyms": [
+        "insurance"
+      ],
+      "target": "/help/renew_insurance",
+      "reviewed": false
+    },
+    {
+      "id": "renew_ikad",
+      "type": "task",
+      "title": "续期i-Kad",
+      "text": "Renew between 90 and 21 days before expiry.",
+      "category": null,
+      "synonyms": [
+        "ikad",
+        "i-kad"
+      ],
+      "target": "/help/renew_ikad",
+      "reviewed": false
+    },
+    {
+      "id": "medical_checkup",
+      "type": "task",
+      "title": "安排体检",
+      "text": "Timing is not confirmed yet.",
+      "category": null,
+      "synonyms": [
+        "medical",
+        "check-up"
+      ],
+      "target": "/help/medical_checkup",
+      "reviewed": false
+    },
+    {
+      "id": "general_enquiry",
+      "type": "task",
+      "title": "咨询办公室",
+      "text": "Find who to ask and where they are.",
+      "category": null,
+      "synonyms": [
+        "help",
+        "office",
+        "contact"
+      ],
+      "target": "/help/general_enquiry",
+      "reviewed": false
+    },
+    {
+      "id": "faq-apply-by",
+      "type": "faq",
+      "title": "我什么时候必须申请续签？",
+      "text": "我什么时候必须申请续签？",
+      "category": null,
+      "synonyms": [],
+      "target": "/help#faq-apply-by",
+      "reviewed": false
+    },
+    {
+      "id": "faq-fine",
+      "type": "faq",
+      "title": "逾期罚款是多少？",
+      "text": "逾期罚款是多少？",
+      "category": null,
+      "synonyms": [],
+      "target": "/help#faq-fine",
+      "reviewed": false
+    },
+    {
+      "id": "faq-passport",
+      "type": "faq",
+      "title": "我应该何时更换护照？",
+      "text": "我应该何时更换护照？",
+      "category": null,
+      "synonyms": [],
+      "target": "/help#faq-passport",
+      "reviewed": false
+    },
+    {
+      "id": "faq-handin",
+      "type": "faq",
+      "title": "我什么时候递交护照？",
+      "text": "我什么时候递交护照？",
+      "category": null,
+      "synonyms": [],
+      "target": "/help#faq-handin",
+      "reviewed": false
+    },
+    {
+      "id": "faq-office",
+      "type": "faq",
+      "title": "MJIIT办公室在哪里？",
+      "text": "MJIIT办公室在哪里？",
+      "category": null,
+      "synonyms": [],
+      "target": "/help#faq-office",
+      "reviewed": false
+    },
+    {
+      "id": "faq-expired",
+      "type": "faq",
+      "title": "如果我的准证已过期怎么办？",
+      "text": "如果我的准证已过期怎么办？",
+      "category": null,
+      "synonyms": [],
+      "target": "/help#faq-expired",
+      "reviewed": false
+    }
+  ]
+}

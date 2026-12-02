@@ -1,0 +1,34 @@
+{
+  "mode": "lite",
+  "answer": "Student pass renewal questions Passport hand-in guidance General student enquiries",
+  "verified": false,
+  "sources": [
+    {
+      "title": "MJIIT General Office",
+      "url": "https://www.google.com/maps/search/?api=1&query=MJIIT%20UTM%20Kuala%20Lumpur"
+    },
+    {
+      "title": "MJIIT undergraduate information",
+      "url": "https://mjiit.utm.my/undergraduate/"
+    },
+    {
+      "title": "MJIIT home page",
+      "url": "https://mjiit.utm.my/"
+    }
+  ],
+  "options": [
+    {
+      "label": "MJIIT General Office",
+      "target": "/offices/mjiit-office"
+    },
+    {
+      "label": "MJIIT undergraduate information",
+      "target": "/kit/link-mjiit-undergraduate"
+    },
+    {
+      "label": "MJIIT home page",
+      "target": "/kit/link-mjiit-home"
+    }
+  ],
+  "navigate": "/offices/mjiit-office"
+}

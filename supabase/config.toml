@@ -1,0 +1,16 @@
+# Author: Nahid Hasan Rayan (NHR)
+# Minimal Supabase CLI config. The hosted project is created in the Singapore region (ap-southeast-1).
+project_id = "payung-siswa"
+
+[db]
+major_version = 17
+
+[auth]
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000"]
+enable_signup = true
+[auth.email]
+enable_confirmations = true
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true

@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "BAD_ORIGIN",
+    "message": "Example BAD_ORIGIN message.",
+    "requestId": "req_0123456789abcdef"
+  }
+}

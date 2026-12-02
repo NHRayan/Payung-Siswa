@@ -1,0 +1,8 @@
+{
+  "type": "wrong_info",
+  "message": "The fine for 20 days before expiry looks different from what the office told me.",
+  "page": "/check",
+  "locale": "en",
+  "replyRequested": false,
+  "quotable": false
+}

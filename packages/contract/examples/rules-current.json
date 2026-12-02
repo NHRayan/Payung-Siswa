@@ -1,0 +1,250 @@
+{
+  "version": 1,
+  "publishedAt": "2026-12-01T00:00:00.000Z",
+  "note": "seed",
+  "constants": {
+    "applyByDays": 50,
+    "passportWarnMonths": 18,
+    "insuranceWindow": {
+      "fromDays": 90,
+      "toDays": 21
+    },
+    "cannotRenewBelowDays": -90,
+    "staleAfterDays": 30,
+    "handInCandidates": [
+      50,
+      90
+    ]
+  },
+  "rules": [
+    {
+      "id": "R01",
+      "status": "needs_verification",
+      "source": null,
+      "verifiedAt": null,
+      "title": {
+        "en": "Apply at least 50 days before the pass expires",
+        "ms": "Mohon sekurang-kurangnya 50 hari sebelum pas tamat tempoh",
+        "zh-Hans": "须在准证到期前至少50天申请",
+        "ar": "قدّم الطلب قبل 50 يومًا على الأقل من انتهاء صلاحية تصريح الطالب"
+      },
+      "summary": {
+        "en": "The apply-by date is the expiry date minus 50 days."
+      }
+    },
+    {
+      "id": "R02",
+      "status": "needs_verification",
+      "source": null,
+      "verifiedAt": null,
+      "title": {
+        "en": "Late renewal fine bands",
+        "ms": "Kadar denda pembaharuan lewat",
+        "zh-Hans": "逾期续签罚款档位",
+        "ar": "شرائح غرامة التجديد المتأخر"
+      },
+      "summary": {
+        "en": "The fine depends on how many days before expiry you apply."
+      }
+    },
+    {
+      "id": "R03",
+      "status": "needs_verification",
+      "source": null,
+      "verifiedAt": null,
+      "title": {
+        "en": "Compound for the latest renewal band",
+        "ms": "Kompaun untuk kategori pembaharuan paling lewat",
+        "zh-Hans": "最晚续签档位的罚金（Compound）",
+        "ar": "غرامة التسوية (Compound) لأحدث شريحة تجديد"
+      },
+      "summary": {
+        "en": "The latest band adds a compound amount on top of the fine."
+      }
+    },
+    {
+      "id": "R04",
+      "status": "needs_verification",
+      "source": null,
+      "verifiedAt": null,
+      "title": {
+        "en": "Passport hand-in point during EMGS processing",
+        "ms": "Waktu serahan pasport semasa proses EMGS",
+        "zh-Hans": "EMGS处理期间的护照递交时点",
+        "ar": "موعد تسليم جواز السفر أثناء معالجة EMGS"
+      },
+      "summary": {
+        "en": "Two thresholds are in circulation (50% and 90% progress). Ask the office."
+      }
+    },
+    {
+      "id": "R05",
+      "status": "needs_verification",
+      "source": null,
+      "verifiedAt": null,
+      "title": {
+        "en": "Medical check-up timing",
+        "ms": "Masa pemeriksaan kesihatan",
+        "zh-Hans": "体检时间",
+        "ar": "موعد الفحص الطبي"
+      },
+      "summary": {
+        "en": "No confirmed timing rule yet."
+      }
+    },
+    {
+      "id": "R06",
+      "status": "needs_verification",
+      "source": null,
+      "verifiedAt": null,
+      "title": {
+        "en": "Passport should have at least 18 months of validity",
+        "ms": "Pasport perlu sah sekurang-kurangnya 18 bulan",
+        "zh-Hans": "护照有效期应至少剩18个月",
+        "ar": "يجب أن يكون جواز السفر صالحًا 18 شهرًا على الأقل"
+      },
+      "summary": {
+        "en": "You are warned when less than 18 months remain."
+      }
+    },
+    {
+      "id": "R07",
+      "status": "needs_verification",
+      "source": null,
+      "verifiedAt": null,
+      "title": {
+        "en": "Insurance and i-Kad renewal window: 90 to 21 days before expiry",
+        "ms": "Tempoh pembaharuan insurans dan i-Kad: 90 hingga 21 hari sebelum tamat",
+        "zh-Hans": "保险与i-Kad续期窗口：到期前90至21天",
+        "ar": "فترة تجديد التأمين وبطاقة i-Kad: من 90 إلى 21 يومًا قبل الانتهاء"
+      },
+      "summary": {
+        "en": "Renew inside this window."
+      }
+    },
+    {
+      "id": "R08",
+      "status": "needs_verification",
+      "source": null,
+      "verifiedAt": null,
+      "title": {
+        "en": "A pass expired for more than 90 days cannot be renewed",
+        "ms": "Pas yang tamat lebih 90 hari tidak boleh diperbaharui",
+        "zh-Hans": "过期超过90天的准证无法续签",
+        "ar": "لا يمكن تجديد التصريح بعد مرور أكثر من 90 يومًا على انتهائه"
+      },
+      "summary": {
+        "en": "Contact the office. Needs verification."
+      }
+    }
+  ],
+  "fineWindows": [
+    {
+      "id": "FW0",
+      "band": "none",
+      "minDays": 50,
+      "maxDays": null,
+      "fineMyr": 0,
+      "compoundMinMyr": null,
+      "compoundMaxMyr": null,
+      "ruleId": "R02",
+      "status": "needs_verification"
+    },
+    {
+      "id": "FW1",
+      "band": "w5_7",
+      "minDays": 35,
+      "maxDays": 49,
+      "fineMyr": 50,
+      "compoundMinMyr": null,
+      "compoundMaxMyr": null,
+      "ruleId": "R02",
+      "status": "needs_verification"
+    },
+    {
+      "id": "FW2",
+      "band": "w2_4",
+      "minDays": 14,
+      "maxDays": 28,
+      "fineMyr": 100,
+      "compoundMinMyr": null,
+      "compoundMaxMyr": null,
+      "ruleId": "R02",
+      "status": "needs_verification"
+    },
+    {
+      "id": "FW3",
+      "band": "w0_2",
+      "minDays": 0,
+      "maxDays": 14,
+      "fineMyr": 150,
+      "compoundMinMyr": 1020,
+      "compoundMaxMyr": 1100,
+      "ruleId": "R02",
+      "status": "needs_verification"
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "C1",
+      "title": {
+        "en": "The compound amount for the latest band is a range, RM1,020 to RM1,100"
+      },
+      "status": "open",
+      "affects": [
+        "FW3",
+        "R03"
+      ]
+    },
+    {
+      "id": "C2",
+      "title": {
+        "en": "Passport hand-in is quoted at both 50% and 90% EMGS progress"
+      },
+      "status": "open",
+      "affects": [
+        "R04"
+      ]
+    },
+    {
+      "id": "C3",
+      "title": {
+        "en": "No fine window covers 29 to 34 days before expiry"
+      },
+      "status": "open",
+      "affects": [
+        "GAP"
+      ]
+    },
+    {
+      "id": "C4",
+      "title": {
+        "en": "Two fine windows both match 14 days before expiry"
+      },
+      "status": "open",
+      "affects": [
+        "OVERLAP"
+      ]
+    },
+    {
+      "id": "C5",
+      "title": {
+        "en": "No confirmed rule for medical check-up timing"
+      },
+      "status": "open",
+      "affects": [
+        "R05"
+      ]
+    },
+    {
+      "id": "C6",
+      "title": {
+        "en": "The 90 day cannot-renew limit is not yet confirmed"
+      },
+      "status": "open",
+      "affects": [
+        "R08"
+      ]
+    }
+  ]
+}

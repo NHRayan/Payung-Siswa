@@ -1,0 +1,21 @@
+{
+  "name": "@payung/engine",
+  "version": "2.3.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./assistant": "./assistant/index.ts",
+    "./search": "./src/search-index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@payung/contract": "workspace:*"
+  },
+  "devDependencies": {
+    "vitest": "5.1.2"
+  }
+}

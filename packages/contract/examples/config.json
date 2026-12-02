@@ -1,0 +1,26 @@
+{
+  "contractVersion": "2.3.0",
+  "releaseSha": "dev",
+  "accountsRequired": false,
+  "maintenance": false,
+  "telemetryEnabled": true,
+  "assistantMode": "lite",
+  "locales": [
+    "en",
+    "ms",
+    "zh-Hans",
+    "ar"
+  ],
+  "rtlLocales": [
+    "ar"
+  ],
+  "ruleSetVersion": 1,
+  "kitVersion": 1,
+  "privacyVersion": "2026-12-01",
+  "flags": {
+    "assistant": true,
+    "reminders": false,
+    "kit": true,
+    "contact": true
+  }
+}

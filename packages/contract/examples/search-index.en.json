@@ -1,0 +1,456 @@
+{
+  "locale": "en",
+  "ruleSetVersion": 1,
+  "kitVersion": 1,
+  "items": [
+    {
+      "id": "guide-student-pass-renewal",
+      "type": "kit",
+      "title": "Student pass renewal, step by step",
+      "text": "Twelve steps from checking the date to updating your records.",
+      "category": "student_pass",
+      "synonyms": [
+        "visa",
+        "emgs",
+        "renewal"
+      ],
+      "target": "/kit/guide-student-pass-renewal",
+      "reviewed": true
+    },
+    {
+      "id": "guide-student-pass-renewal.check_expiry",
+      "type": "guide_step",
+      "title": "Check your student pass expiry date",
+      "text": "Add the pass to the app so it can count the days for you.",
+      "category": "student_pass",
+      "synonyms": [],
+      "target": "/kit/guide-student-pass-renewal#check-expiry",
+      "reviewed": true
+    },
+    {
+      "id": "guide-student-pass-renewal.apply_by",
+      "type": "guide_step",
+      "title": "Mark your apply-by date (50 days before expiry)",
+      "text": "The app shows the date. Apply on or before it to avoid any fine.",
+      "category": "student_pass",
+      "synonyms": [],
+      "target": "/kit/guide-student-pass-renewal#apply-by",
+      "reviewed": true
+    },
+    {
+      "id": "guide-student-pass-renewal.passport_validity",
+      "type": "guide_step",
+      "title": "Confirm passport validity (18 months)",
+      "text": "You are warned when less than 18 months remain.",
+      "category": "student_pass",
+      "synonyms": [],
+      "target": "/kit/guide-student-pass-renewal#passport-validity",
+      "reviewed": true
+    },
+    {
+      "id": "guide-student-pass-renewal.insurance",
+      "type": "guide_step",
+      "title": "Confirm your insurance is valid",
+      "text": "Renew insurance in its own 90 to 21 day window.",
+      "category": "student_pass",
+      "synonyms": [],
+      "target": "/kit/guide-student-pass-renewal#insurance",
+      "reviewed": true
+    },
+    {
+      "id": "guide-student-pass-renewal.medical",
+      "type": "guide_step",
+      "title": "Book the medical check-up",
+      "text": "Timing is not confirmed. Ask the office what applies to you.",
+      "category": "student_pass",
+      "synonyms": [],
+      "target": "/kit/guide-student-pass-renewal#medical",
+      "reviewed": true
+    },
+    {
+      "id": "guide-student-pass-renewal.documents",
+      "type": "guide_step",
+      "title": "Gather the documents the MJIIT office asks for",
+      "text": "Ask the office for the current checklist.",
+      "category": "student_pass",
+      "synonyms": [],
+      "target": "/kit/guide-student-pass-renewal#documents",
+      "reviewed": true
+    },
+    {
+      "id": "guide-student-pass-renewal.office_visit",
+      "type": "guide_step",
+      "title": "Visit the MJIIT office, Level 2",
+      "text": "The office is on the second floor of the MJIIT building.",
+      "category": "student_pass",
+      "synonyms": [],
+      "target": "/kit/guide-student-pass-renewal#office-visit",
+      "reviewed": true
+    },
+    {
+      "id": "guide-student-pass-renewal.submit",
+      "type": "guide_step",
+      "title": "Submit the renewal application",
+      "text": "Keep a copy of every receipt.",
+      "category": "student_pass",
+      "synonyms": [],
+      "target": "/kit/guide-student-pass-renewal#submit",
+      "reviewed": true
+    },
+    {
+      "id": "guide-student-pass-renewal.track",
+      "type": "guide_step",
+      "title": "Track the EMGS progress",
+      "text": "Note the percentage in the app.",
+      "category": "student_pass",
+      "synonyms": [],
+      "target": "/kit/guide-student-pass-renewal#track",
+      "reviewed": true
+    },
+    {
+      "id": "guide-student-pass-renewal.hand_in",
+      "type": "guide_step",
+      "title": "Hand in your passport when the office confirms",
+      "text": "The 50% and 90% points are both quoted, so wait for the office to confirm.",
+      "category": "student_pass",
+      "synonyms": [],
+      "target": "/kit/guide-student-pass-renewal#hand-in",
+      "reviewed": true
+    },
+    {
+      "id": "guide-student-pass-renewal.collect",
+      "type": "guide_step",
+      "title": "Collect your passport and new pass",
+      "text": "Check the new expiry date on the pass.",
+      "category": "student_pass",
+      "synonyms": [],
+      "target": "/kit/guide-student-pass-renewal#collect",
+      "reviewed": true
+    },
+    {
+      "id": "guide-student-pass-renewal.update",
+      "type": "guide_step",
+      "title": "Update your records in the app",
+      "text": "Enter the new expiry date.",
+      "category": "student_pass",
+      "synonyms": [],
+      "target": "/kit/guide-student-pass-renewal#update",
+      "reviewed": true
+    },
+    {
+      "id": "link-mjiit-undergraduate",
+      "type": "kit",
+      "title": "MJIIT undergraduate information",
+      "text": "The official page the student kit is based on.",
+      "category": "academic",
+      "synonyms": [
+        "undergraduate",
+        "programme",
+        "student kit"
+      ],
+      "target": "/kit/link-mjiit-undergraduate",
+      "reviewed": true
+    },
+    {
+      "id": "link-mjiit-home",
+      "type": "kit",
+      "title": "MJIIT home page",
+      "text": "News and contacts from the institute.",
+      "category": "academic",
+      "synonyms": [],
+      "target": "/kit/link-mjiit-home",
+      "reviewed": true
+    },
+    {
+      "id": "link-utm-home",
+      "type": "kit",
+      "title": "UTM home page",
+      "text": "University-wide notices.",
+      "category": "university",
+      "synonyms": [],
+      "target": "/kit/link-utm-home",
+      "reviewed": true
+    },
+    {
+      "id": "link-utm-international",
+      "type": "kit",
+      "title": "UTM international students (to confirm)",
+      "text": "The link is unconfirmed. The weekly link check will flag it if it is broken.",
+      "category": "university",
+      "synonyms": [],
+      "target": "/kit/link-utm-international",
+      "reviewed": true
+    },
+    {
+      "id": "mjiit-office",
+      "type": "office",
+      "title": "MJIIT General Office",
+      "text": "Student pass renewal questions. Passport hand-in guidance. General student enquiries. MJIIT Building Level 2",
+      "category": "UTM Kuala Lumpur",
+      "synonyms": [
+        "renew_student_pass",
+        "general_enquiry"
+      ],
+      "target": "/offices/mjiit-office",
+      "reviewed": true
+    },
+    {
+      "id": "intl-student-support",
+      "type": "office",
+      "title": "International Student Support (to confirm)",
+      "text": "Visa and pass support",
+      "category": "UTM Kuala Lumpur",
+      "synonyms": [
+        "renew_student_pass",
+        "renew_ikad"
+      ],
+      "target": "/offices/intl-student-support",
+      "reviewed": true
+    },
+    {
+      "id": "student-affairs",
+      "type": "office",
+      "title": "Student Affairs (to confirm)",
+      "text": "Welfare and general support",
+      "category": "UTM Kuala Lumpur",
+      "synonyms": [
+        "general_enquiry"
+      ],
+      "target": "/offices/student-affairs",
+      "reviewed": true
+    },
+    {
+      "id": "health-insurance-desk",
+      "type": "office",
+      "title": "Health and Insurance Desk (to confirm)",
+      "text": "Insurance questions. Medical check-up guidance",
+      "category": "UTM Kuala Lumpur",
+      "synonyms": [
+        "renew_insurance",
+        "medical_checkup"
+      ],
+      "target": "/offices/health-insurance-desk",
+      "reviewed": true
+    },
+    {
+      "id": "R01",
+      "type": "rule",
+      "title": "Apply at least 50 days before the pass expires",
+      "text": "The apply-by date is the expiry date minus 50 days.",
+      "category": null,
+      "synonyms": [],
+      "target": "/rules#R01",
+      "reviewed": true
+    },
+    {
+      "id": "R02",
+      "type": "rule",
+      "title": "Late renewal fine bands",
+      "text": "The fine depends on how many days before expiry you apply.",
+      "category": null,
+      "synonyms": [],
+      "target": "/rules#R02",
+      "reviewed": true
+    },
+    {
+      "id": "R03",
+      "type": "rule",
+      "title": "Compound for the latest renewal band",
+      "text": "The latest band adds a compound amount on top of the fine.",
+      "category": null,
+      "synonyms": [],
+      "target": "/rules#R03",
+      "reviewed": true
+    },
+    {
+      "id": "R04",
+      "type": "rule",
+      "title": "Passport hand-in point during EMGS processing",
+      "text": "Two thresholds are in circulation (50% and 90% progress). Ask the office.",
+      "category": null,
+      "synonyms": [],
+      "target": "/rules#R04",
+      "reviewed": true
+    },
+    {
+      "id": "R05",
+      "type": "rule",
+      "title": "Medical check-up timing",
+      "text": "No confirmed timing rule yet.",
+      "category": null,
+      "synonyms": [],
+      "target": "/rules#R05",
+      "reviewed": true
+    },
+    {
+      "id": "R06",
+      "type": "rule",
+      "title": "Passport should have at least 18 months of validity",
+      "text": "You are warned when less than 18 months remain.",
+      "category": null,
+      "synonyms": [],
+      "target": "/rules#R06",
+      "reviewed": true
+    },
+    {
+      "id": "R07",
+      "type": "rule",
+      "title": "Insurance and i-Kad renewal window: 90 to 21 days before expiry",
+      "text": "Renew inside this window.",
+      "category": null,
+      "synonyms": [],
+      "target": "/rules#R07",
+      "reviewed": true
+    },
+    {
+      "id": "R08",
+      "type": "rule",
+      "title": "A pass expired for more than 90 days cannot be renewed",
+      "text": "Contact the office. Needs verification.",
+      "category": null,
+      "synonyms": [],
+      "target": "/rules#R08",
+      "reviewed": true
+    },
+    {
+      "id": "renew_student_pass",
+      "type": "task",
+      "title": "Renew my student pass",
+      "text": "Dates, fine bands and the steps to follow.",
+      "category": null,
+      "synonyms": [
+        "student pass",
+        "emgs",
+        "visa",
+        "renew"
+      ],
+      "target": "/help/renew_student_pass",
+      "reviewed": true
+    },
+    {
+      "id": "renew_passport",
+      "type": "task",
+      "title": "Check my passport validity",
+      "text": "You are warned when less than 18 months remain.",
+      "category": null,
+      "synonyms": [
+        "passport",
+        "validity"
+      ],
+      "target": "/help/renew_passport",
+      "reviewed": true
+    },
+    {
+      "id": "renew_insurance",
+      "type": "task",
+      "title": "Renew my insurance",
+      "text": "Renew between 90 and 21 days before expiry.",
+      "category": null,
+      "synonyms": [
+        "insurance"
+      ],
+      "target": "/help/renew_insurance",
+      "reviewed": true
+    },
+    {
+      "id": "renew_ikad",
+      "type": "task",
+      "title": "Renew my i-Kad",
+      "text": "Renew between 90 and 21 days before expiry.",
+      "category": null,
+      "synonyms": [
+        "ikad",
+        "i-kad"
+      ],
+      "target": "/help/renew_ikad",
+      "reviewed": true
+    },
+    {
+      "id": "medical_checkup",
+      "type": "task",
+      "title": "Plan my medical check-up",
+      "text": "Timing is not confirmed yet.",
+      "category": null,
+      "synonyms": [
+        "medical",
+        "check-up"
+      ],
+      "target": "/help/medical_checkup",
+      "reviewed": true
+    },
+    {
+      "id": "general_enquiry",
+      "type": "task",
+      "title": "Ask the office",
+      "text": "Find who to ask and where they are.",
+      "category": null,
+      "synonyms": [
+        "help",
+        "office",
+        "contact"
+      ],
+      "target": "/help/general_enquiry",
+      "reviewed": true
+    },
+    {
+      "id": "faq-apply-by",
+      "type": "faq",
+      "title": "When must I apply to renew?",
+      "text": "When must I apply to renew?",
+      "category": null,
+      "synonyms": [],
+      "target": "/help#faq-apply-by",
+      "reviewed": true
+    },
+    {
+      "id": "faq-fine",
+      "type": "faq",
+      "title": "How much is the late fine?",
+      "text": "How much is the late fine?",
+      "category": null,
+      "synonyms": [],
+      "target": "/help#faq-fine",
+      "reviewed": true
+    },
+    {
+      "id": "faq-passport",
+      "type": "faq",
+      "title": "When should I renew my passport?",
+      "text": "When should I renew my passport?",
+      "category": null,
+      "synonyms": [],
+      "target": "/help#faq-passport",
+      "reviewed": true
+    },
+    {
+      "id": "faq-handin",
+      "type": "faq",
+      "title": "When do I hand in my passport?",
+      "text": "When do I hand in my passport?",
+      "category": null,
+      "synonyms": [],
+      "target": "/help#faq-handin",
+      "reviewed": true
+    },
+    {
+      "id": "faq-office",
+      "type": "faq",
+      "title": "Where is the MJIIT office?",
+      "text": "Where is the MJIIT office?",
+      "category": null,
+      "synonyms": [],
+      "target": "/help#faq-office",
+      "reviewed": true
+    },
+    {
+      "id": "faq-expired",
+      "type": "faq",
+      "title": "What if my pass already expired?",
+      "text": "What if my pass already expired?",
+      "category": null,
+      "synonyms": [],
+      "target": "/help#faq-expired",
+      "reviewed": true
+    }
+  ]
+}

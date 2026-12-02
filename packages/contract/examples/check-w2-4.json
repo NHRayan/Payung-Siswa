@@ -1,0 +1,50 @@
+{
+  "type": "student_pass",
+  "expiry": "2026-12-21",
+  "today": "2026-12-01",
+  "daysBeforeExpiry": 20,
+  "status": "needs_verification",
+  "band": "w2_4",
+  "window": null,
+  "applyBy": null,
+  "fine": {
+    "minMyr": 100,
+    "maxMyr": 100
+  },
+  "compound": null,
+  "total": {
+    "minMyr": 100,
+    "maxMyr": 100
+  },
+  "monthsRemaining": null,
+  "action": "apply_now",
+  "reasons": [
+    "RULE_UNVERIFIED"
+  ],
+  "conflicts": [],
+  "proof": [
+    {
+      "key": "days_before_expiry",
+      "params": {
+        "d": 20
+      }
+    },
+    {
+      "key": "apply_by",
+      "params": {
+        "expiry": "2026-12-21",
+        "days": 50,
+        "applyBy": null
+      }
+    },
+    {
+      "key": "fine_window",
+      "params": {
+        "id": "FW2",
+        "band": "w2_4",
+        "fineMyr": 100
+      }
+    }
+  ],
+  "ruleSetVersion": 1
+}

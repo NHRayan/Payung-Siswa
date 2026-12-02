@@ -1,0 +1,140 @@
+[
+  {
+    "id": "renew_student_pass",
+    "title": {
+      "en": "Renew my student pass",
+      "ms": "Perbaharui pas pelajar",
+      "zh-Hans": "续签学生准证",
+      "ar": "تجديد تصريح الطالب"
+    },
+    "summary": {
+      "en": "Dates, fine bands and the steps to follow."
+    },
+    "obligationType": "student_pass",
+    "kitIds": [
+      "guide-student-pass-renewal"
+    ],
+    "officeIds": [
+      "mjiit-office",
+      "intl-student-support"
+    ],
+    "keywords": [
+      "student pass",
+      "emgs",
+      "visa",
+      "renew"
+    ]
+  },
+  {
+    "id": "renew_passport",
+    "title": {
+      "en": "Check my passport validity",
+      "ms": "Semak kesahan pasport",
+      "zh-Hans": "检查护照有效期",
+      "ar": "التحقق من صلاحية جواز السفر"
+    },
+    "summary": {
+      "en": "You are warned when less than 18 months remain."
+    },
+    "obligationType": "passport",
+    "kitIds": [
+      "guide-passport-insurance"
+    ],
+    "officeIds": [
+      "intl-student-support"
+    ],
+    "keywords": [
+      "passport",
+      "validity"
+    ]
+  },
+  {
+    "id": "renew_insurance",
+    "title": {
+      "en": "Renew my insurance",
+      "ms": "Perbaharui insurans",
+      "zh-Hans": "续保",
+      "ar": "تجديد التأمين"
+    },
+    "summary": {
+      "en": "Renew between 90 and 21 days before expiry."
+    },
+    "obligationType": "insurance",
+    "kitIds": [
+      "guide-passport-insurance"
+    ],
+    "officeIds": [
+      "health-insurance-desk"
+    ],
+    "keywords": [
+      "insurance"
+    ]
+  },
+  {
+    "id": "renew_ikad",
+    "title": {
+      "en": "Renew my i-Kad",
+      "ms": "Perbaharui i-Kad",
+      "zh-Hans": "续期i-Kad",
+      "ar": "تجديد بطاقة i-Kad"
+    },
+    "summary": {
+      "en": "Renew between 90 and 21 days before expiry."
+    },
+    "obligationType": "ikad",
+    "kitIds": [],
+    "officeIds": [
+      "intl-student-support"
+    ],
+    "keywords": [
+      "ikad",
+      "i-kad"
+    ]
+  },
+  {
+    "id": "medical_checkup",
+    "title": {
+      "en": "Plan my medical check-up",
+      "ms": "Rancang pemeriksaan kesihatan",
+      "zh-Hans": "安排体检",
+      "ar": "التخطيط للفحص الطبي"
+    },
+    "summary": {
+      "en": "Timing is not confirmed yet."
+    },
+    "obligationType": "medical_checkup",
+    "kitIds": [],
+    "officeIds": [
+      "health-insurance-desk"
+    ],
+    "keywords": [
+      "medical",
+      "check-up"
+    ]
+  },
+  {
+    "id": "general_enquiry",
+    "title": {
+      "en": "Ask the office",
+      "ms": "Tanya pejabat",
+      "zh-Hans": "咨询办公室",
+      "ar": "اسأل المكتب"
+    },
+    "summary": {
+      "en": "Find who to ask and where they are."
+    },
+    "obligationType": null,
+    "kitIds": [
+      "link-mjiit-undergraduate"
+    ],
+    "officeIds": [
+      "mjiit-office",
+      "student-affairs"
+    ],
+    "keywords": [
+      "help",
+      "office",
+      "contact"
+    ]
+  }
+]

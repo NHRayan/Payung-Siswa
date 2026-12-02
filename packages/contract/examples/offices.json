@@ -1,0 +1,118 @@
+[
+  {
+    "id": "mjiit-office",
+    "name": {
+      "en": "MJIIT General Office",
+      "ms": "Pejabat Am MJIIT",
+      "zh-Hans": "MJIIT综合办公室",
+      "ar": "المكتب العام لـ MJIIT"
+    },
+    "campus": "UTM Kuala Lumpur",
+    "building": "MJIIT Building",
+    "floor": "2",
+    "room": null,
+    "lat": null,
+    "lng": null,
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=MJIIT%20UTM%20Kuala%20Lumpur",
+    "hours": null,
+    "services": [
+      {
+        "en": "Student pass renewal questions"
+      },
+      {
+        "en": "Passport hand-in guidance"
+      },
+      {
+        "en": "General student enquiries"
+      }
+    ],
+    "taskKeywords": [
+      "renew_student_pass",
+      "general_enquiry"
+    ],
+    "status": "needs_verification"
+  },
+  {
+    "id": "intl-student-support",
+    "name": {
+      "en": "International Student Support (to confirm)",
+      "ms": "Sokongan Pelajar Antarabangsa (untuk disahkan)",
+      "zh-Hans": "国际学生支持（待确认）",
+      "ar": "دعم الطلاب الدوليين (بانتظار التأكيد)"
+    },
+    "campus": "UTM Kuala Lumpur",
+    "building": null,
+    "floor": null,
+    "room": null,
+    "lat": null,
+    "lng": null,
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=UTM%20Kuala%20Lumpur%20international%20student",
+    "hours": null,
+    "services": [
+      {
+        "en": "Visa and pass support"
+      }
+    ],
+    "taskKeywords": [
+      "renew_student_pass",
+      "renew_ikad"
+    ],
+    "status": "needs_verification"
+  },
+  {
+    "id": "student-affairs",
+    "name": {
+      "en": "Student Affairs (to confirm)",
+      "ms": "Hal Ehwal Pelajar (untuk disahkan)",
+      "zh-Hans": "学生事务处（待确认）",
+      "ar": "شؤون الطلاب (بانتظار التأكيد)"
+    },
+    "campus": "UTM Kuala Lumpur",
+    "building": null,
+    "floor": null,
+    "room": null,
+    "lat": null,
+    "lng": null,
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=UTM%20Kuala%20Lumpur%20student%20affairs",
+    "hours": null,
+    "services": [
+      {
+        "en": "Welfare and general support"
+      }
+    ],
+    "taskKeywords": [
+      "general_enquiry"
+    ],
+    "status": "needs_verification"
+  },
+  {
+    "id": "health-insurance-desk",
+    "name": {
+      "en": "Health and Insurance Desk (to confirm)",
+      "ms": "Kaunter Kesihatan dan Insurans (untuk disahkan)",
+      "zh-Hans": "健康与保险柜台（待确认）",
+      "ar": "مكتب الصحة والتأمين (بانتظار التأكيد)"
+    },
+    "campus": "UTM Kuala Lumpur",
+    "building": null,
+    "floor": null,
+    "room": null,
+    "lat": null,
+    "lng": null,
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=UTM%20Kuala%20Lumpur%20health%20centre",
+    "hours": null,
+    "services": [
+      {
+        "en": "Insurance questions"
+      },
+      {
+        "en": "Medical check-up guidance"
+      }
+    ],
+    "taskKeywords": [
+      "renew_insurance",
+      "medical_checkup"
+    ],
+    "status": "needs_verification"
+  }
+]

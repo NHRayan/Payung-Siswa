@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "RATE_LIMITED",
+    "message": "Example RATE_LIMITED message.",
+    "requestId": "req_0123456789abcdef"
+  }
+}

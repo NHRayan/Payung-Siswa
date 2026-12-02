@@ -1,0 +1,15 @@
+{
+  "error": {
+    "code": "VALIDATION",
+    "message": "Example VALIDATION message.",
+    "requestId": "req_0123456789abcdef",
+    "details": [
+      {
+        "path": [
+          "message"
+        ],
+        "message": "Required"
+      }
+    ]
+  }
+}

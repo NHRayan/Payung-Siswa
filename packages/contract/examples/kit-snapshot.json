@@ -1,0 +1,378 @@
+{
+  "version": 1,
+  "publishedAt": "2026-12-01T00:00:00.000Z",
+  "items": [
+    {
+      "audience": {},
+      "status": "needs_verification",
+      "trackChanges": false,
+      "linkState": "unchecked",
+      "synonyms": {
+        "en": [
+          "visa",
+          "emgs",
+          "renewal"
+        ],
+        "ar": [
+          "تأشيرة",
+          "تجديد",
+          "اقامة"
+        ],
+        "zh-Hans": [
+          "签证",
+          "续签",
+          "准证"
+        ]
+      },
+      "guide": {
+        "steps": [
+          {
+            "key": "check_expiry",
+            "title": {
+              "en": "Check your student pass expiry date",
+              "ms": "Semak tarikh tamat pas pelajar",
+              "zh-Hans": "查看学生准证到期日",
+              "ar": "تحقق من تاريخ انتهاء تصريح الطالب"
+            },
+            "body": {
+              "en": "Add the pass to the app so it can count the days for you."
+            }
+          },
+          {
+            "key": "apply_by",
+            "title": {
+              "en": "Mark your apply-by date (50 days before expiry)",
+              "ms": "Tandakan tarikh akhir memohon (50 hari sebelum tamat)",
+              "zh-Hans": "标记最迟申请日（到期前50天）",
+              "ar": "حدّد آخر موعد للتقديم (قبل 50 يومًا من الانتهاء)"
+            },
+            "body": {
+              "en": "The app shows the date. Apply on or before it to avoid any fine."
+            }
+          },
+          {
+            "key": "passport_validity",
+            "title": {
+              "en": "Confirm passport validity (18 months)",
+              "ms": "Pastikan pasport sah (18 bulan)",
+              "zh-Hans": "确认护照有效期（18个月）",
+              "ar": "تأكد من صلاحية جواز السفر (18 شهرًا)"
+            },
+            "body": {
+              "en": "You are warned when less than 18 months remain."
+            }
+          },
+          {
+            "key": "insurance",
+            "title": {
+              "en": "Confirm your insurance is valid",
+              "ms": "Pastikan insurans masih sah",
+              "zh-Hans": "确认保险仍然有效",
+              "ar": "تأكد من سريان التأمين"
+            },
+            "body": {
+              "en": "Renew insurance in its own 90 to 21 day window."
+            }
+          },
+          {
+            "key": "medical",
+            "title": {
+              "en": "Book the medical check-up",
+              "ms": "Tempah pemeriksaan kesihatan",
+              "zh-Hans": "预约体检",
+              "ar": "احجز الفحص الطبي"
+            },
+            "body": {
+              "en": "Timing is not confirmed. Ask the office what applies to you."
+            }
+          },
+          {
+            "key": "documents",
+            "title": {
+              "en": "Gather the documents the MJIIT office asks for",
+              "ms": "Sediakan dokumen yang diminta pejabat MJIIT",
+              "zh-Hans": "准备MJIIT办公室要求的文件",
+              "ar": "جهّز المستندات التي يطلبها مكتب MJIIT"
+            },
+            "body": {
+              "en": "Ask the office for the current checklist."
+            }
+          },
+          {
+            "key": "office_visit",
+            "title": {
+              "en": "Visit the MJIIT office, Level 2",
+              "ms": "Pergi ke pejabat MJIIT, Aras 2",
+              "zh-Hans": "前往MJIIT办公室（二楼）",
+              "ar": "توجّه إلى مكتب MJIIT في الطابق الثاني"
+            },
+            "body": {
+              "en": "The office is on the second floor of the MJIIT building."
+            }
+          },
+          {
+            "key": "submit",
+            "title": {
+              "en": "Submit the renewal application",
+              "ms": "Hantar permohonan pembaharuan",
+              "zh-Hans": "提交续签申请",
+              "ar": "قدّم طلب التجديد"
+            },
+            "body": {
+              "en": "Keep a copy of every receipt."
+            }
+          },
+          {
+            "key": "track",
+            "title": {
+              "en": "Track the EMGS progress",
+              "ms": "Jejak kemajuan EMGS",
+              "zh-Hans": "跟踪EMGS进度",
+              "ar": "تابع تقدّم EMGS"
+            },
+            "body": {
+              "en": "Note the percentage in the app."
+            }
+          },
+          {
+            "key": "hand_in",
+            "title": {
+              "en": "Hand in your passport when the office confirms",
+              "ms": "Serahkan pasport apabila pejabat mengesahkan",
+              "zh-Hans": "办公室确认后递交护照",
+              "ar": "سلّم جواز السفر عندما يؤكد المكتب ذلك"
+            },
+            "body": {
+              "en": "The 50% and 90% points are both quoted, so wait for the office to confirm."
+            }
+          },
+          {
+            "key": "collect",
+            "title": {
+              "en": "Collect your passport and new pass",
+              "ms": "Ambil pasport dan pas baharu",
+              "zh-Hans": "领取护照和新准证",
+              "ar": "استلم جواز السفر والتصريح الجديد"
+            },
+            "body": {
+              "en": "Check the new expiry date on the pass."
+            }
+          },
+          {
+            "key": "update",
+            "title": {
+              "en": "Update your records in the app",
+              "ms": "Kemas kini rekod anda dalam aplikasi",
+              "zh-Hans": "在应用中更新记录",
+              "ar": "حدّث سجلاتك في التطبيق"
+            },
+            "body": {
+              "en": "Enter the new expiry date."
+            }
+          }
+        ]
+      },
+      "id": "guide-student-pass-renewal",
+      "category": "student_pass",
+      "kind": "guide",
+      "sort": 1,
+      "title": {
+        "en": "Student pass renewal, step by step",
+        "ms": "Pembaharuan pas pelajar, langkah demi langkah",
+        "zh-Hans": "学生准证续签分步指南",
+        "ar": "تجديد تصريح الطالب خطوة بخطوة"
+      },
+      "summary": {
+        "en": "Twelve steps from checking the date to updating your records."
+      },
+      "url": "https://mjiit.utm.my/undergraduate/",
+      "sourceTitle": "MJIIT undergraduate page"
+    },
+    {
+      "audience": {},
+      "status": "draft",
+      "trackChanges": false,
+      "linkState": "unchecked",
+      "synonyms": {},
+      "guide": {
+        "steps": [
+          {
+            "key": "passport_check",
+            "title": {
+              "en": "Check passport expiry"
+            },
+            "body": {
+              "en": "Warn level is under 18 months."
+            }
+          },
+          {
+            "key": "passport_renew",
+            "title": {
+              "en": "Start passport renewal with your embassy"
+            },
+            "body": {
+              "en": "Follow your embassy instructions."
+            }
+          },
+          {
+            "key": "insurance_check",
+            "title": {
+              "en": "Check insurance expiry"
+            },
+            "body": {
+              "en": "Window is 90 to 21 days before expiry."
+            }
+          },
+          {
+            "key": "insurance_renew",
+            "title": {
+              "en": "Renew the insurance"
+            },
+            "body": {
+              "en": "Keep the policy document."
+            }
+          },
+          {
+            "key": "ikad_check",
+            "title": {
+              "en": "Check i-Kad expiry"
+            },
+            "body": {
+              "en": "Window is 90 to 21 days before expiry."
+            }
+          },
+          {
+            "key": "record",
+            "title": {
+              "en": "Update the dates in the app"
+            },
+            "body": {
+              "en": "Enter the new expiry dates."
+            }
+          }
+        ]
+      },
+      "id": "guide-passport-insurance",
+      "category": "documents",
+      "kind": "guide",
+      "sort": 2,
+      "title": {
+        "en": "Passport, insurance and i-Kad",
+        "ms": "Pasport, insurans dan i-Kad",
+        "zh-Hans": "护照、保险与i-Kad",
+        "ar": "جواز السفر والتأمين وبطاقة i-Kad"
+      },
+      "summary": {
+        "en": "Draft guide for the other documents you need to keep valid."
+      },
+      "url": "https://mjiit.utm.my/undergraduate/",
+      "sourceTitle": "MJIIT undergraduate page"
+    },
+    {
+      "audience": {},
+      "status": "needs_verification",
+      "trackChanges": true,
+      "linkState": "unchecked",
+      "synonyms": {
+        "en": [
+          "undergraduate",
+          "programme",
+          "student kit"
+        ],
+        "ar": [
+          "طالب",
+          "جامعي"
+        ],
+        "zh-Hans": [
+          "本科",
+          "学生"
+        ]
+      },
+      "guide": null,
+      "id": "link-mjiit-undergraduate",
+      "category": "academic",
+      "kind": "link",
+      "sort": 3,
+      "title": {
+        "en": "MJIIT undergraduate information",
+        "ms": "Maklumat prasiswazah MJIIT",
+        "zh-Hans": "MJIIT本科信息",
+        "ar": "معلومات المرحلة الجامعية في MJIIT"
+      },
+      "summary": {
+        "en": "The official page the student kit is based on."
+      },
+      "url": "https://mjiit.utm.my/undergraduate/",
+      "sourceTitle": "MJIIT undergraduate page"
+    },
+    {
+      "audience": {},
+      "status": "needs_verification",
+      "trackChanges": false,
+      "linkState": "unchecked",
+      "synonyms": {},
+      "guide": null,
+      "id": "link-mjiit-home",
+      "category": "academic",
+      "kind": "link",
+      "sort": 4,
+      "title": {
+        "en": "MJIIT home page",
+        "ms": "Laman utama MJIIT",
+        "zh-Hans": "MJIIT主页",
+        "ar": "الصفحة الرئيسية لـ MJIIT"
+      },
+      "summary": {
+        "en": "News and contacts from the institute."
+      },
+      "url": "https://mjiit.utm.my/",
+      "sourceTitle": "MJIIT website"
+    },
+    {
+      "audience": {},
+      "status": "needs_verification",
+      "trackChanges": false,
+      "linkState": "unchecked",
+      "synonyms": {},
+      "guide": null,
+      "id": "link-utm-home",
+      "category": "university",
+      "kind": "link",
+      "sort": 5,
+      "title": {
+        "en": "UTM home page",
+        "ms": "Laman utama UTM",
+        "zh-Hans": "UTM主页",
+        "ar": "الصفحة الرئيسية لـ UTM"
+      },
+      "summary": {
+        "en": "University-wide notices."
+      },
+      "url": "https://www.utm.my/",
+      "sourceTitle": "UTM website"
+    },
+    {
+      "audience": {},
+      "status": "needs_verification",
+      "trackChanges": false,
+      "linkState": "unchecked",
+      "synonyms": {},
+      "guide": null,
+      "id": "link-utm-international",
+      "category": "university",
+      "kind": "link",
+      "sort": 6,
+      "title": {
+        "en": "UTM international students (to confirm)",
+        "ms": "Pelajar antarabangsa UTM (untuk disahkan)",
+        "zh-Hans": "UTM国际学生（待确认）",
+        "ar": "الطلاب الدوليون في UTM (بانتظار التأكيد)"
+      },
+      "summary": {
+        "en": "The link is unconfirmed. The weekly link check will flag it if it is broken."
+      },
+      "url": "https://international.utm.my/",
+      "sourceTitle": "UTM international (to verify)"
+    }
+  ]
+}

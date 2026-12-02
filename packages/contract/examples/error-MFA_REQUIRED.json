@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "MFA_REQUIRED",
+    "message": "Example MFA_REQUIRED message.",
+    "requestId": "req_0123456789abcdef"
+  }
+}

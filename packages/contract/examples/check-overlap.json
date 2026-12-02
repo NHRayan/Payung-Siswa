@@ -1,0 +1,73 @@
+{
+  "type": "student_pass",
+  "expiry": "2026-12-15",
+  "today": "2026-12-01",
+  "daysBeforeExpiry": 14,
+  "status": "needs_verification",
+  "band": "overlap",
+  "window": null,
+  "applyBy": null,
+  "fine": {
+    "minMyr": 100,
+    "maxMyr": 150
+  },
+  "compound": {
+    "minMyr": 1020,
+    "maxMyr": 1100
+  },
+  "total": {
+    "minMyr": 100,
+    "maxMyr": 1250
+  },
+  "monthsRemaining": null,
+  "action": "apply_now",
+  "reasons": [
+    "OVERLAP",
+    "RULE_UNVERIFIED",
+    "CONFLICT_OPEN"
+  ],
+  "conflicts": [
+    "C1",
+    "C4"
+  ],
+  "proof": [
+    {
+      "key": "days_before_expiry",
+      "params": {
+        "d": 14
+      }
+    },
+    {
+      "key": "apply_by",
+      "params": {
+        "expiry": "2026-12-15",
+        "days": 50,
+        "applyBy": null
+      }
+    },
+    {
+      "key": "fine_window",
+      "params": {
+        "id": "FW2",
+        "band": "w2_4",
+        "fineMyr": 100
+      }
+    },
+    {
+      "key": "fine_window",
+      "params": {
+        "id": "FW3",
+        "band": "w0_2",
+        "fineMyr": 150
+      }
+    },
+    {
+      "key": "compound",
+      "params": {
+        "minMyr": 1020,
+        "maxMyr": 1100
+      }
+    }
+  ],
+  "ruleSetVersion": 1
+}

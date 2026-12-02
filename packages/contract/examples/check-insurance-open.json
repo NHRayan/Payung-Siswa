@@ -1,0 +1,33 @@
+{
+  "type": "insurance",
+  "expiry": "2027-01-30",
+  "today": "2026-12-01",
+  "daysBeforeExpiry": 60,
+  "status": "ok",
+  "band": null,
+  "window": "open",
+  "applyBy": null,
+  "fine": null,
+  "compound": null,
+  "total": null,
+  "monthsRemaining": null,
+  "action": "renew_soon",
+  "reasons": [],
+  "conflicts": [],
+  "proof": [
+    {
+      "key": "days_before_expiry",
+      "params": {
+        "d": 60
+      }
+    },
+    {
+      "key": "renewal_window",
+      "params": {
+        "fromDays": 90,
+        "toDays": 21
+      }
+    }
+  ],
+  "ruleSetVersion": 1
+}

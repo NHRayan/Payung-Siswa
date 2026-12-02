@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "ACCOUNTS_REQUIRED",
+    "message": "Example ACCOUNTS_REQUIRED message.",
+    "requestId": "req_0123456789abcdef"
+  }
+}

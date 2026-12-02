@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "INTERNAL",
+    "message": "Example INTERNAL message.",
+    "requestId": "req_0123456789abcdef"
+  }
+}

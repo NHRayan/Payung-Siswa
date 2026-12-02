@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "type": "student_pass",
+      "expiry": "2027-03-15",
+      "label": null,
+      "updatedAt": "2026-12-01T08:00:00.000Z"
+    }
+  ]
+}

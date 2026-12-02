@@ -1,0 +1,32 @@
+{
+  "name": "payung-siswa",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Payung Siswa monorepo. Author: Nahid Hasan Rayan (NHR)",
+  "packageManager": "pnpm@12.25.1",
+  "engines": {
+    "node": ">=22 <23"
+  },
+  "scripts": {
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "build": "pnpm --filter web build",
+    "gen:examples": "tsx tools/gen-examples.ts",
+    "gen:seed": "tsx tools/gen-seed.ts",
+    "check:headers": "tsx tools/check-headers.ts",
+    "check:secrets": "tsx tools/check-secrets.ts",
+    "db:test": "bash supabase/tests/run.sh",
+    "check": "pnpm check:headers && pnpm check:secrets && pnpm typecheck && pnpm test"
+  },
+  "devDependencies": {
+    "@payung/contract": "workspace:*",
+    "@payung/engine": "workspace:*",
+    "@types/node": "26.6.11",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}

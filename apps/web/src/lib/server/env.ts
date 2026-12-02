@@ -1,0 +1,27 @@
+// Author: Nahid Hasan Rayan (NHR)
+import { z } from 'zod'
+
+const Schema = z.object({
+  DATABASE_URL: z.string().min(1),
+  DATABASE_SSL: z.string().default('true'),
+  SUPABASE_URL: z.string().url(),
+  SUPABASE_ANON_KEY: z.string().min(1),
+  SUPABASE_SERVICE_ROLE_KEY: z.string().min(1),
+  SITE_URL: z.string().url(),
+  ALLOWED_ORIGINS: z.string().default(''),
+  CRON_SECRET: z.string().min(16),
+  RATE_LIMIT_SALT: z.string().min(16),
+  SENTRY_DSN: z.string().optional(),
+  RELEASE_SHA: z.string().default('dev'),
+})
+export type Env = z.infer<typeof Schema>
+
+let cached: Env | null = null
+/** Parsed lazily so `next build` never needs secrets. */
+export function env(): Env {
+  if (cached) return cached
+  const raw: Record<string, string | undefined> = { ...process.env, RELEASE_SHA: process.env.VERCEL_GIT_COMMIT_SHA ?? process.env.RELEASE_SHA }
+  for (const k of Object.keys(raw)) if (raw[k] === '') delete raw[k]
+  cached = Schema.parse(raw)
+  return cached
+}

@@ -1,0 +1,46 @@
+{
+  "type": "student_pass",
+  "expiry": "2027-01-01",
+  "today": "2026-12-01",
+  "daysBeforeExpiry": 31,
+  "status": "needs_verification",
+  "band": "gap",
+  "window": null,
+  "applyBy": null,
+  "fine": null,
+  "compound": null,
+  "total": null,
+  "monthsRemaining": null,
+  "action": "apply_now",
+  "reasons": [
+    "GAP",
+    "RULE_UNVERIFIED",
+    "CONFLICT_OPEN"
+  ],
+  "conflicts": [
+    "C3"
+  ],
+  "proof": [
+    {
+      "key": "days_before_expiry",
+      "params": {
+        "d": 31
+      }
+    },
+    {
+      "key": "apply_by",
+      "params": {
+        "expiry": "2027-01-01",
+        "days": 50,
+        "applyBy": null
+      }
+    },
+    {
+      "key": "gap",
+      "params": {
+        "d": 31
+      }
+    }
+  ],
+  "ruleSetVersion": 1
+}

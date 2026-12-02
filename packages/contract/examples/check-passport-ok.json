@@ -1,0 +1,33 @@
+{
+  "type": "passport",
+  "expiry": "2029-01-01",
+  "today": "2026-12-01",
+  "daysBeforeExpiry": 762,
+  "status": "ok",
+  "band": null,
+  "window": "ok",
+  "applyBy": null,
+  "fine": null,
+  "compound": null,
+  "total": null,
+  "monthsRemaining": 25,
+  "action": "none",
+  "reasons": [],
+  "conflicts": [],
+  "proof": [
+    {
+      "key": "days_before_expiry",
+      "params": {
+        "d": 762
+      }
+    },
+    {
+      "key": "passport_months",
+      "params": {
+        "months": 25,
+        "warnBelow": 18
+      }
+    }
+  ],
+  "ruleSetVersion": 1
+}
