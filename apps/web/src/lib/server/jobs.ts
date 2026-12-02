@@ -139,12 +139,20 @@ const ruleFreshness = async (ctx: StepContext): Promise<void> => {
 }
 
 const healthSnapshot = async (ctx: StepContext): Promise<void> => {
+  const startedAt = performance.now()
+
+  // Measure a real database round-trip.
+  await ctx.db`select 1`
+
+  const dbMs = Math.max(1, Math.ceil(performance.now() - startedAt))
+
   await ctx.db`
     insert into public.health_snapshots (db_ms, db_bytes, detail)
-    select
-      (extract(epoch from clock_timestamp()) - extract(epoch from clock_timestamp()) + 0)::int * 0,
+    values (
+      ${dbMs},
       pg_database_size(current_database()),
       ${ctx.db.json({ kl_day: ctx.klDay } as never)}
+    )
   `
 }
 

@@ -1,6 +1,6 @@
 // Author: Nahid Hasan Rayan (NHR)
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { runStep, runAllSteps, stepContext, type JobStep, type StepContext, type StepOutcome } from '../jobs'
+import { CORE_STEPS, runStep, runAllSteps, stepContext, type JobStep, type StepContext, type StepOutcome } from '../jobs'
 
 // job_runs access goes through a recording stub that mimics a postgres.js tagged template.
 function makeDb() {
@@ -76,6 +76,27 @@ describe('runStep', () => {
     const step: JobStep = { name: 's', cadence: 'tick', run: vi.fn().mockResolvedValue(undefined) }
     const out = await runStep(step, ctxFor(broken as unknown as DbStub))
     expect(out.ok).toBe(true)
+  })
+})
+
+describe('CORE_STEPS', () => {
+  it('records a positive database round-trip measurement in health snapshots', async () => {
+    const db = makeDb()
+    const step = CORE_STEPS.find((candidate) => candidate.name === 'health_snapshot')
+
+    expect(step).toBeDefined()
+
+    await step!.run(ctxFor(db))
+
+    expect(db.calls.some((call) => call.text.includes('select 1'))).toBe(true)
+
+    const insert = db.calls.find((call) =>
+      call.text.includes('insert into public.health_snapshots')
+    )
+
+    expect(insert).toBeDefined()
+    expect(insert!.values[0]).toEqual(expect.any(Number))
+    expect(insert!.values[0]).toBeGreaterThan(0)
   })
 })
 
