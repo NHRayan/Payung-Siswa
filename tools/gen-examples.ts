@@ -138,6 +138,7 @@ write('admin-settings-request.json', {
 write('admin-error-patch-request.json', { schemaVersion: 1, status: 'resolved' })
 write('admin-problem-patch-request.json', { schemaVersion: 1, status: 'replied', adminNotes: 'Replied with the verified fine amount.' })
 write('admin-user-patch-request.json', { disabled: true })
+write('assistant-feedback-request.json', { replyId: 'r_8f2a1c3d5e7b9a01', helpful: false, reason: 'missing', locale: 'en' })
 
 const status: Record<string, string> = {}
 for (const c of ERROR_CODES) write(`error-${c}.json`, { error: { code: c, message: `Example ${c} message.`, requestId: 'req_0123456789abcdef', ...(c === 'VALIDATION' ? { details: [{ path: ['message'], message: 'Required' }] } : {}) } })

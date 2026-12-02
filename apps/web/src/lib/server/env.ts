@@ -13,6 +13,12 @@ const Schema = z.object({
   RATE_LIMIT_SALT: z.string().min(16),
   SENTRY_DSN: z.string().optional(),
   RELEASE_SHA: z.string().default('dev'),
+  BREVO_API_KEY: z.string().optional(),
+  BREVO_WEBHOOK_SECRET: z.string().optional(),
+  AI_PROVIDER: z.string().default('none'),
+  AI_BASE_URL: z.string().optional(),
+  AI_MODEL: z.string().optional(),
+  ASSISTANT_DAILY_CAP: z.string().default('200'),
 })
 export type Env = z.infer<typeof Schema>
 
