@@ -1,0 +1,28 @@
+{
+  "db": {
+    "latencyMs": 12,
+    "bytes": 57344512
+  },
+  "largestTables": [
+    {
+      "name": "events",
+      "bytes": 12582912
+    }
+  ],
+  "lastCron": {
+    "at": "2026-12-01T20:00:00.000Z",
+    "ok": true,
+    "ageHours": 4.2
+  },
+  "email": {
+    "sentToday": 6,
+    "budget": 250,
+    "bouncedPct": 0
+  },
+  "brokenKitLinks": 0,
+  "versions": {
+    "releaseSha": "dev",
+    "ruleSet": 1,
+    "kit": 1
+  }
+}

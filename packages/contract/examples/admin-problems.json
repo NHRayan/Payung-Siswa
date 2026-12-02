@@ -1,0 +1,15 @@
+[
+  {
+    "id": "2b1c7a9e-3f4d-4c55-9a52-5f1d0a0f6a11",
+    "type": "wrong_info",
+    "message": "The fine for 20 days before expiry looks different from what the office told me.",
+    "page": "/check",
+    "locale": "en",
+    "email": "student@example.test",
+    "status": "open",
+    "adminNotes": null,
+    "replyRequested": true,
+    "quotable": true,
+    "createdAt": "2026-12-01T00:00:00.000Z"
+  }
+]

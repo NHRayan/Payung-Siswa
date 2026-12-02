@@ -90,6 +90,55 @@ write('consents-request.json', {
 })
 write('consents-response.json', { privacyVersion: '2026-12-01', scopes: ['telemetry'] })
 
+write('admin-overview.json', {
+  dailyStats: [{ day: '2026-12-01', signups: 3, visitors: 42, checkRuns: 60, kitOpens: 12, assistant: 8, apiP50Ms: 24, apiP95Ms: 190 }],
+  users: 128, openProblems: 4, openErrorGroups: 2,
+  lastCron: { at: '2026-12-01T20:00:00.000Z', ok: true },
+  versions: { contract: CONTRACT_VERSION, releaseSha: 'dev', ruleSet: 1, kit: 1 },
+})
+write('admin-health.json', {
+  db: { latencyMs: 12, bytes: 57_344_512 },
+  largestTables: [{ name: 'events', bytes: 12_582_912 }],
+  lastCron: { at: '2026-12-01T20:00:00.000Z', ok: true, ageHours: 4.2 },
+  email: { sentToday: 6, budget: 250, bouncedPct: 0 },
+  brokenKitLinks: 0,
+  versions: { releaseSha: 'dev', ruleSet: 1, kit: 1 },
+})
+write('admin-users.json', {
+  data: [{
+    id: '7c1f3a5e-2b8d-4c6a-9e0f-1a2b3c4d5e60', email: 'student@example.test', locale: 'en', campus: 'kl',
+    disabled: false, createdAt: '2026-12-01T00:00:00.000Z', lastSeenAt: '2026-12-01T08:30:00.000Z',
+    obligationCount: 2, consentScopes: ['telemetry'],
+  }],
+  nextCursor: null,
+})
+write('admin-errors.json', [{
+  fingerprint: '5a4d3f2b1c0e9a8b7c6d5e4f3a2b1c0d9e8f7a6b',
+  source: 'server', route: 'me.update', message: 'Profile not found.', topFrame: null,
+  status: 'open', regressed: false, count: 3,
+  firstSeen: '2026-12-01T00:00:00.000Z', lastSeen: '2026-12-01T12:00:00.000Z', resolvedAt: null,
+}])
+write('admin-problems.json', [{
+  id: '2b1c7a9e-3f4d-4c55-9a52-5f1d0a0f6a11', type: 'wrong_info',
+  message: 'The fine for 20 days before expiry looks different from what the office told me.',
+  page: '/check', locale: 'en', email: 'student@example.test', status: 'open', adminNotes: null,
+  replyRequested: true, quotable: true, createdAt: '2026-12-01T00:00:00.000Z',
+}])
+write('admin-settings.json', {
+  maintenance: false, accounts_required: false, telemetry_enabled: true, assistant_mode: 'lite',
+  email_daily_budget: 250, privacy_version: '2026-12-01', flags: { remindersEnabled: true },
+})
+write('admin-settings-request.json', {
+  schemaVersion: 1,
+  settings: {
+    maintenance: false, accounts_required: false, telemetry_enabled: true, assistant_mode: 'lite',
+    email_daily_budget: 250, privacy_version: '2026-12-01', flags: { remindersEnabled: true },
+  },
+})
+write('admin-error-patch-request.json', { schemaVersion: 1, status: 'resolved' })
+write('admin-problem-patch-request.json', { schemaVersion: 1, status: 'replied', adminNotes: 'Replied with the verified fine amount.' })
+write('admin-user-patch-request.json', { disabled: true })
+
 const status: Record<string, string> = {}
 for (const c of ERROR_CODES) write(`error-${c}.json`, { error: { code: c, message: `Example ${c} message.`, requestId: 'req_0123456789abcdef', ...(c === 'VALIDATION' ? { details: [{ path: ['message'], message: 'Required' }] } : {}) } })
 console.log('examples written:', readdirSync(out).length, status)
