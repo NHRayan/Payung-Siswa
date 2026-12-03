@@ -541,5 +541,109 @@
     "privacyRetentionBody": "Tarikh tamat tempoh setempat kekal dalam pelayar ini sehingga anda membuangnya atau memadam data laman. Draf janji temu, termasuk nota pilihan, juga kekal dalam pelayar ini sehingga anda memadam setiap draf atau memadam data laman.",
     "privacyChoicesTitle": "Pilihan anda",
     "privacyChoicesBody": "Anda boleh membuang tarikh setempat melalui skrin Dokumen dan memadam draf janji temu satu demi satu. Anda juga boleh memadam data laman dalam pelayar. Jangan masukkan pengenal peribadi ke dalam nota setempat. Eksport akaun, pemadaman dan kawalan persetujuan hanya terpakai apabila fungsi bersambung yang berkaitan tersedia."
+  },
+  "landingV4": {
+    "eyebrow": "Sokongan pelajar antarabangsa Â· UTM Kuala Lumpur",
+    "title": "Payung Siswa",
+    "tagline": "Permudahkan perjalanan anda sebagai pelajar antarabangsa.",
+    "subtitle": "Ketahui langkah seterusnya. Buat persediaan dengan yakin. Dapatkan bantuan yang tepat.",
+    "primaryCta": "Semak tarikh saya",
+    "secondaryCta": "Buka ruang pelajar",
+    "privacyNote": "Terokai semakan tarikh tanpa membuat akaun.",
+    "scrollLabel": "Tatal untuk mencuba semakan tarikh",
+    "tickerLabel": "Bidang sokongan pelajar",
+    "ticker": [
+      "Pas pelajar",
+      "Pasport",
+      "Insurans kesihatan",
+      "Pemeriksaan kesihatan",
+      "i-Kad",
+      "Temu janji",
+      "Bantuan"
+    ],
+    "tryIt": {
+      "eyebrow": "Semakan pantas",
+      "title": "Cuba sekarang. Sepuluh saat sahaja.",
+      "intro": "Pilih tarikh tamat pas pelajar untuk melihat baki tempoh.",
+      "dateLabel": "Bilakah pas pelajar anda tamat?",
+      "empty": "Pilih tarikh",
+      "daysLeft": "Baki {days} hari",
+      "expiresToday": "Tamat hari ini",
+      "expiredBy": "Tamat {days} hari lalu",
+      "note": "Pengiraan hari kalendar sahaja. Pratonton ini tidak menghantar atau menyimpan tarikh anda.",
+      "continue": "Buka semakan penuh"
+    },
+    "features": {
+      "eyebrow": "Langkah seterusnya yang lebih jelas",
+      "title": "Direka untuk mengurangkan kekeliruan.",
+      "intro": "Langkah yang jelas, alat praktikal dan panduan untuk membantu anda mengetahui tempat mendapatkan bantuan.",
+      "items": [
+        {
+          "title": "Urus perjalanan anda mengikut turutan",
+          "body": "Lihat tugasan seterusnya, tarikh akhir dan perkara yang perlu disediakan tanpa mencari mesej yang berselerak.",
+          "badge": "Langkah yang jelas"
+        },
+        {
+          "title": "Privasi sebagai keutamaan",
+          "body": "Mulakan dengan maklumat yang diperlukan untuk perancangan. Anda mengawal perkara yang ingin dikongsi.",
+          "badge": "Pilihan anda"
+        },
+        {
+          "title": "Sumber yang boleh disemak",
+          "body": "Fahami sumber panduan dan ketahui bila sesuatu keperluan perlu disahkan.",
+          "badge": "Bersumber"
+        },
+        {
+          "title": "Bantuan manusia",
+          "body": "Gunakan Ask NHR untuk penerangan mudah dan hubungi pejabat berkaitan apabila keputusan memerlukan pegawai.",
+          "badge": "Sokongan manusia"
+        }
+      ]
+    },
+    "steps": {
+      "eyebrow": "Cara ia berfungsi",
+      "title": "Tiga langkah daripada risau kepada tindakan.",
+      "items": [
+        {
+          "title": "Masukkan tarikh",
+          "body": "Masukkan tarikh tamat pas pelajar secara manual. Cuba semakan tanpa log masuk."
+        },
+        {
+          "title": "Fahami perancangan anda",
+          "body": "Lihat baki tempoh dan langkah persediaan yang seterusnya."
+        },
+        {
+          "title": "Dapatkan bantuan yang tepat",
+          "body": "Terokai panduan, maklumat pejabat dan pilihan sokongan di satu tempat."
+        }
+      ]
+    },
+    "assistant": {
+      "eyebrow": "Panduan dengan batas yang jelas",
+      "title": "Ask NHR menerangkan. Peraturan menentukan.",
+      "body": "Gunakan semakan tarikh untuk pengiraan yang jelas. Ask NHR membantu menerangkan panduan dalam bahasa mudah; ia tidak menggantikan keputusan rasmi atau nasihat pejabat yang bertanggungjawab."
+    },
+    "privacy": {
+      "eyebrow": "Maklumat anda penting",
+      "title": "Privasi diutamakan. Perkongsian atas pilihan anda.",
+      "intro": "Ketahui perkara yang disimpan oleh pengalaman semasa dan perkara yang tidak dihantar.",
+      "cards": [
+        {
+          "title": "Kawal maklumat anda",
+          "body": "Masukkan hanya maklumat yang diperlukan untuk perancangan. Semak maklumat privasi sebelum berkongsi butiran peribadi."
+        },
+        {
+          "title": "Draf temu janji disimpan secara setempat",
+          "body": "Permintaan temu janji kini disimpan dalam pelayar ini. Ia tidak dihantar kepada UTM atau ISS dan tiada temu janji disahkan."
+        }
+      ],
+      "privacyLink": "Baca ringkasan privasi",
+      "termsLink": "Baca terma"
+    },
+    "finalCta": {
+      "eyebrow": "Mulakan dengan satu langkah yang jelas",
+      "title": "Ketahui tindakan seterusnya."
+    },
+    "footer": "Alat perancangan pelajar untuk UTM Kuala Lumpur. Bukan keputusan rasmi daripada UTM, EMGS atau Imigresen."
   }
 }

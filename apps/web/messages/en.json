@@ -541,5 +541,109 @@
     "privacyRetentionBody": "Local expiry dates remain in this browser until you remove them or clear site data. Appointment drafts, including optional notes, also remain in this browser until you delete each draft or clear site data.",
     "privacyChoicesTitle": "Your choices",
     "privacyChoicesBody": "You can remove local dates from the Documents screen and delete appointment drafts individually. You can also clear site data in your browser. Do not enter personal identifiers into local notes. Account export, deletion and consent controls apply only where the corresponding connected feature is available."
+  },
+  "landingV4": {
+    "eyebrow": "International student support Â· UTM Kuala Lumpur",
+    "title": "Payung Siswa",
+    "tagline": "Your international student journey, simplified.",
+    "subtitle": "Know the next step. Prepare with confidence. Get the right help.",
+    "primaryCta": "Check my date",
+    "secondaryCta": "Open my workspace",
+    "privacyNote": "Explore the date checker without creating an account.",
+    "scrollLabel": "Scroll to try the date checker",
+    "tickerLabel": "Student support areas",
+    "ticker": [
+      "Student pass",
+      "Passport",
+      "Health insurance",
+      "Medical check",
+      "i-Kad",
+      "Appointments",
+      "Support"
+    ],
+    "tryIt": {
+      "eyebrow": "A quick check",
+      "title": "Try it. Ten seconds.",
+      "intro": "Choose your student-pass expiry date to see how much time remains.",
+      "dateLabel": "When does your student pass expire?",
+      "empty": "Choose a date",
+      "daysLeft": "{days} days left",
+      "expiresToday": "Expires today",
+      "expiredBy": "Expired {days} days ago",
+      "note": "Calendar days only. This preview does not submit or save your date.",
+      "continue": "Open the full checker"
+    },
+    "features": {
+      "eyebrow": "A clearer way forward",
+      "title": "Built to remove the guesswork.",
+      "intro": "Clear next steps, practical tools and guidance that helps you know where to turn.",
+      "items": [
+        {
+          "title": "Your journey, in order",
+          "body": "See the next task, its deadline and what to prepareâ€”without digging through scattered messages.",
+          "badge": "Clear next steps"
+        },
+        {
+          "title": "Private by default",
+          "body": "Start with the information needed for planning. Keep control of what you choose to share.",
+          "badge": "You choose"
+        },
+        {
+          "title": "Sources you can check",
+          "body": "Understand where guidance comes from, and when requirements need confirmation.",
+          "badge": "Source-led"
+        },
+        {
+          "title": "People, not black boxes",
+          "body": "Use Ask NHR for plain-language help, and turn to the right office when a decision needs a person.",
+          "badge": "Human support"
+        }
+      ]
+    },
+    "steps": {
+      "eyebrow": "How it works",
+      "title": "Three steps from worry to done.",
+      "items": [
+        {
+          "title": "Enter a date",
+          "body": "Add your student-pass expiry date by hand. Explore the checker without signing in."
+        },
+        {
+          "title": "Understand your plan",
+          "body": "See the time remaining and the next steps to prepare."
+        },
+        {
+          "title": "Find the right help",
+          "body": "Explore guides, office details and support options in one place."
+        }
+      ]
+    },
+    "assistant": {
+      "eyebrow": "Guidance with clear boundaries",
+      "title": "Ask NHR explains. Rules decide.",
+      "body": "Use the date checker for clear calculations. Ask NHR helps explain guidance in plain language; it does not replace official decisions or advice from the responsible office."
+    },
+    "privacy": {
+      "eyebrow": "Your information matters",
+      "title": "Private by default. Shared by choice.",
+      "intro": "Know what the current experience stores and what it does not send.",
+      "cards": [
+        {
+          "title": "Keep control of your details",
+          "body": "Only enter information needed for your planning. Review the privacy information before sharing personal details."
+        },
+        {
+          "title": "Appointment drafts are local",
+          "body": "Appointment requests are currently saved in this browser. They are not sent to UTM or ISS, and no appointment is confirmed."
+        }
+      ],
+      "privacyLink": "Read privacy summary",
+      "termsLink": "Read terms"
+    },
+    "finalCta": {
+      "eyebrow": "Start with one clear step",
+      "title": "Know what to do next."
+    },
+    "footer": "A student planning aid for UTM Kuala Lumpur. It is not an official decision from UTM, EMGS or Immigration."
   }
 }
