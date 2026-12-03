@@ -46,6 +46,8 @@ const EMPTY: Store = {
 }
 
 const KEY = 'payung-store'
+let cachedRaw: string | null | undefined = undefined
+let cachedSnapshot: Store = EMPTY
 
 function migrate(raw: unknown): Store {
   if (typeof raw !== 'object' || raw === null) return { ...EMPTY }
@@ -68,13 +70,18 @@ function migrate(raw: unknown): Store {
 }
 
 export function readStore(): Store {
-  if (typeof window === 'undefined') return { ...EMPTY }
+  if (typeof window === 'undefined') return EMPTY
   try {
     const raw = window.localStorage.getItem(KEY)
-    if (!raw) return { ...EMPTY }
-    return migrate(JSON.parse(raw))
+    // useSyncExternalStore requires referentially stable snapshots until storage changes.
+    if (raw === cachedRaw) return cachedSnapshot
+    cachedRaw = raw
+    cachedSnapshot = raw ? migrate(JSON.parse(raw)) : EMPTY
+    return cachedSnapshot
   } catch {
-    return { ...EMPTY }
+    cachedRaw = undefined
+    cachedSnapshot = EMPTY
+    return cachedSnapshot
   }
 }
 

@@ -1,0 +1,19 @@
+/* Author: Nahid Hasan Rayan (NHR) */
+.root {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.root canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fallback {
+  background: radial-gradient(ellipse at 65% 42%, color-mix(in srgb, var(--highlight) 24%, transparent), transparent 66%);
+}
