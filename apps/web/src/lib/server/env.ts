@@ -29,6 +29,8 @@ export function env(): Env {
   if (cached) return cached
   const raw: Record<string, string | undefined> = { ...process.env, RELEASE_SHA: process.env.VERCEL_GIT_COMMIT_SHA ?? process.env.RELEASE_SHA }
   for (const k of Object.keys(raw)) if (raw[k] === '') delete raw[k]
+  // Prefer the explicit app setting; fall back to Supabase's pooled connection.
+  raw.DATABASE_URL = raw.DATABASE_URL?.trim() || raw.POSTGRES_URL?.trim()
   cached = Schema.parse(raw)
   return cached
 }
