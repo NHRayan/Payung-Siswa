@@ -1,45 +1,80 @@
 // Author: Nahid Hasan Rayan (NHR)
-// Landing: get a stressed student to a correct answer in two taps.
-// No hero image, no illustration, no colour washes.
 import { getTranslations, setRequestLocale } from 'next-intl/server'
-import { redirect } from 'next/navigation'
-import { Umbrella } from 'lucide-react'
-import { routing } from '@/i18n/routing'
 import { Link } from '@/i18n/navigation'
+import styles from '@/styles/portal.module.css'
+
+export const metadata = { title: 'Payung Siswa — Student support, made clearer' }
 
 export default async function LandingPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
-  if (!routing.locales.includes(locale as never)) redirect('/en')
   setRequestLocale(locale)
   const t = await getTranslations({ locale, namespace: 'landing' })
-  void (await getTranslations({ locale, namespace: 'nav' }))
+  const h = await getTranslations({ locale, namespace: 'portal.home' })
 
   return (
-    <div className="content">
-      <Umbrella size={32} strokeWidth={1.5} aria-hidden="true" style={{ color: 'var(--brand)' }} />
-      <h1 className="t-h1" style={{ margin: '16px 0 8px' }}>
-        {t('promise1')}
-        <br />
-        {t('promise2')}
-      </h1>
-      <p className="t-h2 txt-secondary" style={{ fontWeight: 400, marginBottom: 24 }}>{t('tagline')}</p>
+    <div className={`content ${styles.portalPage}`}>
+      <section className={styles.hero}>
+        <div className={styles.heroCopy}>
+          <p className="t-kicker">{t('eyebrow')}</p>
+          <h1 className={styles.heroTitle}>{t('promise1')} {t('promise2')}</h1>
+          <p className={styles.heroText}>{t('heroBody')}</p>
+          <div className={styles.actions}>
+            <Link href="/check" className="btn btn-primary">{t('cta')}</Link>
+            <Link href="/home" className="btn btn-ghost">{t('secondaryCta')}</Link>
+          </div>
+          <p className="t-caption txt-muted">{t('noSignup')}</p>
+        </div>
+        <aside className={styles.heroPanel} aria-label={h('title')}>
+          <p className="t-kicker">{h('quickActions')}</p>
+          <div>
+            <p className="t-h3">{h('check')}</p>
+            <p className="t-small txt-secondary">{h('checkBody')}</p>
+          </div>
+          <div className={styles.panelLine}>
+            <span className="t-small">{h('plan')}</span>
+            <span className="t-caption txt-muted">01</span>
+          </div>
+          <div className={styles.panelLine}>
+            <span className="t-small">{h('documents')}</span>
+            <span className="t-caption txt-muted">02</span>
+          </div>
+          <div className={styles.panelLine}>
+            <span className="t-small">{h('appointments')}</span>
+            <span className="t-caption txt-muted">03</span>
+          </div>
+        </aside>
+      </section>
 
-      {/* tap 1 */}
-      <Link href="/check" className="btn btn-primary btn-full">{t('cta')}</Link>
+      <section className={styles.featureSection} aria-labelledby="student-tools-title">
+        <div className={styles.pageIntro}>
+          <h2 id="student-tools-title" className="t-h2">{h('title')}</h2>
+          <p className="t-body txt-secondary">{h('intro')}</p>
+        </div>
+        <div className={styles.featureGrid}>
+          <Link href="/check" className={`card ${styles.featureCard}`}>
+            <span className={styles.featureTitle}>{h('check')}</span>
+            <span className={styles.featureBody}>{h('checkBody')}</span>
+          </Link>
+          <Link href="/plan" className={`card ${styles.featureCard}`}>
+            <span className={styles.featureTitle}>{h('plan')}</span>
+            <span className={styles.featureBody}>{h('planBody')}</span>
+          </Link>
+          <Link href="/documents" className={`card ${styles.featureCard}`}>
+            <span className={styles.featureTitle}>{h('documents')}</span>
+            <span className={styles.featureBody}>{h('documentsBody')}</span>
+          </Link>
+        </div>
+      </section>
 
-      <p className="t-small txt-secondary" style={{ marginTop: 16 }}>{t('noSignup')}</p>
-      <p className="t-caption txt-muted" style={{ marginTop: 4 }}>
-        {t('how1')} {t('how2')} {t('how3')}
-      </p>
-
-      <div style={{ marginTop: 32, paddingTop: 16, borderTop: '1px solid var(--otl-default)', display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-        {/* Locale names inline here per the spec; full-page switch is fine for a language change. */}
-        <Link href="/" locale="en" className="t-small" style={{ color: 'var(--brand)' }}>English</Link>
-        <Link href="/" locale="ms" className="t-small" style={{ color: 'var(--brand)' }}>Bahasa Melayu</Link>
-        <Link href="/" locale="zh-Hans" className="t-small" style={{ color: 'var(--brand)' }}>中文</Link>
-        <Link href="/" locale="ar" className="t-small" style={{ color: 'var(--brand)' }} dir="rtl">العربية</Link>
-      </div>
-      <p className="t-caption txt-muted" style={{ marginTop: 12 }}>{t('footer')}</p>
+      <section className={styles.notePanel}>
+        <h2 className="t-h3">{t('privacyTitle')}</h2>
+        <p className="t-body txt-secondary">{t('privacyBody')}</p>
+        <div className={styles.actions}>
+          <Link href="/privacy" className="btn btn-ghost">{t('privacyLink')}</Link>
+          <Link href="/terms" className="btn btn-link">{t('termsLink')}</Link>
+        </div>
+      </section>
+      <p className="t-caption txt-muted">{t('footer')}</p>
     </div>
   )
 }

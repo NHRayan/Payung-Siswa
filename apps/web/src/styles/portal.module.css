@@ -1,0 +1,192 @@
+/* Author: Nahid Hasan Rayan (NHR) */
+.portalPage {
+  display: grid;
+  gap: 28px;
+  padding-top: 24px;
+  padding-bottom: 48px;
+}
+.hero {
+  display: grid;
+  gap: 24px;
+  align-items: center;
+}
+.heroCopy {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+}
+.heroTitle {
+  max-width: 13ch;
+  font-size: clamp(36px, 7vw, 64px);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  font-weight: 600;
+}
+.heroText {
+  max-width: 56ch;
+  color: var(--txt-secondary);
+  font-size: 18px;
+  line-height: 1.55;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+}
+.heroPanel {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--otl-default);
+  border-radius: var(--radius-card);
+  background: var(--bg-surface);
+}
+.panelLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--otl-subtle);
+}
+.featureSection {
+  display: grid;
+  gap: 14px;
+}
+.featureGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.featureCard {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-height: 132px;
+  padding: 18px;
+  color: var(--txt-primary);
+  text-decoration: none;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+.featureCard:hover {
+  border-color: var(--brand);
+  background: var(--brand-tint);
+}
+.featureTitle {
+  font-size: 17px;
+  line-height: 1.35;
+  font-weight: 600;
+}
+.featureBody {
+  color: var(--txt-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.notePanel {
+  display: grid;
+  gap: 8px;
+  padding: 18px;
+  background: var(--brand-tint);
+  border: 1px solid var(--otl-subtle);
+  border-radius: var(--radius-card);
+}
+.pageIntro {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.pageTitle {
+  margin: 0;
+  font-size: clamp(28px, 5vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+.portalGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.portalCard {
+  display: grid;
+  gap: 8px;
+  padding: 18px;
+  min-height: 126px;
+  color: var(--txt-primary);
+  text-decoration: none;
+}
+.portalCard:hover {
+  border-color: var(--brand);
+}
+.dataCard {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+}
+.dataHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dataActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.formCard {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+}
+.fieldGroup {
+  display: grid;
+  gap: 6px;
+}
+.formActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.legalPage {
+  display: grid;
+  gap: 18px;
+  padding-top: 24px;
+  padding-bottom: 48px;
+}
+.legalSection {
+  display: grid;
+  gap: 6px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--otl-subtle);
+}
+.legalNotice {
+  display: grid;
+  gap: 6px;
+  padding: 14px 16px;
+  border-inline-start: 4px solid var(--warn-fg);
+  background: var(--warn-bg);
+  color: var(--txt-primary);
+  border-radius: var(--radius-control);
+}
+.requestList {
+  display: grid;
+  gap: 10px;
+}
+.reference {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--txt-secondary);
+}
+@media (min-width: 720px) {
+  .hero { grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr); }
+  .featureGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .portalGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .actions { width: auto; }
+}
