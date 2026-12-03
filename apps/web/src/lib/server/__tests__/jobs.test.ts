@@ -41,7 +41,11 @@ describe('runStep', () => {
     const out = await runStep(step, ctxFor(db))
     expect(out.ok).toBe(true)
     expect(out.skipped).toBe(false)
-    expect(db.calls.filter((c) => c.text.startsWith('insert into public.job_runs') && c.values.includes(true))).toHaveLength(1)
+    const insert = db.calls.find((c) => c.text.startsWith('insert into public.job_runs') && c.values.includes(true))
+    expect(insert).toBeDefined()
+    expect(insert!.text).toContain('started_at')
+    expect(insert!.values[2]).toBeInstanceOf(Date)
+    expect(insert!.values[4]).toEqual(expect.objectContaining({ duration_ms: expect.any(Number) }))
   })
 
   it('isolates a failing step and records the error', async () => {
@@ -49,7 +53,14 @@ describe('runStep', () => {
     const out = await runStep(step, ctxFor(db))
     expect(out.ok).toBe(false)
     expect(out.detail).toEqual({ error: 'db down' })
-    expect(db.calls.filter((c) => c.text.startsWith('insert into public.job_runs') && c.values.includes(false))).toHaveLength(1)
+    const insert = db.calls.find((c) => c.text.startsWith('insert into public.job_runs') && c.values.includes(false))
+    expect(insert).toBeDefined()
+    expect(insert!.text).toContain('started_at')
+    expect(insert!.values[2]).toBeInstanceOf(Date)
+    expect(insert!.values[4]).toEqual(expect.objectContaining({
+      error: 'db down',
+      duration_ms: expect.any(Number),
+    }))
   })
 
   it('skips a daily step that already succeeded today', async () => {

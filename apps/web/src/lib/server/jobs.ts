@@ -50,13 +50,14 @@ async function okRunExists(db: Sql, step: string, klDay: string, weekStartMs: nu
   return (rows[0]?.n ?? 0) > 0
 }
 
-async function record(db: Sql, step: string, klDay: string, ok: boolean, detail: unknown): Promise<void> {
-  await db`insert into public.job_runs (step, kl_day, ok, detail, finished_at)
-    values (${step}, ${klDay}, ${ok}, ${db.json(briefDetail(detail) as never)}, now())`
+async function record(db: Sql, step: string, klDay: string, startedAt: Date, ok: boolean, detail: unknown): Promise<void> {
+  await db`insert into public.job_runs (step, kl_day, started_at, ok, detail, finished_at)
+    values (${step}, ${klDay}, ${startedAt}, ${ok}, ${db.json(briefDetail(detail) as never)}, now())`
 }
 
 /** Runs one step, never throws, and writes the job_runs row. Elapsed time uses the monotonic clock. */
 export async function runStep(step: JobStep, ctx: StepContext): Promise<StepOutcome> {
+  const startedAt = new Date()
   const started = performance.now()
   try {
     if (step.cadence !== 'tick' && (await okRunExists(ctx.db, step.name, ctx.klDay, ctx.klWeekStartMs, step.cadence))) {
@@ -67,7 +68,7 @@ export async function runStep(step: JobStep, ctx: StepContext): Promise<StepOutc
     // The work succeeded. A recording outage must not mark the step as failed, only as unrecorded.
     let recorded = true
     try {
-      await record(ctx.db, step.name, ctx.klDay, true, {})
+      await record(ctx.db, step.name, ctx.klDay, startedAt, true, { duration_ms: ms })
     } catch {
       recorded = false
     }
@@ -77,7 +78,7 @@ export async function runStep(step: JobStep, ctx: StepContext): Promise<StepOutc
     const message = e instanceof Error ? e.message : String(e)
     // A failed run is recorded as not ok so the next tick retries the step.
     try {
-      await record(ctx.db, step.name, ctx.klDay, false, { error: message })
+      await record(ctx.db, step.name, ctx.klDay, startedAt, false, { error: message, duration_ms: ms })
     } catch (recordErr) {
       log.error('job record failed', { route: 'cron.tick', stack: recordErr instanceof Error ? recordErr.stack : undefined })
     }
