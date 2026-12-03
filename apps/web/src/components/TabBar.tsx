@@ -2,7 +2,7 @@
 'use client'
 // Bottom tab bar: 4 tabs, labels always visible, safe-area aware. Hidden at 1024px+ (sidebar takes over).
 // Dates lives inside Plan; NHR is a header button, never a tab.
-import { CircleHelp, Map, User, Umbrella, CalendarDays, Settings } from 'lucide-react'
+import { CircleHelp, Map, User, Umbrella, CalendarDays, Settings, Home, FileText } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { Link, usePathname } from '@/i18n/navigation'
 
@@ -36,8 +36,11 @@ export function Sidebar() {
   const pathname = usePathname()
   const current = pathname.split('/')[1] ?? 'check'
   const items = [
+    { href: '/home', label: t('home'), Icon: Home, key: 'home' },
     { href: '/check', label: t('check'), Icon: Umbrella, key: 'check' },
     { href: '/plan', label: t('plan'), Icon: Map, key: 'plan' },
+    { href: '/documents', label: t('documents'), Icon: FileText, key: 'documents' },
+    { href: '/appointments', label: t('appointments'), Icon: CalendarDays, key: 'appointments' },
     { href: '/help', label: t('help'), Icon: CircleHelp, key: 'help' },
     { href: '/me', label: t('me'), Icon: User, key: 'me' },
     { href: '/rules', label: t('rules'), Icon: CalendarDays, key: 'rules' },
