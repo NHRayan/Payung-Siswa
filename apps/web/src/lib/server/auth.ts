@@ -60,7 +60,9 @@ export async function getUser(req: Request): Promise<AuthedUser | null> {
 
 export async function requireAdmin(user: AuthedUser | null): Promise<AuthedUser> {
   if (!user) throw new ApiError('UNAUTHENTICATED', 'Sign in required.')
-  const rows = await sql()`select 1 from public.admins where user_id = ${user.id}`
+  const rows = await sql()`select 1 from public.admins a
+    join public.profiles p on p.id = a.user_id
+    where a.user_id = ${user.id} and not p.disabled`
   if (rows.length === 0) throw new ApiError('FORBIDDEN', 'Not allowed.')
   if (user.aal !== 'aal2') throw new ApiError('MFA_REQUIRED', 'A second factor is required.')
   return user
@@ -78,8 +80,11 @@ export interface StaffContext { user: AuthedUser; isAdmin: boolean; roles: Array
 export async function requireStaff(user: AuthedUser | null): Promise<StaffContext> {
   if (!user) throw new ApiError('UNAUTHENTICATED', 'Sign in required.')
   const [roles, admin] = await Promise.all([
-    sql()<{ role: 'utm_staff' | 'iss'; office_id: string | null }[]>`select role, office_id from public.staff_roles where user_id = ${user.id} and status = 'active'`,
-    sql()`select 1 from public.admins where user_id = ${user.id}`,
+    sql()<{ role: 'utm_staff' | 'iss'; office_id: string | null }[]>`select s.role, s.office_id
+      from public.staff_roles s join public.profiles p on p.id = s.user_id
+      where s.user_id = ${user.id} and s.status = 'active' and not p.disabled`,
+    sql()`select 1 from public.admins a join public.profiles p on p.id = a.user_id
+      where a.user_id = ${user.id} and not p.disabled`,
   ])
   if (roles.length === 0 && admin.length === 0) throw new ApiError('FORBIDDEN', 'Not allowed.')
   if (user.aal !== 'aal2') throw new ApiError('MFA_REQUIRED', 'A second factor is required.')

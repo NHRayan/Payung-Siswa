@@ -43,7 +43,7 @@ export function mapDbError(e: unknown, studentSide = false): never {
   if (msg === 'NOT_FOUND' || msg === 'SLOT_NOT_FOUND' || msg === 'TYPE_NOT_FOUND') throw new ApiError('NOT_FOUND', 'Not found.')
   if (msg === 'TOO_MANY_ACTIVE' || msg === 'TOO_MANY_CASES') throw new ApiError('RATE_LIMITED', MESSAGES[msg]!)
   if (CONFLICT.has(msg)) throw new ApiError('CONFLICT', MESSAGES[msg]!, { reason: msg })
-  if (['ASSIGNEE_OUT_OF_SCOPE', 'BAD_ACTION', 'BAD_VISIBILITY', 'BAD_CASE_TYPE', 'IDEMPOTENCY_KEY_REQUIRED'].includes(msg)) throw new ApiError('VALIDATION', 'Request is not valid.', { reason: msg })
+  if (['ASSIGNEE_OUT_OF_SCOPE', 'BAD_ACTION', 'BAD_VISIBILITY', 'BAD_CASE_TYPE', 'IDEMPOTENCY_KEY_REQUIRED', 'APPOINTMENT_WORKFLOW_REQUIRED'].includes(msg)) throw new ApiError('VALIDATION', 'Request is not valid.', { reason: msg })
   throw e
 }
 

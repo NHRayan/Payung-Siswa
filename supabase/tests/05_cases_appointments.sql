@@ -126,6 +126,7 @@ select throws_ok($$select private.transition_case('00000000-0000-0000-0000-00000
 select throws_ok($$update public.case_events set reason = 'tampered'$$, 'P0001', null, 'case history cannot be edited');
 select throws_ok($$delete from public.case_events$$, 'P0001', null, 'case history cannot be deleted');
 select throws_ok($$update public.case_messages set body = 'tampered'$$, 'P0001', null, 'case messages cannot be edited');
+select throws_ok($$delete from public.case_messages$$, 'P0001', null, 'case messages cannot be deleted');
 
 -- revoked staff lose access at once
 update public.staff_roles set status = 'revoked', revoked_at = now() where user_id = '00000000-0000-0000-0000-0000000006a5';
@@ -175,5 +176,147 @@ select is((select v from res where k = 'b_cases'), '1', 'B sees only their own a
 select is((select v from res where k = 'b_messages'), '0', 'B sees none of the messages on A cases');
 select is((select v from res where k = 'b_events'), '0', 'B sees none of the events on A cases');
 
+-- Disabled accounts cannot continue using the new case and appointment workflows.
+insert into public.appointment_slots (id, appointment_type_id, starts_at, ends_at, capacity)
+values ('66666666-6666-6666-6666-666666666666', 'mjiit-office-visit',
+        now() + interval '8 days', now() + interval '8 days 15 minutes', 1);
+
+create temp table disabled_ap as
+select * from private.book_appointment(
+  '00000000-0000-0000-0000-0000000005a0',
+  'mjiit-office-visit',
+  '66666666-6666-6666-6666-666666666666',
+  'Disabled account test',
+  null,
+  'disabled-book-key-01'
+);
+
+create temp table disabled_case as
+select * from private.open_case(
+  '00000000-0000-0000-0000-0000000005a0',
+  'enquiry', 'visa', 'Disabled account test', 'Test message',
+  'utm_staff', null, 'disabled-case-key-01'
+);
+
+select throws_ok(
+  $$select private.transition_case(
+    '00000000-0000-0000-0000-0000000006a1',
+    (select out_case_id from disabled_ap),
+    'closed', null, 1
+  )$$,
+  'P0001', 'APPOINTMENT_WORKFLOW_REQUIRED',
+  'appointment cases must use the appointment lifecycle'
+);
+
+update public.profiles set disabled = true
+where id = '00000000-0000-0000-0000-0000000005a0';
+
+select throws_ok(
+  $$select * from private.open_case(
+    '00000000-0000-0000-0000-0000000005a0',
+    'enquiry', 'visa', 'Blocked', 'Blocked',
+    'utm_staff', null, 'disabled-case-key-02'
+  )$$,
+  'P0001', 'ACCOUNT_DISABLED',
+  'disabled students cannot open cases'
+);
+
+select throws_ok(
+  $$select * from private.add_case_message(
+    '00000000-0000-0000-0000-0000000005a0',
+    (select out_case_id from disabled_case),
+    'Blocked message', 'student'
+  )$$,
+  'P0001', 'FORBIDDEN',
+  'disabled students cannot send case messages'
+);
+
+select throws_ok(
+  $$select * from private.book_appointment(
+    '00000000-0000-0000-0000-0000000005a0',
+    'mjiit-office-visit',
+    '66666666-6666-6666-6666-666666666666',
+    'Blocked booking', null, 'disabled-book-key-01'
+  )$$,
+  'P0001', 'ACCOUNT_DISABLED',
+  'disabled students cannot replay or create bookings'
+);
+
+select throws_ok(
+  $$select * from private.transition_appointment(
+    '00000000-0000-0000-0000-0000000005a0',
+    (select out_appointment_id from disabled_ap),
+    'cancel', 1
+  )$$,
+  'P0001', 'ACCOUNT_DISABLED',
+  'disabled students cannot cancel appointments'
+);
+
+update public.profiles set disabled = true
+where id = '00000000-0000-0000-0000-0000000006a1';
+
+select is(
+  private.staff_in_scope(
+    '00000000-0000-0000-0000-0000000006a1',
+    'utm_staff', 'mjiit-office'
+  ),
+  false,
+  'disabled staff lose their role scope'
+);
+
+select is(
+  private.case_actor(
+    '00000000-0000-0000-0000-0000000006a1',
+    (select out_case_id from c1)
+  ),
+  null,
+  'disabled staff cannot act on cases'
+);
+
+update public.profiles set disabled = true
+where id = '00000000-0000-0000-0000-0000000006ad';
+
+select is(
+  private.is_admin_user('00000000-0000-0000-0000-0000000006ad'),
+  false,
+  'disabled administrators lose their admin capability'
+);
+
+select set_config(
+  'request.jwt.claims',
+  '{"sub":"00000000-0000-0000-0000-0000000005a0","role":"authenticated","aal":"aal1"}',
+  true
+);
+set local role authenticated;
+
+insert into res select 'disabled_cases', count(*)::text from public.cases;
+insert into res select 'disabled_appointments', count(*)::text from public.appointments;
+insert into res select 'disabled_messages', count(*)::text from public.case_messages;
+
+reset role;
+
+select is((select v from res where k = 'disabled_cases'), '0',
+  'disabled students cannot read cases through the Data API');
+select is((select v from res where k = 'disabled_appointments'), '0',
+  'disabled students cannot read appointments through the Data API');
+select is((select v from res where k = 'disabled_messages'), '0',
+  'disabled students cannot read messages through the Data API');
+
+select set_config(
+  'request.jwt.claims',
+  '{"sub":"00000000-0000-0000-0000-0000000006ad","role":"authenticated","aal":"aal2"}',
+  true
+);
+set local role authenticated;
+
+insert into res select 'disabled_admin_profiles', count(*)::text from public.profiles;
+insert into res select 'disabled_admin_flag', public.is_admin()::text;
+
+reset role;
+
+select is((select v from res where k = 'disabled_admin_profiles'), '1',
+  'a disabled administrator retains only self-profile visibility');
+select is((select v from res where k = 'disabled_admin_flag'), 'false',
+  'a disabled administrator fails the admin capability check');
 select * from finish();
 rollback;
