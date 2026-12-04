@@ -92,7 +92,7 @@ describe('GET /api/v1/admin/* reads', () => {
     const res = await overviewGET(req('/api/v1/admin/overview', 'GET'))
     expect(res.status).toBe(200)
     const body = await res.json()
-    expect(body.versions.contract).toBe('2.5.1')
+    expect(body.versions.contract).toBe('2.6.0')
   })
   it('users parses query params and returns the page shape', async () => {
     const res = await usersGET(req('/api/v1/admin/users?q=student&limit=20', 'GET'))

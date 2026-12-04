@@ -138,6 +138,9 @@ write('admin-settings-request.json', {
 write('admin-error-patch-request.json', { schemaVersion: 1, status: 'resolved' })
 write('admin-problem-patch-request.json', { schemaVersion: 1, status: 'replied', adminNotes: 'Replied with the verified fine amount.' })
 write('admin-user-patch-request.json', { disabled: true })
+write('me-sign-in-request.json', { email: 'student@example.com', locale: 'en' })
+write('me-verify-request.json', { email: 'student@example.com', code: '123456' })
+write('me-verify-response.json', { ok: true, user: { id: '0b6f5b1e-6f55-4a1e-9d3c-5d2a1f6c7e90', email: 'student@example.com' } })
 write('assistant-feedback-request.json', { replyId: 'r_8f2a1c3d5e7b9a01', helpful: false, reason: 'missing', locale: 'en' })
 
 const status: Record<string, string> = {}
