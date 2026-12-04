@@ -70,5 +70,5 @@ select is((select v from res where k = 'auth_email_suppressions'), '42501', 'aut
 select is((select v from res where k = 'auth_ai_calls'), '42501', 'authenticated cannot read ai calls');
 select is((select v from res where k = 'auth_assistant_feedback'), '42501', 'authenticated cannot read feedback');
 
-select finish();
-end;
+select * from finish();
+rollback;

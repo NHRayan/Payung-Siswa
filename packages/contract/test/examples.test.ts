@@ -10,6 +10,7 @@ import {
   AdminOverviewSchema, AdminHealthSchema, AdminUserRowSchema, ErrorGroupSchema, AdminProblemSchema,
   AdminSettingsSchema, AdminSettingsUpdateSchema, ErrorGroupPatchSchema, AdminProblemPatchSchema,
   SignInRequestSchema, VerifyRequestSchema, VerifyResponseSchema,
+  AppointmentBookRequestSchema, CaseOpenRequestSchema, AppointmentActionRequestSchema,
   ERROR_CODES,
 } from '../src'
 import { z } from 'zod'
@@ -50,6 +51,9 @@ const schemaFor = (file: string): z.ZodTypeAny | null => {
     reason: z.enum(['wrong', 'unclear', 'missing', 'other']).optional(),
     locale: z.enum(['en', 'ms', 'zh-Hans', 'ar']).optional(),
   })
+  if (file === 'appointments-book-request.json') return AppointmentBookRequestSchema
+  if (file === 'cases-open-request.json') return CaseOpenRequestSchema
+  if (file === 'staff-appointment-action-request.json') return AppointmentActionRequestSchema
   if (file === 'me-sign-in-request.json') return SignInRequestSchema
   if (file === 'me-verify-request.json') return VerifyRequestSchema
   if (file === 'me-verify-response.json') return VerifyResponseSchema

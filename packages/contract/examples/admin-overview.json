@@ -19,7 +19,7 @@
     "ok": true
   },
   "versions": {
-    "contract": "2.6.0",
+    "contract": "2.7.0",
     "releaseSha": "dev",
     "ruleSet": 1,
     "kit": 1

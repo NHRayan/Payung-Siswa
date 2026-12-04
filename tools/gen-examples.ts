@@ -141,6 +141,9 @@ write('admin-user-patch-request.json', { disabled: true })
 write('me-sign-in-request.json', { email: 'student@example.com', locale: 'en' })
 write('me-verify-request.json', { email: 'student@example.com', code: '123456' })
 write('me-verify-response.json', { ok: true, user: { id: '0b6f5b1e-6f55-4a1e-9d3c-5d2a1f6c7e90', email: 'student@example.com' } })
+write('appointments-book-request.json', { appointmentTypeId: 'mjiit-office-visit', slotId: '11111111-1111-4111-8111-111111111111', topic: 'Student pass renewal', summary: 'I want to check which documents to bring.', idempotencyKey: 'bk-7f3a9c2e41d8' })
+write('cases-open-request.json', { type: 'enquiry', routeTo: 'utm_staff', category: 'visa', subject: 'Question about the fine', body: 'My pass expired two weeks ago. What happens now?', idempotencyKey: 'cs-5b8e1d0a77c2' })
+write('staff-appointment-action-request.json', { action: 'confirm', expectedVersion: 1 })
 write('assistant-feedback-request.json', { replyId: 'r_8f2a1c3d5e7b9a01', helpful: false, reason: 'missing', locale: 'en' })
 
 const status: Record<string, string> = {}
