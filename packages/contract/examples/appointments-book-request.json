@@ -1,0 +1,7 @@
+{
+  "appointmentTypeId": "mjiit-office-visit",
+  "slotId": "11111111-1111-4111-8111-111111111111",
+  "topic": "Student pass renewal",
+  "summary": "I want to check which documents to bring.",
+  "idempotencyKey": "bk-7f3a9c2e41d8"
+}

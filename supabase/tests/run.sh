@@ -34,3 +34,4 @@ if [ -n "${LOCAL_PG:-}" ]; then
 else
   PGDATABASE="$PGURL" pg_prove supabase/tests/*.sql
 fi
+PGURL="$PGURL" bash supabase/tests/concurrency.sh

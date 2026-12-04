@@ -71,3 +71,17 @@ export function requireRecentTotp(user: AuthedUser, nowSec: number = Math.floor(
   const age = totpAgeSeconds(user.amr, nowSec)
   if (age === null || age > 600) throw new ApiError('MFA_REQUIRED', 'Confirm with your authenticator app again.')
 }
+
+export interface StaffContext { user: AuthedUser; isAdmin: boolean; roles: Array<{ role: 'utm_staff' | 'iss'; officeId: string | null }> }
+
+/** Live check on every call, so a revoked role stops working at once. Staff and admin both need a second factor. */
+export async function requireStaff(user: AuthedUser | null): Promise<StaffContext> {
+  if (!user) throw new ApiError('UNAUTHENTICATED', 'Sign in required.')
+  const [roles, admin] = await Promise.all([
+    sql()<{ role: 'utm_staff' | 'iss'; office_id: string | null }[]>`select role, office_id from public.staff_roles where user_id = ${user.id} and status = 'active'`,
+    sql()`select 1 from public.admins where user_id = ${user.id}`,
+  ])
+  if (roles.length === 0 && admin.length === 0) throw new ApiError('FORBIDDEN', 'Not allowed.')
+  if (user.aal !== 'aal2') throw new ApiError('MFA_REQUIRED', 'A second factor is required.')
+  return { user, isAdmin: admin.length > 0, roles: roles.map((r) => ({ role: r.role, officeId: r.office_id })) }
+}
