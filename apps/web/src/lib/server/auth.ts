@@ -4,6 +4,7 @@ import { createServerClient } from '@supabase/ssr'
 import { env } from './env'
 import { ApiError } from './errors'
 import { sql } from './sql'
+import { persistCookies, type CookieToSet } from './session'
 
 export interface AuthedUser {
   id: string
@@ -41,7 +42,7 @@ export async function getUser(req: Request): Promise<AuthedUser | null> {
   if (!token) {
     const cookies = parseCookies(req.headers.get('cookie'))
     if (!cookies.some((c) => c.name.startsWith('sb-'))) return null
-    const ssr = createServerClient(e.SUPABASE_URL, e.SUPABASE_ANON_KEY, { cookies: { getAll: () => cookies, setAll: () => {} } })
+    const ssr = createServerClient(e.SUPABASE_URL, e.SUPABASE_ANON_KEY, { cookies: { getAll: () => cookies, setAll: (list) => persistCookies(list as CookieToSet[]) } })
     token = (await ssr.auth.getSession()).data.session?.access_token
     if (!token) return null
   }

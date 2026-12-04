@@ -9,6 +9,7 @@ import {
   MeProfileSchema, MeUpdateSchema, ConsentsUpsertRequestSchema, ConsentsStateSchema,
   AdminOverviewSchema, AdminHealthSchema, AdminUserRowSchema, ErrorGroupSchema, AdminProblemSchema,
   AdminSettingsSchema, AdminSettingsUpdateSchema, ErrorGroupPatchSchema, AdminProblemPatchSchema,
+  SignInRequestSchema, VerifyRequestSchema, VerifyResponseSchema,
   ERROR_CODES,
 } from '../src'
 import { z } from 'zod'
@@ -49,6 +50,9 @@ const schemaFor = (file: string): z.ZodTypeAny | null => {
     reason: z.enum(['wrong', 'unclear', 'missing', 'other']).optional(),
     locale: z.enum(['en', 'ms', 'zh-Hans', 'ar']).optional(),
   })
+  if (file === 'me-sign-in-request.json') return SignInRequestSchema
+  if (file === 'me-verify-request.json') return VerifyRequestSchema
+  if (file === 'me-verify-response.json') return VerifyResponseSchema
   if (file.startsWith('error-')) return ErrorBodySchema
   return null
 }
