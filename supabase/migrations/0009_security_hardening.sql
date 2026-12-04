@@ -2,7 +2,13 @@
 -- Payung Siswa: forward-only security hardening.
 -- Requires the original 0008_cases_appointments.sql.
 
-REVOKE EXECUTE ON FUNCTION public.rls_auto_enable() FROM PUBLIC, anon, authenticated;
+DO $acl$
+BEGIN
+  IF to_regprocedure('public.rls_auto_enable()') IS NOT NULL THEN
+    EXECUTE 'REVOKE EXECUTE ON FUNCTION public.rls_auto_enable() FROM PUBLIC, anon, authenticated';
+  END IF;
+END
+$acl$;
 
 -- Make case messages append-only.
 drop trigger if exists case_messages_no_update on public.case_messages;
