@@ -32,6 +32,13 @@ export function StaffShell({ children }: { children: (status: Status) => ReactNo
           <a href="/staff" aria-label="Queue"><PayungMark size={30} /></a>
           <span className={st.topTitle}>Payung workspace</span>
           {status.data && <span className={st.role}>{roleLabel(status.data)}</span>}
+          {status.data?.level === 'aal2' && (
+            <nav className={st.nav} aria-label="Workspace">
+              <a href="/staff">Queue</a>
+              <a href="/staff/availability">Availability</a>
+              {status.data.isAdmin && <a href="/staff/team">Team</a>}
+            </nav>
+          )}
           <button type="button" className={st.topLink} onClick={() => void signOut()}>Sign out</button>
         </div>
       </header>
