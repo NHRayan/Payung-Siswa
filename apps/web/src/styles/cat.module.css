@@ -1,0 +1,46 @@
+/* Author: Nahid Hasan Rayan (NHR) */
+.cat {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  width: 52px;
+  height: 40px;
+  opacity: 0;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+/* Only a real mouse can pet the cat; on touch screens it never sits on a button. */
+@media (hover: hover) and (pointer: fine) {
+  .cat { pointer-events: auto; cursor: pointer; }
+  .cat[data-state='away'] { pointer-events: none; }
+}
+.svg { display: block; overflow: visible; }
+
+.legBack, .legFront { transform-box: fill-box; transform-origin: 50% 0; }
+.tail { transform-box: fill-box; transform-origin: 100% 100%; animation: tail 1.6s ease-in-out infinite alternate; }
+.bob { animation: bob 0.44s ease-in-out infinite alternate; }
+.cat[data-state='walk'] .legBack, .cat[data-state='in'] .legBack { animation: step 0.44s ease-in-out infinite alternate; }
+.cat[data-state='walk'] .legFront, .cat[data-state='in'] .legFront { animation: step 0.44s ease-in-out infinite alternate-reverse; }
+.cat[data-state='pet'] .bob, .cat[data-state='out'] .bob { animation: none; }
+.cat[data-state='pet'] .eyes { transform-box: fill-box; transform-origin: 50% 50%; transform: scaleY(0.2); }
+.cat[data-state='pet'] .tail { animation-duration: 0.4s; }
+
+@keyframes step { from { transform: rotate(-20deg); } to { transform: rotate(20deg); } }
+@keyframes bob { from { transform: translateY(0); } to { transform: translateY(-1.2px); } }
+@keyframes tail { from { transform: rotate(-8deg); } to { transform: rotate(10deg); } }
+
+.heart {
+  position: absolute;
+  left: 30px;
+  top: -6px;
+  animation: float 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+@keyframes float {
+  from { opacity: 0; transform: translateY(4px) scale(0.6); }
+  20% { opacity: 1; }
+  to { opacity: 0; transform: translateY(-26px) scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) { .cat { display: none; } }

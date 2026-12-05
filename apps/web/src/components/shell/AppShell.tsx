@@ -1,12 +1,14 @@
 // Author: Nahid Hasan Rayan (NHR)
 'use client'
 // Student workspace shell: Night sidebar on desktop, a light top bar, and five bottom tabs on phones.
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
 import {
   Home, Route, Inbox, FileText, Building2, MessageCircle, Plus, Globe, Menu, Search, WifiOff,
 } from 'lucide-react'
-import { Link, usePathname } from '@/i18n/navigation'
+import { Link, usePathname, useRouter } from '@/i18n/navigation'
+import { readStore } from '@/lib/repo'
+import { WalkingCat } from '@/components/pets/WalkingCat'
 import { Sheet } from '@/components/Sheet'
 import { useOffline } from '@/components/Offline'
 import { useNhr } from '@/components/NhrSheet'
@@ -47,6 +49,12 @@ export function AppShell({ children, locale, staging }: { children: ReactNode; l
   const [localeOpen, setLocaleOpen] = useState(false)
   const { offline } = useOffline()
   const { open: openNhr } = useNhr()
+  const router = useRouter()
+
+  // Account first: a signed-in student without a profile finishes onboarding before anything else.
+  useEffect(() => {
+    if (!pathname.startsWith('/welcome') && !readStore().profile) router.replace('/welcome/about')
+  }, [pathname, router])
 
   return (
     <div className={styles.shell}>
@@ -126,6 +134,8 @@ export function AppShell({ children, locale, staging }: { children: ReactNode; l
           </Link>
         ))}
       </nav>
+
+      {store.catOn && <WalkingCat />}
 
       <Sheet open={localeOpen} onClose={() => setLocaleOpen(false)} title={t('language')}>
         <div className={styles.localeList}>

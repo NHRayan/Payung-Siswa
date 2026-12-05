@@ -6,7 +6,7 @@ import { Link } from '@/i18n/navigation'
 import { ShaderAnimation } from '@/components/ui/shader-lines'
 import { RainCanopy, CanopyGauge, PayungMark, StatusChip, ARCS } from '@/components/canopy/Canopy'
 import { dayLabel } from '@/lib/format'
-import { DateCheck } from './DateCheck'
+import { WalkingCat } from '@/components/pets/WalkingCat'
 import styles from '@/styles/landing.module.css'
 
 const LOCALES: [string, string][] = [['en', 'English'], ['ms', 'Bahasa Melayu'], ['zh-Hans', '中文'], ['ar', 'العربية']]
@@ -49,7 +49,6 @@ export default async function Landing({ locale }: { locale: string }) {
           <nav aria-label={t('nav.label')} className={styles.siteNav}>
             <a href="#how">{t('nav.how')}</a>
             <a href="#privacy">{t('nav.privacy')}</a>
-            <Link href="/offices">{t('nav.offices')}</Link>
           </nav>
           <div className={styles.headerActions}>
             <details className={styles.lang}>
@@ -82,7 +81,7 @@ export default async function Landing({ locale }: { locale: string }) {
                 {t('cta')}
                 <ArrowRight size={18} strokeWidth={2} aria-hidden="true" className={styles.flip} />
               </Link>
-              <a href="#check" className={styles.ctaGhost}>{t('hero.checkFirst')}</a>
+              <Link href="/sign-in?mode=signin" className={styles.ctaGhost}>{t('hero.haveAccount')}</Link>
             </div>
             <span className={styles.heroNote}>{t('hero.note')}</span>
           </div>
@@ -112,8 +111,20 @@ export default async function Landing({ locale }: { locale: string }) {
         </div>
       </section>
 
-      <section id="check" className={styles.checkWrap} aria-labelledby="check-title">
-        <DateCheck locale={locale} />
+      <section className={styles.checkWrap} aria-labelledby="rules-title">
+        <div className={styles.checkCard}>
+          <h2 id="rules-title" className={styles.checkTitle}>{t('rules.title')}</h2>
+          <dl className={styles.checkResults}>
+            <div className={styles.resStart}><dt>{t('rules.startLabel')}</dt><dd>{t('rules.start')}</dd></div>
+            <div className={styles.resPlain}><dt>{t('rules.targetLabel')}</dt><dd>{t('rules.target')}</dd></div>
+            <div className={styles.resWarn}><dt>{t('rules.lastLabel')}</dt><dd>{t('rules.last')}</dd></div>
+            <div className={styles.resCta}>
+              <p>{t('rules.cta')}</p>
+              <Link href="/sign-in">{t('cta')}<ArrowRight size={16} strokeWidth={2} aria-hidden="true" className={styles.flip} /></Link>
+            </div>
+          </dl>
+          <p className={styles.checkNote}>{t('rules.note')}</p>
+        </div>
       </section>
 
       <section className={styles.section} aria-labelledby="weather-title">
@@ -200,10 +211,10 @@ export default async function Landing({ locale }: { locale: string }) {
         <span className={styles.footBrand}><PayungMark size={28} /> {t('footer.line')}</span>
         <nav aria-label={t('footer.label')}>
           <Link href="/terms">{t('footer.terms')}</Link>
-          <Link href="/help">{t('footer.feedback')}</Link>
-          <Link href="/offices">{t('nav.offices')}</Link>
+          <Link href="/sign-in?mode=signin">{t('nav.signIn')}</Link>
         </nav>
       </footer>
+      <WalkingCat />
     </div>
   )
 }

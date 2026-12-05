@@ -92,7 +92,7 @@
   background: var(--bg-surface); border: 1px solid var(--otl-subtle); border-radius: 24px;
 }
 .checkForm { display: flex; flex-direction: column; gap: 12px; }
-.checkTitle { font-family: var(--font-display); font-size: 28px; line-height: 1.2; letter-spacing: -0.01em; }
+.checkTitle { margin: 0; font-family: var(--font-display); font-size: 28px; line-height: 1.2; letter-spacing: -0.01em; }
 .checkRow { display: flex; flex-wrap: wrap; gap: 12px; }
 .checkInput {
   flex: 1 1 260px; height: 52px; padding-inline: 14px; border: 1px solid var(--otl-default); border-radius: var(--radius-control);

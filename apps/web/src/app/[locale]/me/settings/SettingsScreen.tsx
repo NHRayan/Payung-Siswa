@@ -9,6 +9,9 @@ import { clearStore } from '@/lib/repoBridge'
 import { setDemoClock } from '@/lib/useToday'
 import { Sheet } from '@/components/Sheet'
 import { useToast } from '@/components/Toast'
+import { useStore } from '@/lib/useStore'
+import { setCatOn } from '@/lib/repo'
+import ws from '@/styles/workspace.module.css'
 
 const LOCALE_NAMES: Record<string, string> = { en: 'English', ms: 'Bahasa Melayu', 'zh-Hans': '中文', ar: 'العربية' }
 
@@ -40,6 +43,8 @@ export function SettingsScreen({ locale }: { locale: string }) {
           </a>
         ))}
       </div>
+
+      <CatSetting />
 
       {demoMode && (
         <>
@@ -118,6 +123,22 @@ export function SettingsScreen({ locale }: { locale: string }) {
           <button className="btn btn-ghost" onClick={() => setConfirmOpen(false)}>{tc('cancel')}</button>
         </div>
       </Sheet>
+    </div>
+  )
+}
+
+function CatSetting() {
+  const t = useTranslations('settings')
+  const { catOn } = useStore()
+  return (
+    <div className={ws.row}>
+      <span className={ws.rowText}>
+        <span id="cat-label" className={ws.rowTitle}>{t('cat')}</span>
+        <span className={ws.rowMeta}>{t('catBody')}</span>
+      </span>
+      <button type="button" role="switch" aria-checked={catOn} aria-labelledby="cat-label" className={ws.switch} onClick={() => setCatOn(!catOn)}>
+        <span className={ws.knob} aria-hidden="true" />
+      </button>
     </div>
   )
 }

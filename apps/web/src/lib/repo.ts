@@ -65,6 +65,7 @@ const StoreSchema = z.object({
   remindersOff: z.array(z.string().max(40)).max(20).default([]),
   customReminders: z.array(CustomReminderSchema).max(20).default([]),
   snoozedOn: z.string().nullable().default(null),
+  catOn: z.boolean().default(true),
 })
 
 export type Store = z.infer<typeof StoreSchema>
@@ -83,6 +84,7 @@ const EMPTY: Store = {
   remindersOff: [],
   customReminders: [],
   snoozedOn: null,
+  catOn: true,
 }
 
 const KEY = 'payung-store'
@@ -255,3 +257,7 @@ export function snoozeNextStep(today: string) {
 }
 
 export const PRIVACY_VERSION = '2026-12-05'
+
+export function setCatOn(on: boolean) {
+  return updateStore((s) => ({ ...s, catOn: on }))
+}

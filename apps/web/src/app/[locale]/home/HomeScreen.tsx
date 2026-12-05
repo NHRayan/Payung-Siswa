@@ -6,6 +6,7 @@ import { useTranslations, useLocale } from 'next-intl'
 import { ArrowRight, Plus, ScanLine, Send, Phone, Mail } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { RainCanopy, CanopyGauge, StatusChip } from '@/components/canopy/Canopy'
+import { CountUp } from '@/components/canopy/CountUp'
 import { useNhr } from '@/components/NhrSheet'
 import { usePlan, gaugeFor, countdownKey } from '@/lib/usePlan'
 import { docHealth, STEPS, SOURCES, type StepId } from '@/lib/renewal'
@@ -179,7 +180,7 @@ function NextStepHero({ plan, today, next, snoozed }: { plan: NonNullable<Return
           )}
         </div>
         <div className={styles.heroGauge}>
-          <CanopyGauge size="lg" progress={g.progress} sunAt={g.sunAt} emberAt={g.emberAt} value={value} unit={unit} label={`${value} ${unit}`} />
+          <CanopyGauge size="lg" progress={g.progress} sunAt={g.sunAt} emberAt={g.emberAt} value={<CountUp to={plan.countdown.days} />} unit={unit} label={`${value} ${unit}`} />
           <dl className={styles.heroDates}>
             <div><dd>{day(d.start)}</dd><dt>{t('dates.start')}</dt></div>
             <div><dd><span className={styles.dotSun} aria-hidden="true" />{day(d.target)}</dd><dt>{t('dates.target')}</dt></div>

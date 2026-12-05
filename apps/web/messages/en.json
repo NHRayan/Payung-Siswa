@@ -362,7 +362,9 @@
     "rulesVersion": "Rules version",
     "contractVersion": "Contract version",
     "releaseSha": "Release",
-    "copySha": "Copy"
+    "copySha": "Copy",
+    "cat": "Mochi the cat",
+    "catBody": "A small cat that walks along the edges of the screen. Click it for a heart."
   },
   "offline": {
     "banner": "Offline — results from your phone",
@@ -789,8 +791,8 @@
       "title": "Know what to do",
       "titleEm": "next.",
       "lead": "Payung turns your student pass, insurance and passport dates into one calm plan, with every document, fee and office in the right order.",
-      "checkFirst": "Check a date first",
-      "note": "Free. Use your @graduate.utm.my email."
+      "note": "Free for UTM KL international students. Sign up with your @graduate.utm.my email.",
+      "haveAccount": "I have an account"
     },
     "preview": {
       "kicker": "Your next step",
@@ -806,13 +808,6 @@
       "target": "Submit by",
       "lastDay": "Last day, no RM154 fine",
       "lastDayShort": "last day, no fine"
-    },
-    "check": {
-      "title": "When does your student pass expire?",
-      "show": "Show my dates",
-      "invalid": "Enter the expiry date printed on your pass sticker.",
-      "next": "Get every document and fee in order.",
-      "note": "Calculated from the UTM KL renewal checklist. No account needed, nothing is saved."
     },
     "weather": {
       "title": "Studying abroad comes with weather.",
@@ -866,6 +861,17 @@
       "line": "Payung Siswa · a planning aid for international students. Not an official UTM service.",
       "terms": "Terms and privacy",
       "feedback": "Feedback"
+    },
+    "rules": {
+      "title": "The renewal rule, in three dates",
+      "startLabel": "Start",
+      "start": "3 months before expiry",
+      "targetLabel": "Submit by",
+      "target": "2 months before",
+      "lastLabel": "Last day, no RM154 fine",
+      "last": "1.5 months before",
+      "cta": "Create an account and Payung works out your exact dates.",
+      "note": "From the UTM KL renewal checklist. Your dates are calculated after you sign in."
     }
   },
   "roadmap": {

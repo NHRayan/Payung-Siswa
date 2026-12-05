@@ -13,6 +13,8 @@ export function proxy(request: NextRequest) {
     return security(request)
   }
   // Let next-intl resolve the locale (URL prefix, then cookie), then layer the CSP.
+  const gate = requireAccount(request)
+  if (gate) return gate
   const intlResponse = intl(request)
   if (intlResponse) {
     const csp = cspFor(false)
@@ -20,6 +22,26 @@ export function proxy(request: NextRequest) {
     return intlResponse
   }
   return security(request)
+}
+
+// Account first: every student page needs a session. Only the landing page, the account flow and the
+// legal pages are open. The cookie check only routes people; every API still verifies the session itself.
+const PUBLIC_PATHS = new Set(['', '/', '/sign-in', '/me/sign-in', '/terms', '/privacy'])
+const LOCALE_PATH = /^\/(en|ms|zh-Hans|ar)(\/.*)?$/
+
+function requireAccount(request: NextRequest): NextResponse | null {
+  // Local development runs on mock data without Supabase sessions.
+  if (process.env.NODE_ENV !== 'production') return null
+  const m = LOCALE_PATH.exec(request.nextUrl.pathname)
+  if (!m) return null
+  const rest = (m[2] ?? '').replace(/\/$/, '')
+  if (PUBLIC_PATHS.has(rest)) return null
+  const hasSession = request.cookies.getAll().some((c) => c.name.startsWith('sb-') && c.name.includes('auth-token'))
+  if (hasSession) return null
+  const url = request.nextUrl.clone()
+  url.pathname = `/${m[1]}/sign-in`
+  url.search = '?mode=signin'
+  return NextResponse.redirect(url)
 }
 
 function cspFor(dev: boolean): string {

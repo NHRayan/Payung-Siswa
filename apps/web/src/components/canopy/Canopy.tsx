@@ -85,7 +85,7 @@ export interface GaugeProps {
   /** Where the submit-by (Sun) and last-day (Ember) ticks sit, 0 to 1. */
   sunAt?: number
   emberAt?: number
-  value: string
+  value: ReactNode
   unit: string
   label: string
   size?: 'sm' | 'md' | 'lg'

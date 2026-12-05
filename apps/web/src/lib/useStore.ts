@@ -17,6 +17,7 @@ const SERVER_SNAPSHOT: Store = {
   remindersOff: [],
   customReminders: [],
   snoozedOn: null,
+  catOn: true,
 }
 
 export function useStore(): Store {
