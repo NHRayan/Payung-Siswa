@@ -1,15 +1,18 @@
 /* Author: Nahid Hasan Rayan (NHR) — Monsoon design system, tokens from DESIGN_SYSTEM.md §12 */
 :root {
-  --bg-canvas: #F6F4EF; --bg-surface: #FFFFFF; --bg-sunken: #EDEAE2; --bg-inverse: #0B1626;
-  --txt-primary: #0B1626; --txt-secondary: #46505F; --txt-muted: #5A6574;
-  --otl-subtle: #E2DED4; --otl-default: #C9C3B5; --otl-strong: #7A7F89;
-  --brand: #0F4C5C; --brand-hover: #0B3B49; --brand-tint: #E4EFF1; --highlight: #CFE4E8; --fr-ring: #2A62D9;
-  --ok-fg: #14693F; --ok-bg: #E3F3E9; --warn-fg: #8A4B00; --warn-bg: #FFF0D1; --bad-fg: #A3231A; --bad-bg: #FCE8E5;
-  --band-none: #14693F; --band-w5-7: #8F5F00; --band-w2-4: #B04A06; --band-w0-2: #B42318; --band-expired: #7A271A;
-  --radius-control: 6px; --radius-card: 10px;
-  --font-sans: var(--plex-sans), 'IBM Plex Sans', system-ui, sans-serif;
-  --font-mono: var(--plex-mono), 'IBM Plex Mono', ui-monospace, monospace;
-  --font-zh: var(--noto-sc), 'Noto Sans SC', var(--plex-sans), sans-serif;
+  --bg-canvas: #F6F5F0; --bg-surface: #FFFFFF; --bg-sunken: #EEF0EB; --bg-inverse: #0E2724;
+  --txt-primary: #1B2826; --txt-secondary: #3F4D4A; --txt-muted: #65736F;
+  --otl-subtle: #E4E7E1; --otl-default: #CBD3CE; --otl-strong: #7D8A86;
+  --brand: #174B45; --brand-hover: #0E2724; --brand-tint: #E4F2EE; --highlight: #D3EDE5; --fr-ring: #168675;
+  --ok-fg: #105E52; --ok-bg: #E4F2EE; --warn-fg: #7A4E0D; --warn-bg: #FBF0D8; --bad-fg: #9A3C37; --bad-bg: #F9E9E6;
+  --band-none: #105E52; --band-w5-7: #8A5A10; --band-w2-4: #A96D12; --band-w0-2: #B94E49; --band-expired: #7A2E2A;
+  --night: #0E2724; --canopy: #174B45; --jade: #168675; --rain: #8FD6C2; --mist: #E4F2EE; --sun: #E0A43A; --ember: #B94E49;
+  --on-night: #FFFFFF; --on-night-muted: #CFE3DD; --on-night-soft: #A9D8CB; --night-line: #2C4E49; --night-track: #24524C;
+  --radius-control: 12px; --radius-card: 20px; --radius-sheet: 28px;
+  --font-sans: var(--geist-sans), 'Geist', system-ui, sans-serif;
+  --font-mono: var(--geist-mono), 'Geist Mono', ui-monospace, monospace;
+  --font-display: var(--instrument-serif), 'Instrument Serif', Georgia, serif;
+  --font-zh: var(--noto-sc), 'Noto Sans SC', var(--geist-sans), sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -44,8 +47,9 @@ body {
 .skip-link:focus-visible { left: 0; }
 
 /* Type scale */
-.t-display { font-size: 40px; line-height: 44px; font-weight: 600; letter-spacing: -0.02em; }
-.t-h1 { font-size: 28px; line-height: 34px; font-weight: 600; margin: 0; }
+.t-display { font-family: var(--font-display); font-size: 56px; line-height: 1.02; font-weight: 400; letter-spacing: -0.01em; }
+.t-h1 { font-family: var(--font-display); font-size: 40px; line-height: 1.05; font-weight: 400; letter-spacing: -0.01em; margin: 0; }
+.t-serif { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.01em; }
 .t-h2 { font-size: 22px; line-height: 28px; font-weight: 600; margin: 0; }
 .t-h3 { font-size: 18px; line-height: 26px; font-weight: 600; margin: 0; }
 .t-body { font-size: 16px; line-height: 24px; margin: 0; }
