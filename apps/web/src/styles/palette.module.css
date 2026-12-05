@@ -1,0 +1,18 @@
+/* Author: Nahid Hasan Rayan (NHR) */
+.backdrop { position: fixed; inset: 0; z-index: 90; display: grid; justify-items: center; align-items: start; padding: 12vh 12px 12px; background: color-mix(in srgb, var(--night) 46%, transparent); animation: fade var(--dur-1) var(--ease-out); }
+.panel { width: min(620px, 100%); max-height: 70vh; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; border-radius: 20px; background: var(--bg-surface); border: 1px solid var(--otl-subtle); animation: rise var(--dur-2) var(--ease-out); }
+.inputRow { display: flex; align-items: center; gap: 10px; padding: 0 16px; border-bottom: 1px solid var(--otl-subtle); color: var(--txt-muted); }
+.input { flex: 1; min-width: 0; height: 58px; border: 0; outline: 0; background: transparent; font: inherit; font-size: 17px; color: var(--txt-primary); }
+.kbd { font-family: var(--font-mono); font-size: 11px; padding: 3px 6px; border-radius: 6px; border: 1px solid var(--otl-default); color: var(--txt-muted); }
+.list { margin: 0; padding: 8px; list-style: none; overflow-y: auto; }
+.item { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 12px; min-height: 48px; padding: 8px 12px; border-radius: 12px; cursor: pointer; }
+.item[aria-selected='true'] { background: var(--mist); }
+.label { font-weight: 600; font-size: 15px; color: var(--txt-primary); }
+.hint { font-size: 13px; color: var(--txt-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.enter { color: var(--jade); }
+.ask { grid-template-columns: auto 1fr; color: var(--jade); }
+.empty { padding: 16px; color: var(--txt-muted); font-size: 14px; }
+.foot { margin: 0; padding: 10px 16px; border-top: 1px solid var(--otl-subtle); font-size: 12px; color: var(--txt-muted); }
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+@media (prefers-reduced-motion: reduce) { .backdrop, .panel { animation: none; } }

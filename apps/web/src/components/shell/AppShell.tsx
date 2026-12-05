@@ -1,7 +1,7 @@
 // Author: Nahid Hasan Rayan (NHR)
 'use client'
 // Student workspace shell: Night sidebar on desktop, a light top bar, and five bottom tabs on phones.
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode, useCallback } from 'react'
 import { useTranslations } from 'next-intl'
 import {
   Home, Route, Inbox, FileText, Building2, MessageCircle, Plus, Globe, Menu, Search, WifiOff, GraduationCap, Stethoscope, MessageSquareHeart,
@@ -13,6 +13,7 @@ import { useOffline } from '@/components/Offline'
 import { useNhr } from '@/components/NhrSheet'
 import { PayungMark, Wordmark } from '@/components/canopy/Canopy'
 import { useStore } from '@/lib/useStore'
+import { CommandPalette, usePaletteShortcut } from './CommandPalette'
 import styles from '@/styles/shell.module.css'
 
 export const LOCALE_NAMES: Record<string, string> = { en: 'English', ms: 'Bahasa Melayu', 'zh-Hans': '中文', ar: 'العربية' }
@@ -48,6 +49,9 @@ export function AppShell({ children, locale, staging }: { children: ReactNode; l
   const store = useStore()
   const profile = store.profile
   const [localeOpen, setLocaleOpen] = useState(false)
+  const [paletteOpen, setPaletteOpen] = useState(false)
+  const openPalette = useCallback(() => setPaletteOpen(true), [])
+  usePaletteShortcut(openPalette)
   const { offline } = useOffline()
   const { open: openNhr } = useNhr()
   const router = useRouter()
@@ -106,10 +110,14 @@ export function AppShell({ children, locale, staging }: { children: ReactNode; l
             </span>
           )}
           <span className={styles.spacer} />
-          <Link href="/help" className={styles.search}>
+          <button type="button" className={styles.search} onClick={() => setPaletteOpen(true)} aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K /">
             <Search size={16} strokeWidth={1.75} aria-hidden="true" />
             <span>{t('search')}</span>
-          </Link>
+            <kbd className={styles.kbd}>Ctrl K</kbd>
+          </button>
+          <button type="button" className={`${styles.topButton} ${styles.searchIcon}`} onClick={openPalette} aria-label={t('search')}>
+            <Search size={18} strokeWidth={1.75} aria-hidden="true" />
+          </button>
           <button type="button" className={styles.topButton} onClick={() => openNhr(null)}>
             <MessageCircle size={18} strokeWidth={1.75} aria-hidden="true" />
             <span className={styles.hideSm}>{t('nav.askNhr')}</span>
@@ -141,6 +149,7 @@ export function AppShell({ children, locale, staging }: { children: ReactNode; l
         ))}
       </nav>
 
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
       <Sheet open={localeOpen} onClose={() => setLocaleOpen(false)} title={t('language')}>
         <div className={styles.localeList}>
           {Object.entries(LOCALE_NAMES).map(([code, name]) => (

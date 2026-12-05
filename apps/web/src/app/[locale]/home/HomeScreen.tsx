@@ -15,6 +15,7 @@ import { OFFICE_HOURS, openState, shortTime } from '@/lib/officeHours'
 import { dayLabel, longDayLabel } from '@/lib/format'
 import { useCases, useAppointments, kindOf, shownStatus, STATUS_TONE } from '@/lib/requests'
 import { NightLayers } from '@/components/ui/night-field'
+import { Reveal } from '@/components/ui/reveal'
 import styles from '@/styles/workspace.module.css'
 
 const PROMPTS = ['p1', 'p2', 'p3'] as const
@@ -86,6 +87,8 @@ export function HomeScreen() {
         </ul>
       </section>
 
+      {plan && <Insights plan={plan} today={today} />}
+
       <div className={styles.grid}>
         <section className={styles.card} aria-labelledby="week">
           <div className={styles.cardHead}>
@@ -114,7 +117,7 @@ export function HomeScreen() {
 
         <section className={styles.card} aria-labelledby="ask">
           <h2 id="ask" className={styles.cardTitle}>{t('ask.title')}</h2>
-          <form onSubmit={ask} className={styles.formRow}>
+          <form onSubmit={ask} className={styles.askRow}>
             <label className="sr-only" htmlFor="q">{t('ask.label')}</label>
             <input id="q" className={styles.input} value={question} onChange={(e) => setQuestion(e.target.value)} placeholder={t('ask.placeholder')} />
             <button type="submit" className={styles.btnPrimary} aria-label={t('ask.send')}><Send size={16} aria-hidden="true" /></button>
@@ -282,6 +285,43 @@ function RecentRequests() {
         </ul>
       )}
       <Link href="/requests/new" className={styles.btn}><Plus size={16} aria-hidden="true" />{t('requests.new')}</Link>
+    </section>
+  )
+}
+
+/** What this means for you: plain sentences worked out from the plan and requests, most urgent first. */
+function Insights({ plan, today }: { plan: NonNullable<ReturnType<typeof usePlan>['plan']>; today: string }) {
+  const t = useTranslations('home2.insights')
+  const tr = useTranslations('roadmap')
+  const locale = useLocale()
+  const cases = useCases()
+  const day = (x: string, year = false) => dayLabel(x, locale, { year })
+  const daysTo = (x: string) => Math.round((Date.parse(x) - Date.parse(today)) / 86_400_000)
+  const items: { tone: 'late' | 'soon' | 'ok'; text: string; href?: string }[] = []
+  for (const w of plan.warnings) {
+    items.push({ tone: 'late', href: '/plan', text: w.kind === 'insurance_ends_before_target'
+      ? tr('warn.insurance', { date: day(w.insuranceExpiry, true), target: day(plan.dates.target) })
+      : w.kind === 'passport_validity_short' ? tr('warn.passport', { months: w.monthsAtTarget }) : tr('warn.pages', { pages: w.blankPages }) })
+  }
+  const waiting = (cases.data ?? []).filter((c) => c.status === 'awaiting_student').length
+  if (waiting > 0) items.push({ tone: 'late', href: '/requests', text: t('reply', { n: waiting }) })
+  const toStart = daysTo(plan.dates.start), toTarget = daysTo(plan.dates.target), toLast = daysTo(plan.dates.lastDay)
+  if (toStart > 0 && toStart <= 21) items.push({ tone: 'soon', href: '/requests/new/letter', text: t('letters', { n: toStart }) })
+  else if (toStart > 21) items.push({ tone: 'ok', text: t('calm', { date: day(plan.dates.start), n: toStart }) })
+  else if (toTarget >= 0) items.push({ tone: 'soon', href: '/plan/ready', text: t('submit', { n: toTarget, date: day(plan.dates.target) }) })
+  else if (toLast >= 0) items.push({ tone: 'late', href: '/plan/ready', text: t('last', { n: toLast, date: day(plan.dates.lastDay) }) })
+  items.push({ tone: 'ok', href: '/plan', text: t('progress', { done: plan.doneCount, total: STEPS.length }) })
+
+  return (
+    <section aria-labelledby="insights">
+      <h2 id="insights" className={styles.sectionLabel}>{t('title')}</h2>
+      <ul className={styles.insights}>
+        {items.slice(0, 4).map((it, i) => (
+          <Reveal as="li" key={it.text} delay={i * 70} className={`${styles.insight} ${styles[`insight_${it.tone}`]}`}>
+            {it.href ? <Link href={it.href} className={styles.insightLink}>{it.text}</Link> : <span>{it.text}</span>}
+          </Reveal>
+        ))}
+      </ul>
     </section>
   )
 }

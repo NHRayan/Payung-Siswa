@@ -4,10 +4,10 @@
 .layers { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .glow {
   position: absolute; inset: 0;
-  background: radial-gradient(100% 100% at 0% 0%, color-mix(in srgb, var(--canopy) 70%, var(--night)) 0%, var(--night) 100%);
+  background: radial-gradient(100% 100% at 0% 0%, color-mix(in srgb, var(--rain) 22%, var(--night)) 0%, var(--night) 100%);
   mask: radial-gradient(125% 100% at 0% 0%, #000 0%, rgba(0, 0, 0, 0.22) 88%, transparent 100%);
 }
-.streak { position: absolute; inset: 0; opacity: 0.16; transform: skewX(45deg); background: linear-gradient(var(--rain) 0%, transparent 100%); }
+.streak { position: absolute; inset: 0; opacity: 0.12; transform: skewX(45deg); background: linear-gradient(var(--drizzle) 0%, transparent 100%); }
 .s1 { mask: linear-gradient(90deg, transparent 0%, #000 20%, transparent 36%, #000 55%, rgba(0, 0, 0, 0.13) 67%, #000 78%, transparent 97%); }
 .s2 { mask: linear-gradient(90deg, transparent 11%, #000 25%, rgba(0, 0, 0, 0.55) 41%, rgba(0, 0, 0, 0.13) 67%, #000 78%, transparent 97%); }
 .s3 { mask: linear-gradient(90deg, transparent 9%, #000 20%, rgba(0, 0, 0, 0.55) 28%, rgba(0, 0, 0, 0.42) 40%, #000 48%, rgba(0, 0, 0, 0.27) 54%, rgba(0, 0, 0, 0.13) 78%, #000 88%, transparent 97%); }

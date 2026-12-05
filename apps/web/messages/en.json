@@ -1159,6 +1159,15 @@
       "call": "Call {office}",
       "email": "Email {office}",
       "holidays": "Hours in Kuala Lumpur time. Public holidays may differ."
+    },
+    "insights": {
+      "title": "What this means for you",
+      "reply": "{n, plural, one {An office is waiting for your reply.} other {# offices are waiting for your reply.}}",
+      "letters": "Your renewal opens in {n} days. Letters take 3 working days, so request them this week.",
+      "calm": "Nothing urgent. Your renewal opens on {date}, in {n} days.",
+      "submit": "You are in the renewal window. Aim to submit by {date}, in {n} days.",
+      "last": "Only {n} days left before {date}, the last day without the RM154 charge. Submit now.",
+      "progress": "{done} of {total} renewal steps done."
     }
   },
   "journey": {
@@ -2458,19 +2467,7 @@
     "scroll": "How it works",
     "rule": {
       "title": "Three dates decide every renewal.",
-      "lead": "Payung works them out from your expiry date and reminds you before each one. Source: UTM KL renewal checklist.",
-      "start": {
-        "when": "3 months before",
-        "what": "Start preparing. Letters, photos and insurance take time."
-      },
-      "target": {
-        "when": "2 months before",
-        "what": "Aim to submit at the UTM International counter."
-      },
-      "last": {
-        "when": "1.5 months before",
-        "what": "Last day before the RM154 Special Pass charge."
-      }
+      "lead": "Enter your student pass expiry to see yours. Nothing is sent or saved."
     },
     "roof": {
       "title": "Everything else, under one roof.",
@@ -2508,6 +2505,140 @@
     },
     "footerLabel": "Legal",
     "terms": "Terms of Use",
-    "privacyLink": "Privacy Notice"
+    "privacyLink": "Privacy Notice",
+    "try": {
+      "label": "Student pass expiry",
+      "inDays": "in {n} days",
+      "passed": "already passed",
+      "start": {
+        "when": "3 months before",
+        "what": "Start preparing. Letters, photos and insurance take time."
+      },
+      "target": {
+        "when": "2 months before",
+        "what": "Aim to submit at the UTM International counter."
+      },
+      "last": {
+        "when": "1.5 months before",
+        "what": "Last day before the RM154 Special Pass charge."
+      },
+      "source": "Source: UTM KL renewal checklist.",
+      "expired": "This pass has expired. Contact UTM International at isckl@utm.my today."
+    },
+    "live": {
+      "names": {
+        "utm-international": "UTM International",
+        "mjiit-office": "MJIIT Academic Office",
+        "pku": "Health Centre"
+      },
+      "openUntil": "open until {time}",
+      "closed": "closed now",
+      "emergency": "emergency only"
+    },
+    "askDemo": {
+      "pairs": [
+        {
+          "q": "Can I travel home in January?",
+          "a": "Not while your renewal is being processed. Your passport stays with Immigration for about 4 to 6 weeks, so plan trips after it is returned."
+        },
+        {
+          "q": "Where do I submit my renewal?",
+          "a": "At the UTMKL Services counter, Menara Razak, Level 2. Bring your passport, two photos and both MJIIT letters."
+        },
+        {
+          "q": "I feel unwell at night. Where do I go?",
+          "a": "If anyone is in danger, call 999. Otherwise the nearest Etiqa panel hospital is Hospital Pusrawi on Jalan Tun Razak."
+        }
+      ]
+    },
+    "ticks": {
+      "items": [
+        "Copies of every passport page",
+        "Two passport photos",
+        "Verification and attendance letters",
+        "RM30 admin fee receipt"
+      ]
+    }
+  },
+  "palette": {
+    "label": "Search Payung",
+    "placeholder": "Jump to a page, start a request, or ask a question",
+    "ask": "Ask NHR: “{q}”",
+    "empty": "No matches.",
+    "foot": "Enter to open · arrows to move · Esc to close",
+    "items": {
+      "home": {
+        "label": "Home",
+        "hint": "Next step and countdown"
+      },
+      "journey": {
+        "label": "My journey",
+        "hint": "Renewal steps, dates and costs"
+      },
+      "ready": {
+        "label": "Ready to submit",
+        "hint": "Counter checklist"
+      },
+      "requests": {
+        "label": "Requests",
+        "hint": "Visits, questions and letters"
+      },
+      "newRequest": {
+        "label": "New request",
+        "hint": "Book a visit or ask a question"
+      },
+      "letter": {
+        "label": "Verification letter",
+        "hint": "Student status or attendance letter"
+      },
+      "documents": {
+        "label": "Documents",
+        "hint": "Expiry dates and health"
+      },
+      "addDocument": {
+        "label": "Add a document",
+        "hint": "Pass, passport, insurance, i-Kad"
+      },
+      "scan": {
+        "label": "Scan a document",
+        "hint": "Read dates on this phone"
+      },
+      "offices": {
+        "label": "Offices",
+        "hint": "Hours, call, directions"
+      },
+      "academic": {
+        "label": "Academic",
+        "hint": "Calendar, timetable, forms, software"
+      },
+      "medical": {
+        "label": "Medical",
+        "hint": "Health Centre and panel hospitals"
+      },
+      "careNow": {
+        "label": "I need care now",
+        "hint": "Emergency guide, 999"
+      },
+      "settings": {
+        "label": "Settings",
+        "hint": "Profile, language, the cat"
+      },
+      "password": {
+        "label": "Change password",
+        "hint": "Account security"
+      },
+      "feedback": {
+        "label": "Send feedback",
+        "hint": "Tell the team"
+      },
+      "terms": {
+        "label": "Terms of Use",
+        "hint": "The rules"
+      },
+      "privacy": {
+        "label": "Privacy Notice",
+        "hint": "What we keep and why"
+      }
+    }
   }
 }

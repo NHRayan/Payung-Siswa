@@ -1,13 +1,16 @@
-/* Author: Nahid Hasan Rayan (NHR) — Monsoon design system, tokens from DESIGN_SYSTEM.md §12 */
+/* Author: Nahid Hasan Rayan (NHR). Payung design system: Ink & Saffron tokens. */
 :root {
-  --bg-canvas: #F6F5F0; --bg-surface: #FFFFFF; --bg-sunken: #EEF0EB; --bg-inverse: #0E2724;
-  --txt-primary: #1B2826; --txt-secondary: #3F4D4A; --txt-muted: #65736F;
-  --otl-subtle: #E4E7E1; --otl-default: #CBD3CE; --otl-strong: #7D8A86;
-  --brand: #174B45; --brand-hover: #0E2724; --brand-tint: #E4F2EE; --highlight: #D3EDE5; --fr-ring: #168675;
-  --ok-fg: #105E52; --ok-bg: #E4F2EE; --warn-fg: #7A4E0D; --warn-bg: #FBF0D8; --bad-fg: #9A3C37; --bad-bg: #F9E9E6;
-  --band-none: #105E52; --band-w5-7: #8A5A10; --band-w2-4: #A96D12; --band-w0-2: #B94E49; --band-expired: #7A2E2A;
-  --night: #0E2724; --canopy: #174B45; --jade: #168675; --rain: #8FD6C2; --mist: #E4F2EE; --sun: #E0A43A; --ember: #B94E49; --ember-soft: #E08A80;
-  --on-night: #FFFFFF; --on-night-muted: #CFE3DD; --on-night-soft: #A9D8CB; --night-line: #2C4E49; --night-track: #24524C;
+  /* Payung "Ink & Saffron": calm ink, warm saffron canopy, cool drizzle. */
+  --bg-canvas: #F7F6F3; --bg-surface: #FFFFFF; --bg-sunken: #EFEEEA; --bg-inverse: #0B0D12;
+  --txt-primary: #14161C; --txt-secondary: #3D4250; --txt-muted: #6B7080;
+  --otl-subtle: #E8E6E1; --otl-default: #D3D0C9; --otl-strong: #8A8F99;
+  --brand: #15171F; --brand-hover: #0B0D12; --brand-tint: #FFF0E3; --highlight: #FFE2CC; --fr-ring: #C2490D;
+  --ok-fg: #116B47; --ok-bg: #E3F4EC; --warn-fg: #7A4E0D; --warn-bg: #FBF0D8; --bad-fg: #A1322B; --bad-bg: #FBE9E7;
+  --band-none: #116B47; --band-w5-7: #8A5A10; --band-w2-4: #A96D12; --band-w0-2: #C0392B; --band-expired: #7A2E2A;
+  --night: #0B0D12; --canopy: #15171F; --jade: #C2490D; --rain: #FF9A4D; --mist: #FFF0E3; --sun: #E5A00D; --ember: #D9443A; --ember-soft: #F08A80;
+  --drizzle: #8FA8CC;
+  --on-night: #FFFFFF; --on-night-muted: #C9CDD6; --on-night-soft: #9AA1AE; --night-line: #262A34; --night-track: #2A2F3A;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --dur-1: 160ms; --dur-2: 320ms; --dur-3: 640ms;
   --radius-control: 12px; --radius-card: 20px; --radius-sheet: 28px;
   --font-sans: var(--geist-sans), 'Geist', system-ui, sans-serif;
   --font-mono: var(--geist-mono), 'Geist Mono', ui-monospace, monospace;
@@ -466,4 +469,15 @@ mark.search-hit { background: var(--highlight); color: inherit; border-radius: 2
 
 @media print {
   .tabbar, .app-header, .toast-region, .sheet, .sheet-backdrop { display: none; }
+}
+
+/* Motion: content arrives once, gently. Reveal is driven by components/ui/reveal.tsx. */
+[data-reveal] { transition: opacity var(--dur-3) var(--ease-out), transform var(--dur-3) var(--ease-out); transition-delay: var(--reveal-delay, 0ms); }
+[data-reveal='out'] { opacity: 0; transform: translateY(14px); }
+[data-reveal='in'] { opacity: 1; transform: none; }
+@keyframes page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+main#main > * { animation: page-in var(--dur-2) var(--ease-out) both; }
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1 !important; transform: none !important; transition: none; }
+  main#main > * { animation: none; }
 }
