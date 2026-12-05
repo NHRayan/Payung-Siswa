@@ -72,17 +72,17 @@ export function AccountScreen({ locale, mode: initial, linkError = false }: { lo
       if (mode === 'create') {
         const r = await post('/api/v1/me/sign-up', { name: name.trim(), email: addr, matric, password, acceptTerms: true })
         if (r.status === 409) { setExists(true); setMessage(t('errors.exists')); return }
-        if (!r.ok) { setMessage(r.status === 429 ? t('errors.tooMany') : r.data.error?.message ?? t('errors.generic')); return }
+        if (!r.ok) { setMessage(r.data.error?.message ?? t('errors.generic')); return }
         try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ displayName: name.trim(), matricNo: matric, terms: true })) } catch { /* private mode */ }
         if (r.data.signedIn) enter()
         else setDone('confirm')
       } else if (mode === 'signin') {
         const r = await post('/api/v1/me/password-sign-in', { email: addr, password })
-        if (!r.ok) { setMessage(r.status === 429 ? t('errors.tooMany') : r.data.error?.message ?? t('errors.generic')); return }
+        if (!r.ok) { setMessage(r.data.error?.message ?? t('errors.generic')); return }
         enter()
       } else {
         const r = await post('/api/v1/me/password-reset', { email: addr })
-        if (!r.ok) { setMessage(r.status === 429 ? t('errors.tooMany') : t('errors.generic')); return }
+        if (!r.ok) { setMessage(r.data.error?.message ?? t('errors.generic')); return }
         setDone('reset')
       }
     } catch {

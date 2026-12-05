@@ -70,7 +70,7 @@ async function readBody(req: Request, maxBytes: number): Promise<unknown> {
 
 async function limit(key: string, max: number, windowSec: number) {
   const [row] = await sql()<{ ok: boolean }[]>`select private.rate_limit_check(${key}, ${max}, ${windowSec}) as ok`
-  if (!row?.ok) throw new ApiError('RATE_LIMITED', 'Too many requests. Try again shortly.', undefined, { 'retry-after': String(windowSec) })
+  if (!row?.ok) throw new ApiError('RATE_LIMITED', `Too many tries. Please wait ${windowSec >= 3600 ? '1 hour' : `${Math.ceil(windowSec / 60)} minute${windowSec > 60 ? 's' : ''}`}, then try again.`, undefined, { 'retry-after': String(windowSec) })
 }
 
 type Handler<B> = (ctx: Ctx<B>) => Promise<Response | unknown>

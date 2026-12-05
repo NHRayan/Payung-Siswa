@@ -2446,5 +2446,68 @@
       "terms": "Terms of Use",
       "privacy": "Privacy Notice"
     }
+  },
+  "home4": {
+    "language": "Language",
+    "signIn": "Sign in",
+    "kicker": "For international students at UTM Kuala Lumpur",
+    "title": "Know what to do",
+    "em": "next.",
+    "lead": "Your student pass, insurance and passport in one calm plan, with every date, document and office in the right order.",
+    "cta": "Create your account",
+    "scroll": "How it works",
+    "rule": {
+      "title": "Three dates decide every renewal.",
+      "lead": "Payung works them out from your expiry date and reminds you before each one. Source: UTM KL renewal checklist.",
+      "start": {
+        "when": "3 months before",
+        "what": "Start preparing. Letters, photos and insurance take time."
+      },
+      "target": {
+        "when": "2 months before",
+        "what": "Aim to submit at the UTM International counter."
+      },
+      "last": {
+        "when": "1.5 months before",
+        "what": "Last day before the RM154 Special Pass charge."
+      }
+    },
+    "roof": {
+      "title": "Everything else, under one roof.",
+      "plan": {
+        "title": "A checklist in counter order",
+        "body": "Each document linked to its official source, ready when you reach the counter."
+      },
+      "offices": {
+        "title": "Offices, open or closed",
+        "body": "Live hours for UTM International, MJIIT and the Health Centre. Book a visit and follow it to the end."
+      },
+      "care": {
+        "title": "Care at night",
+        "body": "Three questions, then the nearest panel hospital that takes your insurance."
+      },
+      "ask": {
+        "title": "Ask NHR",
+        "body": "Plain answers in your language, with sources, and a person when you need one."
+      }
+    },
+    "privacy": {
+      "title": "Your documents never leave",
+      "em": "your phone.",
+      "p1": "Scans are read on the device and deleted. Only dates are kept.",
+      "p2": "Offices see your details only when you send them a request.",
+      "p3": "Your name and matric number are removed before any AI answer."
+    },
+    "sources": {
+      "title": "Sources",
+      "registrar": "UTM KL Registrar",
+      "utmi": "UTM International",
+      "emgs": "EMGS",
+      "pku": "UTM KL Health Centre",
+      "mjiit": "MJIIT Academic Office"
+    },
+    "footerLabel": "Legal",
+    "terms": "Terms of Use",
+    "privacyLink": "Privacy Notice"
   }
 }

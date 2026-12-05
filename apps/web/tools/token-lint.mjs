@@ -24,6 +24,7 @@ const ALLOWED_FILES = new Set([
 ])
 const ALLOWED_PATTERN = [
   /^src\/lib\/qr\.ts$/, // QR needs literal ink/canvas colours for rasterization
+  /^src\/styles\/night-field\.module\.css$/, // the Night Field background: the single place gradients are allowed
   /^src\/lib\/server\/templates\//, // email clients ignore stylesheets, so templates carry literal token colours
 ]
 const ALLOWED_LINES = [

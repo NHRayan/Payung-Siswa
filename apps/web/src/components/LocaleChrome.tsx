@@ -19,7 +19,7 @@ type LocaleChromeProps = {
 }
 
 /** Full-screen steps: account creation, onboarding and the scanner carry their own layout. */
-const FOCUS_ROUTES = [/^\/sign-in$/, /^\/me\/sign-in$/, /^\/welcome\/about$/, /^\/documents\/scan$/, /^\/terms$/, /^\/privacy$/, /^\/auth\/callback$/]
+const FOCUS_ROUTES = [/^\/sign-in$/, /^\/me\/sign-in$/, /^\/welcome\/about$/, /^\/documents\/scan$/, /^\/terms$/, /^\/privacy$/, /^\/auth\/callback$/, /^\/me\/password$/]
 
 export function LocaleChrome({ children, locale, staging, skipLabel }: LocaleChromeProps) {
   const pathname = usePathname()

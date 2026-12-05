@@ -3,6 +3,7 @@
 // Gate and frame for every staff page: signed in, staff or admin, and verified with the authenticator.
 import { useEffect, type ReactNode } from 'react'
 import { PayungMark } from '@/components/canopy/Canopy'
+import { NightLayers } from '@/components/ui/night-field'
 import { CreditLines, ENGLISH_CREDIT } from '@/components/site/SiteCredit'
 import { useStatus, StaffError, type Status } from './api'
 import ws from '@/styles/workspace.module.css'
@@ -28,6 +29,7 @@ export function StaffShell({ children }: { children: (status: Status) => ReactNo
   return (
     <div className={st.shell}>
       <header className={st.top}>
+        <NightLayers />
         <div className={st.topBar}>
           <a href="/staff" aria-label="Queue"><PayungMark size={30} /></a>
           <span className={st.topTitle}>Payung workspace</span>

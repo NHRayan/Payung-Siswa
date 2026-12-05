@@ -57,14 +57,35 @@ export async function sessionClient() {
   })
 }
 
+const WAITS: [number, string][] = [[60, '1 minute'], [300, '5 minutes'], [600, '10 minutes'], [3600, '1 hour']]
+
+/**
+ * Escalating limit for one address: each tier allows a few tries in its window. The first tier that is
+ * full decides the wait, so repeat attempts move from 1 minute to 5, 10 and then 60 minutes.
+ */
+export async function backoff(key: string, allowed: [number, number, number, number]): Promise<void> {
+  let blocked = -1
+  for (let i = 0; i < WAITS.length; i++) {
+    const [row] = await sql()<{ ok: boolean }[]>`select private.rate_limit_check(${`${key}:t${i}`}, ${allowed[i]!}, ${WAITS[i]![0]}) as ok`
+    if (!row?.ok) blocked = i
+  }
+  if (blocked >= 0) {
+    const [sec, label] = WAITS[blocked]!
+    throw new ApiError('RATE_LIMITED', `Too many tries. Please wait ${label}, then try again.`, undefined, { 'retry-after': String(sec) })
+  }
+}
+
 export async function limitKey(key: string, max: number, windowSec: number): Promise<void> {
   const [row] = await sql()<{ ok: boolean }[]>`select private.rate_limit_check(${key}, ${max}, ${windowSec}) as ok`
   if (!row?.ok) throw new ApiError('RATE_LIMITED', 'Too many attempts. Try again shortly.', undefined, { 'retry-after': String(windowSec) })
 }
 
 export function mapSendError(err: { status?: number; code?: string }): ApiError {
-  if (err.status === 429 || err.code === 'over_email_send_rate_limit' || err.code === 'over_request_rate_limit') {
-    return new ApiError('RATE_LIMITED', 'Too many emails requested. Try again in a few minutes.', undefined, { 'retry-after': '600' })
+  if (err.code === 'over_email_send_rate_limit') {
+    return new ApiError('RATE_LIMITED', 'The email limit for this hour is reached. Please wait 1 hour, then try again.', undefined, { 'retry-after': '3600' })
+  }
+  if (err.status === 429 || err.code === 'over_request_rate_limit') {
+    return new ApiError('RATE_LIMITED', 'Too many tries. Please wait 5 minutes, then try again.', undefined, { 'retry-after': '300' })
   }
   if (err.code === 'email_address_invalid') return new ApiError('VALIDATION', 'That email address cannot be used.')
   console.error(JSON.stringify({ level: 'error', route: 'me.sign-in', msg: 'supabase send failed', status: err.status ?? null, code: err.code ?? null }))
@@ -187,7 +208,7 @@ export interface SignUpInput { name: string; email: string; matric: string; pass
 
 export async function signUpWithPassword(input: SignUpInput): Promise<{ signedIn: boolean }> {
   const e = env()
-  await limitKey(`me.sign-up:e:${emailKey(input.email)}`, 5, 600)
+  await backoff(`me.sign-up:e:${emailKey(input.email)}`, [3, 5, 7, 10])
   const client = await sessionClient()
   const { data, error } = await client.auth.signUp({
     email: normaliseEmail(input.email),
@@ -208,7 +229,7 @@ export async function signUpWithPassword(input: SignUpInput): Promise<{ signedIn
 }
 
 export async function signInWithPassword(email: string, password: string): Promise<void> {
-  await limitKey(`me.password:e:${emailKey(email)}`, 8, 600)
+  await backoff(`me.password:e:${emailKey(email)}`, [5, 8, 10, 15])
   const client = await sessionClient()
   const { data, error } = await client.auth.signInWithPassword({ email: normaliseEmail(email), password })
   if (error?.code === 'email_not_confirmed') throw new ApiError('FORBIDDEN', 'Confirm your email first: open the link we sent when you created the account.')
@@ -219,10 +240,10 @@ export async function signInWithPassword(email: string, password: string): Promi
 /** Same response whether or not the address has an account. */
 export async function requestPasswordReset(email: string): Promise<void> {
   const e = env()
-  await limitKey(`me.reset:e:${emailKey(email)}`, 3, 3600)
+  await backoff(`me.reset:e:${emailKey(email)}`, [1, 2, 3, 5])
   const client = createClient(e.SUPABASE_URL, e.SUPABASE_ANON_KEY, { auth: { persistSession: false, autoRefreshToken: false } })
-  const { error } = await client.auth.resetPasswordForEmail(normaliseEmail(email), { redirectTo: `${e.SITE_URL.replace(/\/$/, '')}/api/v1/me/confirm?next=/me/password` })
-  if (error && (error.status === 429 || error.code === 'over_email_send_rate_limit')) throw mapSendError(error)
+  const { error } = await client.auth.resetPasswordForEmail(normaliseEmail(email), { redirectTo: `${e.SITE_URL.replace(/\/$/, '')}/en/auth/callback` })
+  if (error && (error.status === 429 || error.code === 'over_email_send_rate_limit' || error.code === 'over_request_rate_limit')) throw mapSendError(error)
   if (error) console.error(JSON.stringify({ level: 'error', route: 'me.password-reset', msg: 'reset send failed', code: error.code ?? null }))
 }
 
