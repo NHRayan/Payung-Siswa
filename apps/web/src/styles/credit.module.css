@@ -1,0 +1,6 @@
+/* Author: Nahid Hasan Rayan (NHR) */
+.credit { display: grid; gap: 4px; font-size: 13px; line-height: 1.55; color: var(--txt-muted); }
+.credit p { margin: 0; }
+.note { margin-top: 6px !important; max-width: 62ch; }
+.dark { color: var(--on-night-muted); }
+.compact { font-size: 12px; gap: 2px; }

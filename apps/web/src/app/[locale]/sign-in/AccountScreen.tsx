@@ -1,59 +1,85 @@
 // Author: Nahid Hasan Rayan (NHR)
 'use client'
-// Create an account or sign in: student email, then a 6-digit code. No passwords.
-import { useEffect, useRef, useState, type ClipboardEvent, type FormEvent, type KeyboardEvent } from 'react'
+// Create an account (name, email, matric number, password, terms) or sign in with email and password.
+// Forgotten passwords go through Supabase's standard reset email.
+import { useState, type FormEvent } from 'react'
 import { useTranslations } from 'next-intl'
-import { ArrowRight, Info } from 'lucide-react'
+import { ArrowRight, Eye, EyeOff, Info, MailCheck } from 'lucide-react'
 import { Link, useRouter } from '@/i18n/navigation'
 import { OnboardingFrame } from '@/components/onboarding/OnboardingFrame'
 import { readStore } from '@/lib/repo'
 import styles from '@/styles/onboarding.module.css'
 
-const RESEND_SECONDS = 60
-const CODE_LENGTH = 6
 const STUDENT_DOMAIN = '@graduate.utm.my'
-const EMAIL_KEY = 'payung-pending-email'
+const DRAFT_KEY = 'payung-onboarding-draft'
+type Mode = 'create' | 'signin' | 'forgot'
+type Done = null | 'confirm' | 'reset'
 
-export function AccountScreen({ locale, mode, linkError = false }: { locale: string; mode: 'create' | 'signin'; linkError?: boolean }) {
-  const t = useTranslations('onboard')
+const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
+const strongEnough = (v: string) => v.length >= 8 && /[A-Za-z]/.test(v) && /\d/.test(v)
+
+export function AccountScreen({ locale, mode: initial, linkError = false }: { locale: string; mode: 'create' | 'signin'; linkError?: boolean }) {
+  const t = useTranslations('account')
   const router = useRouter()
+  const [mode, setMode] = useState<Mode>(initial)
+  const [done, setDone] = useState<Done>(null)
+  const [name, setName] = useState('')
   const [email, setEmail] = useState('')
-  const [digits, setDigits] = useState<string[]>(Array(CODE_LENGTH).fill(''))
-  const [step, setStep] = useState<'email' | 'code'>('email')
+  const [matric, setMatric] = useState('')
+  const [password, setPassword] = useState('')
+  const [show, setShow] = useState(false)
+  const [terms, setTerms] = useState(false)
+  const [tried, setTried] = useState(false)
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState<string | null>(linkError ? t('errors.link') : null)
-  const [wait, setWait] = useState(0)
-  const inputs = useRef<(HTMLInputElement | null)[]>([])
 
-  useEffect(() => {
-    if (wait <= 0) return
-    const id = setTimeout(() => setWait((w) => w - 1), 1000)
-    return () => clearTimeout(id)
-  }, [wait])
+  const addr = email.trim().toLowerCase()
+  const errs = {
+    name: mode === 'create' && !name.trim() ? t('errors.name') : null,
+    email: !isEmail(addr) ? t('errors.email') : null,
+    matric: mode === 'create' && !/^[A-Z0-9]{6,12}$/.test(matric) ? t('errors.matric') : null,
+    password: mode === 'forgot' ? null : mode === 'create' ? (strongEnough(password) ? null : t('errors.password')) : (password ? null : t('errors.passwordEmpty')),
+    terms: mode === 'create' && !terms ? t('errors.terms') : null,
+  }
+  const valid = Object.values(errs).every((e) => !e)
+  const show_ = (k: keyof typeof errs) => (tried ? errs[k] : null)
 
-  const trimmed = email.trim().toLowerCase()
-  const looksValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)
-  const notStudent = looksValid && !trimmed.endsWith(STUDENT_DOMAIN)
-  const code = digits.join('')
+  function switchTo(m: Mode) {
+    setMode(m); setTried(false); setMessage(null); setDone(null)
+  }
 
-  async function request() {
-    if (!looksValid || busy) return
+  async function post(path: string, body: unknown): Promise<{ ok: boolean; status: number; data: { signedIn?: boolean; error?: { message?: string } } }> {
+    const res = await fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+    const data = (await res.json().catch(() => ({}))) as { signedIn?: boolean; error?: { message?: string } }
+    return { ok: res.ok, status: res.status, data }
+  }
+
+  function enter() {
+    router.replace(readStore().profile ? '/home' : '/welcome/about')
+    router.refresh()
+  }
+
+  async function submit(e: FormEvent) {
+    e.preventDefault()
+    setTried(true)
+    if (!valid || busy) return
     setBusy(true)
     setMessage(null)
     try {
-      const res = await fetch('/api/v1/me/sign-in', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ email: trimmed, locale }),
-      })
-      if (res.ok) {
-        setStep('code')
-        setDigits(Array(CODE_LENGTH).fill(''))
-        setWait(RESEND_SECONDS)
-        try { sessionStorage.setItem(EMAIL_KEY, trimmed) } catch { /* private mode */ }
-        requestAnimationFrame(() => inputs.current[0]?.focus())
+      if (mode === 'create') {
+        const r = await post('/api/v1/me/sign-up', { name: name.trim(), email: addr, matric, password, acceptTerms: true })
+        if (!r.ok) { setMessage(r.status === 429 ? t('errors.tooMany') : r.data.error?.message ?? t('errors.generic')); return }
+        try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ displayName: name.trim(), matricNo: matric, terms: true })) } catch { /* private mode */ }
+        if (r.data.signedIn) enter()
+        else setDone('confirm')
+      } else if (mode === 'signin') {
+        const r = await post('/api/v1/me/password-sign-in', { email: addr, password })
+        if (!r.ok) { setMessage(r.status === 429 ? t('errors.tooMany') : r.data.error?.message ?? t('errors.generic')); return }
+        enter()
       } else {
-        setMessage(res.status === 429 ? t('errors.tooMany') : t('errors.retry'))
+        const r = await post('/api/v1/me/password-reset', { email: addr })
+        if (!r.ok) { setMessage(r.status === 429 ? t('errors.tooMany') : t('errors.generic')); return }
+        setDone('reset')
       }
     } catch {
       setMessage(t('errors.offline'))
@@ -62,164 +88,99 @@ export function AccountScreen({ locale, mode, linkError = false }: { locale: str
     }
   }
 
-  async function verify(full: string) {
-    if (busy || full.length !== CODE_LENGTH) return
-    setBusy(true)
-    setMessage(null)
-    try {
-      const res = await fetch('/api/v1/me/verify', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ email: trimmed, code: full }),
-      })
-      if (res.ok) {
-        const hasProfile = Boolean(readStore().profile)
-        router.replace(hasProfile ? '/home' : '/welcome/about')
-        router.refresh()
-        return
-      }
-      setMessage(res.status === 429 ? t('errors.tooMany') : t('errors.codeInvalid'))
-      setDigits(Array(CODE_LENGTH).fill(''))
-      inputs.current[0]?.focus()
-    } catch {
-      setMessage(t('errors.offline'))
-    } finally {
-      setBusy(false)
-    }
-  }
-
-  function fill(from: number, raw: string) {
-    const clean = raw.replace(/\D/g, '')
-    if (!clean) return
-    const next = [...digits]
-    for (let i = 0; i < clean.length && from + i < CODE_LENGTH; i++) next[from + i] = clean[i]!
-    setDigits(next)
-    const last = Math.min(CODE_LENGTH - 1, from + clean.length)
-    inputs.current[last]?.focus()
-    if (next.every(Boolean)) void verify(next.join(''))
-  }
-
-  function onKey(i: number, e: KeyboardEvent<HTMLInputElement>) {
-    if (e.key === 'Backspace' && !digits[i] && i > 0) {
-      const next = [...digits]
-      next[i - 1] = ''
-      setDigits(next)
-      inputs.current[i - 1]?.focus()
-      e.preventDefault()
-    }
-    if (e.key === 'ArrowLeft' && i > 0) inputs.current[i - 1]?.focus()
-    if (e.key === 'ArrowRight' && i < CODE_LENGTH - 1) inputs.current[i + 1]?.focus()
-  }
-
-  function onPaste(i: number, e: ClipboardEvent<HTMLInputElement>) {
-    e.preventDefault()
-    fill(i, e.clipboardData.getData('text'))
-  }
-
-  const submitEmail = (e: FormEvent) => {
-    e.preventDefault()
-    void request()
-  }
-
-  if (step === 'email') {
+  if (done) {
     return (
-      <OnboardingFrame step="email">
-        <h1 className={styles.title}>{mode === 'signin' ? t('email.signInTitle') : t('email.title')}</h1>
-        <p className={styles.lead}>{t('email.lead')}</p>
-        <form className={styles.form} onSubmit={submitEmail} noValidate>
-          <div className={styles.field}>
-            <label htmlFor="email" className={styles.label}>{t('email.label')}</label>
-            <input
-              id="email"
-              type="email"
-              inputMode="email"
-              autoComplete="email"
-              spellCheck={false}
-              className={styles.input}
-              placeholder={t('email.placeholder')}
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              aria-describedby="email-help"
-              dir="ltr"
-              autoFocus
-            />
-            <p id="email-help" className={styles.help}>{t('email.help')}</p>
-            {notStudent && (
-              <p className={styles.soft} role="status">
-                <Info size={16} strokeWidth={1.75} aria-hidden="true" />
-                {t('email.notStudent')}
-              </p>
-            )}
-          </div>
-          {message && <p className={styles.error} role="alert">{message}</p>}
-          <button type="submit" className={styles.primary} disabled={!looksValid || busy} aria-busy={busy}>
-            {t('email.send')}
-            <ArrowRight size={18} strokeWidth={2} aria-hidden="true" className={styles.flip} />
-          </button>
-        </form>
-        <p className={styles.switch}>
-          {mode === 'signin' ? t('email.noAccount') : t('email.haveAccount')}{' '}
-          <Link href={mode === 'signin' ? '/sign-in' : '/sign-in?mode=signin'}>
-            {mode === 'signin' ? t('email.create') : t('email.signIn')}
-          </Link>
-        </p>
+      <OnboardingFrame step="account" locale={locale}>
+        <span className={styles.doneIcon}><MailCheck size={28} strokeWidth={1.75} aria-hidden="true" /></span>
+        <h1 className={styles.title}>{t(`${done}.title`)}</h1>
+        <p className={styles.lead}>{t(`${done}.lead`)} <strong dir="ltr">{addr}</strong></p>
+        <p className={styles.help}>{t(`${done}.help`)}</p>
+        <button type="button" className={styles.ghost} onClick={() => switchTo('signin')}>{t('backToSignIn')}</button>
       </OnboardingFrame>
     )
   }
 
+  const title = mode === 'create' ? t('createTitle') : mode === 'signin' ? t('signInTitle') : t('forgotTitle')
+  const lead = mode === 'create' ? t('createLead') : mode === 'signin' ? t('signInLead') : t('forgotLead')
+
   return (
-    <OnboardingFrame step="code">
-      <h1 className={styles.title}>{t('code.title')}</h1>
-      <p className={styles.lead}>
-        {t('code.lead')} <strong dir="ltr">{trimmed}</strong>.
-      </p>
-      <form className={styles.form} onSubmit={(e) => { e.preventDefault(); void verify(code) }} noValidate>
-        <fieldset className={styles.codeSet}>
-          <legend className={styles.label}>{t('code.label')}</legend>
-          <div className={styles.codeRow} dir="ltr">
-            {digits.map((d, i) => (
-              <input
-                key={i}
-                ref={(el) => { inputs.current[i] = el }}
-                className={styles.codeBox}
-                inputMode="numeric"
-                pattern="[0-9]*"
-                autoComplete={i === 0 ? 'one-time-code' : 'off'}
-                maxLength={i === 0 ? CODE_LENGTH : 1}
-                value={d}
-                aria-label={t('code.digit', { n: i + 1, total: CODE_LENGTH })}
-                aria-invalid={message === t('errors.codeInvalid')}
-                onChange={(e) => {
-                  const v = e.target.value
-                  if (v.length > 1) fill(i, v)
-                  else if (/^\d?$/.test(v)) {
-                    const next = [...digits]
-                    next[i] = v
-                    setDigits(next)
-                    if (v && i < CODE_LENGTH - 1) inputs.current[i + 1]?.focus()
-                    if (next.every(Boolean)) void verify(next.join(''))
-                  }
-                }}
-                onKeyDown={(e) => onKey(i, e)}
-                onPaste={(e) => onPaste(i, e)}
-              />
-            ))}
+    <OnboardingFrame step="account" locale={locale}>
+      <h1 className={styles.title}>{title}</h1>
+      <p className={styles.lead}>{lead}</p>
+      <form className={styles.form} onSubmit={submit} noValidate>
+        {mode === 'create' && (
+          <div className={styles.field}>
+            <label htmlFor="name" className={styles.label}>{t('name')}</label>
+            <input id="name" className={styles.input} autoComplete="name" maxLength={60} value={name} onChange={(e) => setName(e.target.value)}
+              aria-invalid={Boolean(show_('name'))} aria-describedby={show_('name') ? 'name-err' : undefined} />
+            {show_('name') && <p id="name-err" className={styles.fieldError}>{errs.name}</p>}
           </div>
-          <p className={styles.help}>{t('code.help')}</p>
-        </fieldset>
-        {message && <p className={styles.error} role="alert">{message}</p>}
-        <button type="submit" className={styles.primary} disabled={code.length !== CODE_LENGTH || busy} aria-busy={busy}>
-          {t('code.verify')}
-        </button>
-        <div className={styles.row}>
-          <button type="button" className={styles.ghost} onClick={() => { setStep('email'); setMessage(null) }}>
-            {t('code.change')}
-          </button>
-          <button type="button" className={styles.ghost} disabled={wait > 0 || busy} onClick={() => void request()}>
-            {wait > 0 ? t('code.resendIn', { seconds: `0:${String(wait).padStart(2, '0')}` }) : t('code.resend')}
-          </button>
+        )}
+
+        <div className={styles.field}>
+          <label htmlFor="email" className={styles.label}>{t('email')}</label>
+          <input id="email" type="email" inputMode="email" autoComplete={mode === 'create' ? 'email' : 'username'} spellCheck={false} dir="ltr"
+            className={styles.input} placeholder="you@graduate.utm.my" value={email} onChange={(e) => setEmail(e.target.value)}
+            aria-invalid={Boolean(show_('email'))} aria-describedby="email-help" />
+          {show_('email') ? <p id="email-help" className={styles.fieldError}>{errs.email}</p>
+            : mode === 'create' && <p id="email-help" className={styles.help}>{t('emailHelp')}</p>}
+          {mode === 'create' && isEmail(addr) && !addr.endsWith(STUDENT_DOMAIN) && (
+            <p className={styles.soft} role="status"><Info size={16} strokeWidth={1.75} aria-hidden="true" />{t('notStudent')}</p>
+          )}
         </div>
+
+        {mode === 'create' && (
+          <div className={styles.field}>
+            <label htmlFor="matric" className={styles.label}>{t('matric')}</label>
+            <input id="matric" className={`${styles.input} ${styles.mono}`} autoComplete="off" spellCheck={false} dir="ltr" maxLength={12} placeholder="A24MJ0000"
+              value={matric} onChange={(e) => setMatric(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))}
+              aria-invalid={Boolean(show_('matric'))} aria-describedby="matric-help" />
+            <p id="matric-help" className={show_('matric') ? styles.fieldError : styles.help}>{show_('matric') ?? t('matricHelp')}</p>
+          </div>
+        )}
+
+        {mode !== 'forgot' && (
+          <div className={styles.field}>
+            <div className={styles.labelRow}>
+              <label htmlFor="password" className={styles.label}>{t('password')}</label>
+              {mode === 'signin' && <button type="button" className={styles.linkBtn} onClick={() => switchTo('forgot')}>{t('forgot')}</button>}
+            </div>
+            <div className={styles.passwordWrap}>
+              <input id="password" type={show ? 'text' : 'password'} className={styles.input} dir="ltr" maxLength={72}
+                autoComplete={mode === 'create' ? 'new-password' : 'current-password'} value={password} onChange={(e) => setPassword(e.target.value)}
+                aria-invalid={Boolean(show_('password'))} aria-describedby="password-help" />
+              <button type="button" className={styles.eye} onClick={() => setShow((v) => !v)} aria-label={show ? t('hide') : t('show')} aria-pressed={show}>
+                {show ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
+              </button>
+            </div>
+            {(mode === 'create' || show_('password')) && (
+              <p id="password-help" className={show_('password') ? styles.fieldError : styles.help}>{show_('password') ?? t('passwordHelp')}</p>
+            )}
+          </div>
+        )}
+
+        {mode === 'create' && (
+          <label className={`${styles.check} ${show_('terms') ? styles.checkError : ''}`}>
+            <input type="checkbox" checked={terms} onChange={(e) => setTerms(e.target.checked)} aria-invalid={Boolean(show_('terms'))} />
+            <span>
+              {t('agree')} <Link href="/terms" target="_blank" rel="noopener">{t('termsLink')}</Link> {t('and')} <Link href="/privacy" target="_blank" rel="noopener">{t('privacyLink')}</Link>. {t('agreeTail')}
+            </span>
+          </label>
+        )}
+
+        {message && <p className={styles.error} role="alert">{message}</p>}
+        <button type="submit" className={styles.primary} disabled={busy} aria-busy={busy}>
+          {mode === 'create' ? t('create') : mode === 'signin' ? t('signIn') : t('sendReset')}
+          <ArrowRight size={18} strokeWidth={2} aria-hidden="true" className={styles.flip} />
+        </button>
       </form>
+      <p className={styles.switch}>
+        {mode === 'create' ? (
+          <>{t('haveAccount')} <button type="button" className={styles.linkBtn} onClick={() => switchTo('signin')}>{t('signIn')}</button></>
+        ) : (
+          <>{t('noAccount')} <button type="button" className={styles.linkBtn} onClick={() => switchTo('create')}>{t('createShort')}</button></>
+        )}
+      </p>
     </OnboardingFrame>
   )
 }

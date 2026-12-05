@@ -19,12 +19,20 @@ type LocaleChromeProps = {
 }
 
 /** Full-screen steps: account creation, onboarding and the scanner carry their own layout. */
-const FOCUS_ROUTES = [/^\/sign-in$/, /^\/me\/sign-in$/, /^\/welcome\/about$/, /^\/documents\/scan$/, /^\/terms$/, /^\/privacy$/]
+const FOCUS_ROUTES = [/^\/sign-in$/, /^\/me\/sign-in$/, /^\/welcome\/about$/, /^\/documents\/scan$/, /^\/terms$/, /^\/privacy$/, /^\/auth\/callback$/]
 
 export function LocaleChrome({ children, locale, staging, skipLabel }: LocaleChromeProps) {
   const pathname = usePathname()
   const isMarketingLanding = pathname === '/'
   const isFocus = FOCUS_ROUTES.some((r) => r.test(pathname))
+
+  useEffect(() => {
+    // If Supabase sent the student to the site root (redirect URL not allow-listed), finish sign-in anyway.
+    const hash = window.location.hash
+    if ((hash.includes('access_token=') || hash.includes('error_code=')) && pathname !== '/auth/callback') {
+      window.location.replace(`/${locale}/auth/callback${hash}`)
+    }
+  }, [locale, pathname])
 
   useEffect(() => {
     // The root layout owns the document element; apply the validated route locale after hydration.

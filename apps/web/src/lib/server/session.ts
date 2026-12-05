@@ -10,6 +10,8 @@ import { createServerClient } from '@supabase/ssr'
 import { env } from './env'
 import { ApiError } from './errors'
 import { sql } from './sql'
+import { mailChannel, sendMail } from './mailer'
+import { renderSignInEmail } from './templates/signInEmail'
 
 export type CookieToSet = { name: string; value: string; options?: Record<string, unknown> }
 
@@ -69,10 +71,59 @@ export function mapSendError(err: { status?: number; code?: string }): ApiError 
   return new ApiError('INTERNAL', 'Could not send the sign-in email. Try again shortly.')
 }
 
-/** Sends one email carrying both a one-time code and a confirm link. Same outcome for new and existing addresses. */
+type AdminAuth = {
+  generateLink: (p: { type: 'magiclink'; email: string }) => Promise<{
+    data: { properties?: { email_otp?: string; hashed_token?: string; verification_type?: string } | null } | null
+    error: { status?: number; code?: string; message?: string } | null
+  }>
+  createUser: (p: { email: string; email_confirm: boolean }) => Promise<{ error: { status?: number; code?: string; message?: string } | null }>
+}
+
+function adminAuth(): AdminAuth {
+  const e = env()
+  return createClient(e.SUPABASE_URL, e.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false, autoRefreshToken: false } }).auth.admin as unknown as AdminAuth
+}
+
+const isMissingUser = (err: { status?: number; code?: string; message?: string }) =>
+  err.code === 'user_not_found' || err.status === 404 || /not found/i.test(err.message ?? '')
+
+/**
+ * Creates the code and link with the admin API (which sends nothing) and delivers them through
+ * Payung's own mailer. New addresses get an account first; owning the inbox is still proven,
+ * because no session exists until the code or link from this email is used.
+ */
+export async function sendOwnSignInEmail(email: string, auth: AdminAuth = adminAuth(), send = sendMail): Promise<void> {
+  const address = normaliseEmail(email)
+  let res = await auth.generateLink({ type: 'magiclink', email: address })
+  if (res.error && isMissingUser(res.error)) {
+    const created = await auth.createUser({ email: address, email_confirm: true })
+    if (created.error && created.error.code !== 'email_exists' && created.error.status !== 422) throw mapSendError(created.error)
+    res = await auth.generateLink({ type: 'magiclink', email: address })
+  }
+  if (res.error) throw mapSendError(res.error)
+  const props = res.data?.properties
+  if (!props?.email_otp || !props.hashed_token) throw new ApiError('INTERNAL', 'Could not send the sign-in email. Try again shortly.')
+  const site = env().SITE_URL.replace(/\/$/, '')
+  const type = props.verification_type === 'signup' ? 'signup' : 'magiclink'
+  const link = `${site}/api/v1/me/confirm?token_hash=${encodeURIComponent(props.hashed_token)}&type=${type}`
+  const mail = renderSignInEmail({ code: props.email_otp, link, minutes: 60 })
+  try {
+    await send({ to: address, ...mail })
+  } catch (err) {
+    console.error(JSON.stringify({ level: 'error', route: 'me.sign-in', msg: 'mailer send failed', error: err instanceof Error ? err.message.slice(0, 120) : 'unknown' }))
+    throw new ApiError('INTERNAL', 'Could not send the sign-in email. Try again shortly.')
+  }
+}
+
+/**
+ * Sends one email carrying both a one-time code and a confirm link. Same outcome for new and
+ * existing addresses. With SMTP or Brevo configured, Payung sends it itself; otherwise Supabase's
+ * own mailer and templates are used.
+ */
 export async function requestSignIn(email: string): Promise<void> {
   const e = env()
   await limitKey(`me.sign-in:e:${emailKey(email)}`, 3, 600)
+  if (mailChannel() !== 'none') return sendOwnSignInEmail(email)
   const client = createClient(e.SUPABASE_URL, e.SUPABASE_ANON_KEY, { auth: { persistSession: false, autoRefreshToken: false } })
   const { error } = await client.auth.signInWithOtp({
     email: normaliseEmail(email),
@@ -111,6 +162,115 @@ export async function confirmLink(tokenHash: string, type: ConfirmType): Promise
   const { data, error } = await client.auth.verifyOtp({ token_hash: tokenHash, type })
   if (error || !data.user || !data.session) throw new ApiError('UNAUTHENTICATED', BAD_CODE)
   await assertActive(data.user.id, client)
+}
+
+/**
+ * Supabase's standard email link ({{ .ConfirmationURL }}) signs in on Supabase's side and returns the
+ * tokens in the URL fragment, which only the browser can read. The callback page posts them here;
+ * setSession checks them with the auth server before any cookie is written.
+ */
+export async function adoptSession(accessToken: string, refreshToken: string): Promise<void> {
+  const client = await sessionClient()
+  const { data, error } = await client.auth.setSession({ access_token: accessToken, refresh_token: refreshToken })
+  if (error || !data.user || !data.session) throw new ApiError('UNAUTHENTICATED', BAD_CODE)
+  await assertActive(data.user.id, client)
+}
+
+// ---------------------------------------------------------------------------
+// Password accounts. With "Confirm email" off in Supabase, sign-up returns a session at once and
+// no email is needed. With it on, the student confirms through Supabase's standard link.
+
+export const TERMS_VERSION = '2026-12-05'
+const BAD_LOGIN = 'Email or password is not right.'
+
+export interface SignUpInput { name: string; email: string; matric: string; password: string }
+
+export async function signUpWithPassword(input: SignUpInput): Promise<{ signedIn: boolean }> {
+  const e = env()
+  await limitKey(`me.sign-up:e:${emailKey(input.email)}`, 5, 600)
+  const client = await sessionClient()
+  const { data, error } = await client.auth.signUp({
+    email: normaliseEmail(input.email),
+    password: input.password,
+    options: {
+      emailRedirectTo: `${e.SITE_URL.replace(/\/$/, '')}/api/v1/me/confirm`,
+      data: { display_name: input.name.trim(), matric_no: input.matric.trim().toUpperCase(), terms_version: TERMS_VERSION, terms_accepted_at: new Date().toISOString() },
+    },
+  })
+  if (error) {
+    if (error.code === 'user_already_exists' || error.code === 'email_exists') throw new ApiError('CONFLICT', 'An account with this email already exists. Sign in instead.')
+    if (error.code === 'weak_password') throw new ApiError('VALIDATION', 'Choose a stronger password: at least 8 characters with letters and numbers.')
+    throw mapSendError(error)
+  }
+  // Supabase hides existing addresses by returning a user with no identities.
+  if (data.user && data.user.identities?.length === 0) throw new ApiError('CONFLICT', 'An account with this email already exists. Sign in instead.')
+  return { signedIn: Boolean(data.session) }
+}
+
+export async function signInWithPassword(email: string, password: string): Promise<void> {
+  await limitKey(`me.password:e:${emailKey(email)}`, 8, 600)
+  const client = await sessionClient()
+  const { data, error } = await client.auth.signInWithPassword({ email: normaliseEmail(email), password })
+  if (error?.code === 'email_not_confirmed') throw new ApiError('FORBIDDEN', 'Confirm your email first: open the link we sent when you created the account.')
+  if (error || !data.user || !data.session) throw new ApiError('UNAUTHENTICATED', BAD_LOGIN)
+  await assertActive(data.user.id, client)
+}
+
+/** Same response whether or not the address has an account. */
+export async function requestPasswordReset(email: string): Promise<void> {
+  const e = env()
+  await limitKey(`me.reset:e:${emailKey(email)}`, 3, 3600)
+  const client = createClient(e.SUPABASE_URL, e.SUPABASE_ANON_KEY, { auth: { persistSession: false, autoRefreshToken: false } })
+  const { error } = await client.auth.resetPasswordForEmail(normaliseEmail(email), { redirectTo: `${e.SITE_URL.replace(/\/$/, '')}/api/v1/me/confirm?next=/me/password` })
+  if (error && (error.status === 429 || error.code === 'over_email_send_rate_limit')) throw mapSendError(error)
+  if (error) console.error(JSON.stringify({ level: 'error', route: 'me.password-reset', msg: 'reset send failed', code: error.code ?? null }))
+}
+
+export async function changePassword(password: string): Promise<void> {
+  const client = await sessionClient()
+  const { error } = await client.auth.updateUser({ password })
+  if (error?.code === 'same_password') throw new ApiError('VALIDATION', 'Choose a password you have not used here before.')
+  if (error?.code === 'weak_password') throw new ApiError('VALIDATION', 'Choose a stronger password: at least 8 characters with letters and numbers.')
+  if (error) throw new ApiError('UNAUTHENTICATED', 'Your reset link has expired. Ask for a new one.')
+}
+
+// ---------------------------------------------------------------------------
+// Staff second factor (TOTP authenticator). Staff and admin APIs require aal2.
+
+export async function staffMembership(userId: string): Promise<{ roles: string[]; isAdmin: boolean }> {
+  const [roles, admin] = await Promise.all([
+    sql()<{ role: string }[]>`select role from public.staff_roles where user_id = ${userId} and status = 'active'`,
+    sql()`select 1 from public.admins where user_id = ${userId}`,
+  ])
+  return { roles: roles.map((r) => r.role), isAdmin: admin.length > 0 }
+}
+
+export async function mfaStatus(userId: string) {
+  const member = await staffMembership(userId)
+  if (member.roles.length === 0 && !member.isAdmin) throw new ApiError('FORBIDDEN', 'This account does not have staff access. Ask an admin to add you.')
+  const client = await sessionClient()
+  const [{ data: aal }, { data: factors }] = await Promise.all([client.auth.mfa.getAuthenticatorAssuranceLevel(), client.auth.mfa.listFactors()])
+  const verified = (factors?.totp ?? []).filter((f) => f.status === 'verified').map((f) => f.id)
+  return { userId, ...member, level: aal?.currentLevel ?? 'aal1', factorId: verified[0] ?? null }
+}
+
+export async function mfaEnroll(userId: string) {
+  const status = await mfaStatus(userId)
+  if (status.factorId) throw new ApiError('CONFLICT', 'An authenticator is already set up. Enter its code.')
+  const client = await sessionClient()
+  const { data: factors } = await client.auth.mfa.listFactors()
+  for (const f of factors?.all ?? []) if (f.status !== 'verified') await client.auth.mfa.unenroll({ factorId: f.id })
+  const { data, error } = await client.auth.mfa.enroll({ factorType: 'totp', friendlyName: `Payung ${Date.now()}` })
+  if (error || !data) throw new ApiError('INTERNAL', 'Could not start authenticator setup. Try again.')
+  return { factorId: data.id, qr: data.totp.qr_code, secret: data.totp.secret }
+}
+
+export async function mfaVerify(userId: string, factorId: string, code: string): Promise<void> {
+  await limitKey(`staff.mfa:u:${userId}`, 8, 600)
+  await mfaStatus(userId)
+  const client = await sessionClient()
+  const { error } = await client.auth.mfa.challengeAndVerify({ factorId, code })
+  if (error) throw new ApiError('UNAUTHENTICATED', 'That code did not work. Check the time on your phone and try the newest code.')
 }
 
 /** Revokes this session on the auth server and clears every auth cookie, even when the session already expired. */

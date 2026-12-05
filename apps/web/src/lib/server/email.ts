@@ -1,12 +1,13 @@
 // Author: Nahid Hasan Rayan (NHR)
 // Slice D: the outbox sender, the templates, the unsubscribe signature and the
-// webhook verification. Auth mail never enters this path (Supabase owns it);
-// only app mail flows through here. Without BREVO_API_KEY everything stays
-// queued, which is the honest free-tier state.
+// webhook verification. Sign-in mail is sent from session.ts through the same
+// mailer. Without SMTP or Brevo settings everything stays queued, which is the
+// honest free-tier state.
 import { createHmac, timingSafeEqual, createHash } from 'node:crypto'
 import type { Sql } from './sql'
 import { env } from './env'
 import { renderRoadmapSummary } from './templates/roadmapSummary'
+import { sendMail } from './mailer'
 
 const UNSUBSCRIBE_TTL_MS = 30 * 24 * 3_600_000
 
@@ -139,19 +140,9 @@ export interface SendResult {
   error?: string
 }
 
-/** One email through the Brevo transactional API. Returns the provider id or throws. */
-export async function sendViaBrevo(to: string, subject: string, text: string, html: string, senderName: string, headers: Record<string, string> = {}): Promise<string> {
-  const key = env().BREVO_API_KEY
-  if (!key) throw new Error('BREVO_API_KEY not set')
-  const res = await fetch('https://api.brevo.com/v3/smtp/email', {
-    method: 'POST',
-    headers: { 'api-key': key, 'content-type': 'application/json' },
-    body: JSON.stringify({ sender: { name: senderName, email: 'noreply@payungsiswa.app' }, to: [{ email: to }], subject, textContent: text, htmlContent: html, headers }),
-    signal: AbortSignal.timeout(8000),
-  })
-  if (!res.ok) throw new Error(`brevo ${res.status}`)
-  const body = (await res.json()) as { messageId?: string }
-  return body.messageId ?? 'unknown'
+/** One app email through the configured channel (SMTP first, then Brevo). Returns the provider id or throws. */
+export async function sendViaBrevo(to: string, subject: string, text: string, html: string, _senderName: string, headers: Record<string, string> = {}): Promise<string> {
+  return sendMail({ to, subject, text, html, headers })
 }
 
 export interface SendAllOptions {

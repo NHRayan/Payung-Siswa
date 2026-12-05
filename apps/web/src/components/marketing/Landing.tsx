@@ -1,217 +1,161 @@
 // Author: Nahid Hasan Rayan (NHR)
+// Public landing page: one idea per section, generous space, one dark product moment.
 import { getTranslations } from 'next-intl/server'
-import { ArrowRight, Globe, ListChecks, BellRing, Clock3, Stethoscope, ScanLine, Map, CircleCheck, Smartphone, Send, ShieldCheck } from 'lucide-react'
+import { ArrowRight, ListChecks, Clock3, HeartPulse, MessageCircle, Smartphone, Eye, ShieldCheck } from 'lucide-react'
 import { renewalDates } from '@payung/engine'
 import { Link } from '@/i18n/navigation'
-import { ShaderAnimation } from '@/components/ui/shader-lines'
-import { RainCanopy, CanopyGauge, PayungMark, StatusChip, ARCS } from '@/components/canopy/Canopy'
+import { CanopyGauge, PayungMark, RainCanopy } from '@/components/canopy/Canopy'
+import { LanguageMenu } from '@/components/locale/LanguageMenu'
+import { SiteCredit } from '@/components/site/SiteCredit'
 import { dayLabel } from '@/lib/format'
-import styles from '@/styles/landing.module.css'
+import s from '@/styles/landing.module.css'
 
-const LOCALES: [string, string][] = [['en', 'English'], ['ms', 'Bahasa Melayu'], ['zh-Hans', '中文'], ['ar', 'العربية']]
+const FEATURES = [
+  { key: 'plan', Icon: ListChecks },
+  { key: 'offices', Icon: Clock3 },
+  { key: 'care', Icon: HeartPulse },
+  { key: 'ask', Icon: MessageCircle },
+] as const
+const PRIVACY = [{ key: 'p1', Icon: Smartphone }, { key: 'p2', Icon: Eye }, { key: 'p3', Icon: ShieldCheck }] as const
 const SOURCES = ['registrar', 'utmi', 'emgs', 'pku', 'mjiit'] as const
-const PAIRS = [
-  { n: '01', Icon: ListChecks },
-  { n: '02', Icon: BellRing },
-  { n: '03', Icon: Clock3 },
-  { n: '04', Icon: Stethoscope },
-] as const
-const STEPS = [
-  { n: '01', Icon: ScanLine, key: 'add' },
-  { n: '02', Icon: Map, key: 'roadmap' },
-  { n: '03', Icon: CircleCheck, key: 'done' },
-] as const
-const PRIVACY = [
-  { Icon: Smartphone, key: 'p1' },
-  { Icon: Send, key: 'p2' },
-  { Icon: ShieldCheck, key: 'p3' },
-] as const
+const RULE = ['start', 'target', 'last'] as const
 
-// Illustration only: the worked example from the UTM KL checklist (expiry Sun 14 Mar 2027, seen on Sat 5 Dec).
+// Illustration only: the worked example from the UTM KL checklist (expiry Sun 14 Mar 2027).
 const SAMPLE = renewalDates('2027-03-14')
 
 export default async function Landing({ locale }: { locale: string }) {
-  const t = await getTranslations({ locale, namespace: 'site' })
-  const d = (s: string) => dayLabel(s, locale)
+  const t = await getTranslations({ locale, namespace: 'home3' })
+  const d = (x: string) => dayLabel(x, locale)
 
   return (
-    <div className={styles.site}>
-      <section className={styles.hero}>
-        <RainCanopy variant="hero" />
-        <ShaderAnimation className={styles.shader} arc={ARCS.hero} />
-
-        <header className={styles.header}>
-          <Link href="/" className={styles.brand}>
-            <PayungMark size={40} />
+    <div className={s.site}>
+      <header className={s.header}>
+        <div className={s.bar}>
+          <Link href="/" className={s.brand} aria-label="Payung Siswa, home">
+            <PayungMark size={32} />
             <span>Payung Siswa</span>
           </Link>
-          <nav aria-label={t('nav.label')} className={styles.siteNav}>
+          <nav aria-label={t('nav.label')} className={s.nav}>
             <a href="#how">{t('nav.how')}</a>
             <a href="#privacy">{t('nav.privacy')}</a>
           </nav>
-          <div className={styles.headerActions}>
-            <details className={styles.lang}>
-              <summary aria-label={t('nav.language')}>
-                <Globe size={15} strokeWidth={1.8} aria-hidden="true" />
-                <span>{locale === 'zh-Hans' ? '中文' : locale.toUpperCase()}</span>
-              </summary>
-              <ul>
-                {LOCALES.map(([code, name]) => (
-                  <li key={code}>
-                    <a href={`/${code}`} lang={code} aria-current={code === locale ? 'true' : undefined}>{name}</a>
-                  </li>
-                ))}
-              </ul>
-            </details>
-            <Link href="/sign-in?mode=signin" className={styles.signIn}>{t('nav.signIn')}</Link>
-            <Link href="/sign-in" className={styles.headerCta}>{t('cta')}</Link>
+          <div className={s.actions}>
+            <LanguageMenu locale={locale} label={t('nav.language')} />
+            <Link href="/sign-in?mode=signin" className={s.signIn}>{t('nav.signIn')}</Link>
+            <Link href="/sign-in" className={s.headCta}>{t('nav.create')}</Link>
           </div>
-        </header>
+        </div>
+      </header>
 
-        <div className={styles.heroBody}>
-          <div className={styles.heroCopy}>
-            <span className={styles.kicker}>{t('hero.kicker')}</span>
-            <h1 className={styles.heroTitle}>
-              {t('hero.title')} <em>{t('hero.titleEm')}</em>
-            </h1>
-            <p className={styles.heroLead}>{t('hero.lead')}</p>
-            <div className={styles.heroActions}>
-              <Link href="/sign-in" className={styles.ctaRain}>
-                {t('cta')}
-                <ArrowRight size={18} strokeWidth={2} aria-hidden="true" className={styles.flip} />
+      <main id="main">
+        <section className={s.hero} aria-labelledby="hero-title">
+          <div className={s.heroCopy}>
+            <p className={s.kicker}>{t('hero.kicker')}</p>
+            <h1 id="hero-title" className={s.title}>{t('hero.title')} <em>{t('hero.em')}</em></h1>
+            <p className={s.lead}>{t('hero.lead')}</p>
+            <div className={s.ctas}>
+              <Link href="/sign-in" className={s.primary}>
+                {t('hero.create')}<ArrowRight size={18} strokeWidth={2} aria-hidden="true" className={s.flip} />
               </Link>
-              <Link href="/sign-in?mode=signin" className={styles.ctaGhost}>{t('hero.haveAccount')}</Link>
+              <Link href="/sign-in?mode=signin" className={s.secondary}>{t('hero.signIn')}</Link>
             </div>
-            <span className={styles.heroNote}>{t('hero.note')}</span>
+            <ul className={s.trust}>
+              {(['free', 'private', 'sourced'] as const).map((k) => <li key={k}>{t(`hero.trust.${k}`)}</li>)}
+            </ul>
           </div>
 
-          <div className={styles.heroCardWrap}>
-            <div className={styles.heroCard} aria-hidden="true">
-              <div className={styles.cardHead}>
-                <span className={styles.cardKicker}>{t('preview.kicker')}</span>
-                <StatusChip tone="ok">{t('preview.today')}</StatusChip>
-              </div>
-              <span className={styles.cardTitle}>{t('preview.title')}</span>
-              <div className={styles.cardNight}>
-                <CanopyGauge size="sm" progress={0.05} sunAt={0.43} emberAt={0.57} value="9" unit={t('preview.unit')} label={t('preview.unit')} />
-                <dl className={styles.cardDates}>
-                  <div><dt>{d(SAMPLE.start)}</dt><dd>{t('dates.start')}</dd></div>
-                  <div><dt>{d(SAMPLE.target)}</dt><dd>{t('dates.target')}</dd></div>
-                  <div><dt>{d(SAMPLE.lastDay)}</dt><dd>{t('dates.lastDayShort')}</dd></div>
-                </dl>
-              </div>
-              <div className={styles.cardActions}>
-                <span className={styles.cardPrimary}>{t('preview.doIt')}</span>
-                <span className={styles.cardSecondary}>{t('preview.all')}</span>
-              </div>
-            </div>
-            <p className="sr-only">{t('preview.sr')}</p>
-          </div>
-        </div>
-      </section>
-
-      <section className={styles.checkWrap} aria-labelledby="rules-title">
-        <div className={styles.checkCard}>
-          <h2 id="rules-title" className={styles.checkTitle}>{t('rules.title')}</h2>
-          <dl className={styles.checkResults}>
-            <div className={styles.resStart}><dt>{t('rules.startLabel')}</dt><dd>{t('rules.start')}</dd></div>
-            <div className={styles.resPlain}><dt>{t('rules.targetLabel')}</dt><dd>{t('rules.target')}</dd></div>
-            <div className={styles.resWarn}><dt>{t('rules.lastLabel')}</dt><dd>{t('rules.last')}</dd></div>
-            <div className={styles.resCta}>
-              <p>{t('rules.cta')}</p>
-              <Link href="/sign-in">{t('cta')}<ArrowRight size={16} strokeWidth={2} aria-hidden="true" className={styles.flip} /></Link>
-            </div>
-          </dl>
-          <p className={styles.checkNote}>{t('rules.note')}</p>
-        </div>
-      </section>
-
-      <section className={styles.section} aria-labelledby="weather-title">
-        <div className={styles.sectionHead}>
-          <h2 id="weather-title" className={styles.h2}>{t('weather.title')}</h2>
-          <p className={styles.sectionLead}>{t('weather.lead')}</p>
-        </div>
-        <div className={styles.pairs}>
-          <div className={styles.pairsHead} aria-hidden="true">
-            <span>{t('weather.rain')}</span>
-            <span>{t('weather.canopy')}</span>
-          </div>
-          <ol className={styles.pairList}>
-            {PAIRS.map(({ n, Icon }) => (
-              <li key={n} className={styles.pair}>
-                <div className={styles.pairRain}>
-                  <span className={styles.pairNum}>{n}</span>
-                  <p><span className="sr-only">{t('weather.rain')}: </span>{t(`weather.r${n}`)}</p>
+          <figure className={s.preview} aria-labelledby="preview-cap">
+            <div className={s.device}>
+              <RainCanopy variant="card" className={s.shader} />
+              <div className={s.deviceInner}>
+                <div className={s.deviceTop}>
+                  <span>{t('preview.kicker')}</span>
+                  <span className={s.today}>{t('preview.today')}</span>
                 </div>
-                <div className={styles.pairCanopy}>
-                  <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
-                  <p><span className="sr-only">{t('weather.canopy')}: </span>{t(`weather.c${n}`)}</p>
+                <p className={s.deviceTitle}>{t('preview.title')}</p>
+                <div className={s.gaugeRow}>
+                  <CanopyGauge size="sm" progress={0.05} sunAt={0.43} emberAt={0.57} value="9" unit={t('preview.unit')} label={t('preview.unit')} />
+                  <dl className={s.dates}>
+                    {RULE.map((k) => (
+                      <div key={k}><dt>{d(SAMPLE[k === 'last' ? 'lastDay' : k])}</dt><dd>{t(`rule.${k}.short`)}</dd></div>
+                    ))}
+                  </dl>
                 </div>
+                <span className={s.deviceBtn}>{t('preview.doIt')}</span>
+              </div>
+            </div>
+            <figcaption id="preview-cap" className={s.caption}>{t('preview.caption')}</figcaption>
+          </figure>
+        </section>
+
+        <section id="how" className={s.section} aria-labelledby="rule-title">
+          <div className={s.head}>
+            <p className={s.eyebrow}>{t('rule.eyebrow')}</p>
+            <h2 id="rule-title" className={s.h2}>{t('rule.title')}</h2>
+            <p className={s.sub}>{t('rule.lead')}</p>
+          </div>
+          <ol className={s.timeline}>
+            {RULE.map((k, i) => (
+              <li key={k} className={s[`tl${i}` as 'tl0']}>
+                <span className={s.dot} aria-hidden="true" />
+                <span className={s.when}>{t(`rule.${k}.when`)}</span>
+                <span className={s.what}>{t(`rule.${k}.what`)}</span>
               </li>
             ))}
           </ol>
-        </div>
-      </section>
+          <p className={s.fine}>{t('rule.source')}</p>
+        </section>
 
-      <section id="how" className={styles.section} aria-labelledby="how-title">
-        <div className={styles.sectionHead}>
-          <h2 id="how-title" className={styles.h2}>{t('how.title')}</h2>
-        </div>
-        <ol className={styles.steps}>
-          {STEPS.map(({ n, Icon, key }) => (
-            <li key={n} className={styles.step}>
-              <div className={styles.stepTop}>
-                <span className={styles.stepNum}>{n}</span>
-                <span className={styles.stepIcon}><Icon size={20} strokeWidth={1.75} aria-hidden="true" /></span>
-              </div>
-              <h3 className={styles.h3}>{t(`how.${key}.title`)}</h3>
-              <p>{t(`how.${key}.body`)}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section id="privacy" className={styles.privacy} aria-labelledby="privacy-title">
-        <RainCanopy variant="band" />
-        <div className={styles.privacyInner}>
-          <h2 id="privacy-title" className={styles.privacyTitle}>
-            {t('privacy.title')} <em>{t('privacy.titleEm')}</em>
-          </h2>
-          <ul className={styles.privacyList}>
-            {PRIVACY.map(({ Icon, key }) => (
+        <section className={s.section} aria-labelledby="features-title">
+          <div className={s.head}>
+            <p className={s.eyebrow}>{t('features.eyebrow')}</p>
+            <h2 id="features-title" className={s.h2}>{t('features.title')}</h2>
+          </div>
+          <ul className={s.features}>
+            {FEATURES.map(({ key, Icon }) => (
               <li key={key}>
-                <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
-                <span>{t(`privacy.${key}`)}</span>
+                <Icon size={22} strokeWidth={1.6} aria-hidden="true" />
+                <h3>{t(`features.${key}.title`)}</h3>
+                <p>{t(`features.${key}.body`)}</p>
               </li>
             ))}
           </ul>
-        </div>
-      </section>
+        </section>
 
-      <section className={styles.sources} aria-labelledby="sources-title">
-        <h2 id="sources-title" className={styles.sourcesTitle}>{t('sources.title')}</h2>
-        <ul>
-          {SOURCES.map((k) => <li key={k}>{t(`sources.${k}`)}</li>)}
-        </ul>
-      </section>
+        <section id="privacy" className={s.privacy} aria-labelledby="privacy-title">
+          <h2 id="privacy-title" className={s.statement}>{t('privacy.title')} <em>{t('privacy.em')}</em></h2>
+          <ul className={s.points}>
+            {PRIVACY.map(({ key, Icon }) => (
+              <li key={key}><Icon size={18} strokeWidth={1.75} aria-hidden="true" /><span>{t(`privacy.${key}`)}</span></li>
+            ))}
+          </ul>
+        </section>
 
-      <section className={styles.final} aria-labelledby="final-title">
-        <RainCanopy variant="card" className={styles.finalRain} />
-        <div className={styles.finalInner}>
-          <h2 id="final-title" className={styles.finalTitle}>{t('final.title')}</h2>
-          <Link href="/sign-in" className={styles.ctaNight}>
-            {t('cta')}
-            <ArrowRight size={18} strokeWidth={2} aria-hidden="true" className={styles.flip} />
+        <section className={s.sources} aria-labelledby="sources-title">
+          <h2 id="sources-title">{t('sources.title')}</h2>
+          <ul>{SOURCES.map((k) => <li key={k}>{t(`sources.${k}`)}</li>)}</ul>
+        </section>
+
+        <section className={s.final} aria-labelledby="final-title">
+          <h2 id="final-title" className={s.h2}>{t('final.title')}</h2>
+          <p className={s.sub}>{t('final.lead')}</p>
+          <Link href="/sign-in" className={s.primary}>
+            {t('hero.create')}<ArrowRight size={18} strokeWidth={2} aria-hidden="true" className={s.flip} />
           </Link>
-        </div>
-      </section>
+        </section>
+      </main>
 
-      <footer className={styles.footer}>
-        <span className={styles.footBrand}><PayungMark size={28} /> {t('footer.line')}</span>
-        <nav aria-label={t('footer.label')}>
-          <Link href="/terms">{t('footer.terms')}</Link>
-          <Link href="/sign-in?mode=signin">{t('nav.signIn')}</Link>
-        </nav>
+      <footer className={s.footer}>
+        <div className={s.footTop}>
+          <Link href="/" className={s.brand} aria-label="Payung Siswa, home"><PayungMark size={28} /><span>Payung Siswa</span></Link>
+          <nav aria-label={t('footer.label')} className={s.footNav}>
+            <Link href="/terms">{t('footer.terms')}</Link>
+            <Link href="/privacy">{t('footer.privacy')}</Link>
+            <Link href="/sign-in?mode=signin">{t('nav.signIn')}</Link>
+            <Link href="/sign-in">{t('nav.create')}</Link>
+          </nav>
+        </div>
+        <SiteCredit />
       </footer>
     </div>
   )
