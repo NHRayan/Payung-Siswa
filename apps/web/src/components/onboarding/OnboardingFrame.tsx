@@ -5,9 +5,10 @@ import type { ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
 import { CalendarCheck, ListChecks, Users } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
-import { RainCanopy, Wordmark, PayungMark } from '@/components/canopy/Canopy'
+import { Wordmark, PayungMark } from '@/components/canopy/Canopy'
 import { SiteCredit } from '@/components/site/SiteCredit'
 import { LanguageMenu } from '@/components/locale/LanguageMenu'
+import { NightLayers } from '@/components/ui/night-field'
 import styles from '@/styles/onboarding.module.css'
 
 export const ONBOARDING_STEPS = ['account', 'about', 'privacy'] as const
@@ -19,7 +20,7 @@ export function OnboardingFrame({ step, children, locale }: { step: OnboardingSt
   return (
     <div className={styles.frame}>
       <aside className={styles.panel}>
-        <RainCanopy variant="panel" />
+        <NightLayers />
         <div className={styles.panelInner}>
           <Link href="/" className={styles.panelBrand}><Wordmark onNight /></Link>
           <div className={styles.panelCopy}>

@@ -5,7 +5,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { useTranslations, useLocale } from 'next-intl'
 import { ArrowRight, Plus, ScanLine, Send, Phone, Mail } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
-import { RainCanopy, CanopyGauge, StatusChip } from '@/components/canopy/Canopy'
+import { CanopyGauge, StatusChip } from '@/components/canopy/Canopy'
 import { CountUp } from '@/components/canopy/CountUp'
 import { useNhr } from '@/components/NhrSheet'
 import { usePlan, gaugeFor, countdownKey } from '@/lib/usePlan'
@@ -14,6 +14,7 @@ import { setRenewalStep, snoozeNextStep } from '@/lib/repo'
 import { OFFICE_HOURS, openState, shortTime } from '@/lib/officeHours'
 import { dayLabel, longDayLabel } from '@/lib/format'
 import { useCases, useAppointments, kindOf, shownStatus, STATUS_TONE } from '@/lib/requests'
+import { NightLayers } from '@/components/ui/night-field'
 import styles from '@/styles/workspace.module.css'
 
 const PROMPTS = ['p1', 'p2', 'p3'] as const
@@ -152,7 +153,7 @@ function NextStepHero({ plan, today, next, snoozed }: { plan: NonNullable<Return
 
   return (
     <section className={styles.hero} aria-labelledby="next-step">
-      <RainCanopy variant="card" />
+      <NightLayers />
       <div className={styles.heroInner}>
         <div className={styles.heroCopy}>
           <span className={styles.heroKicker}>{t('hero.kicker')}</span>
@@ -190,7 +191,7 @@ function SetupHero() {
   const t = useTranslations('home2')
   return (
     <section className={styles.hero} aria-labelledby="setup">
-      <RainCanopy variant="card" />
+      <NightLayers />
       <div className={styles.heroInner}>
         <div className={styles.heroCopy}>
           <span className={styles.heroKicker}>{t('setup.kicker')}</span>

@@ -54,7 +54,7 @@ export function AppShell({ children, locale, staging }: { children: ReactNode; l
 
   // Account first: a signed-in student without a profile finishes onboarding before anything else.
   useEffect(() => {
-    if (!pathname.startsWith('/welcome') && !readStore().profile) router.replace('/welcome/about')
+    if (!pathname.startsWith('/welcome') && !pathname.startsWith('/me/password') && !readStore().profile) router.replace('/welcome/about')
   }, [pathname, router])
 
   return (

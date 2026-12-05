@@ -7,7 +7,8 @@
 .code { font-family: var(--font-mono); font-size: 22px; letter-spacing: 0.3em; }
 
 .shell { min-height: 100vh; background: var(--bg-canvas); }
-.top { position: sticky; top: 0; z-index: 30; background: var(--night); color: var(--on-night); }
+.top { position: sticky; top: 0; z-index: 30; overflow: hidden; isolation: isolate; background: var(--night); color: var(--on-night); }
+.topBar { position: relative; z-index: 1; }
 .topBar { width: min(1240px, 100%); margin-inline: auto; height: 60px; padding-inline: 16px; display: flex; align-items: center; gap: 12px; }
 .topTitle { font-weight: 600; font-size: 15px; }
 .role { font-size: 12px; padding: 3px 10px; border-radius: 999px; background: var(--rain); color: var(--night); font-weight: 600; }
