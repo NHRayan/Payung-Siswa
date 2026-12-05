@@ -179,3 +179,5 @@ details.older summary { cursor: pointer; min-height: 44px; display: flex; align-
 .inputWithBtn { display: flex; gap: 8px; align-items: stretch; }
 .inputWithBtn .input { flex: 1; min-width: 0; }
 .legalFoot { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--otl-subtle); }
+.thread { list-style: none; margin: 0; padding: 0; }
+.bubble p { margin: 4px 0 0; }

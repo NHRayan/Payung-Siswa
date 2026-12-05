@@ -8,8 +8,8 @@ const intl = createMiddleware(routing)
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
-  // API and admin are not localized; everything else resolves a locale.
-  if (pathname.startsWith('/api') || pathname.startsWith('/admin')) {
+  // API, admin and the staff workspace are not localized; everything else resolves a locale.
+  if (pathname.startsWith('/api') || pathname.startsWith('/admin') || pathname.startsWith('/staff')) {
     return security(request)
   }
   // Let next-intl resolve the locale (URL prefix, then cookie), then layer the CSP.

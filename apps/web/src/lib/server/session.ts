@@ -234,6 +234,45 @@ export async function changePassword(password: string): Promise<void> {
   if (error) throw new ApiError('UNAUTHENTICATED', 'Your reset link has expired. Ask for a new one.')
 }
 
+// ---------------------------------------------------------------------------
+// Staff second factor (TOTP authenticator). Staff and admin APIs require aal2.
+
+export async function staffMembership(userId: string): Promise<{ roles: string[]; isAdmin: boolean }> {
+  const [roles, admin] = await Promise.all([
+    sql()<{ role: string }[]>`select role from public.staff_roles where user_id = ${userId} and status = 'active'`,
+    sql()`select 1 from public.admins where user_id = ${userId}`,
+  ])
+  return { roles: roles.map((r) => r.role), isAdmin: admin.length > 0 }
+}
+
+export async function mfaStatus(userId: string) {
+  const member = await staffMembership(userId)
+  if (member.roles.length === 0 && !member.isAdmin) throw new ApiError('FORBIDDEN', 'This account does not have staff access. Ask an admin to add you.')
+  const client = await sessionClient()
+  const [{ data: aal }, { data: factors }] = await Promise.all([client.auth.mfa.getAuthenticatorAssuranceLevel(), client.auth.mfa.listFactors()])
+  const verified = (factors?.totp ?? []).filter((f) => f.status === 'verified').map((f) => f.id)
+  return { userId, ...member, level: aal?.currentLevel ?? 'aal1', factorId: verified[0] ?? null }
+}
+
+export async function mfaEnroll(userId: string) {
+  const status = await mfaStatus(userId)
+  if (status.factorId) throw new ApiError('CONFLICT', 'An authenticator is already set up. Enter its code.')
+  const client = await sessionClient()
+  const { data: factors } = await client.auth.mfa.listFactors()
+  for (const f of factors?.all ?? []) if (f.status !== 'verified') await client.auth.mfa.unenroll({ factorId: f.id })
+  const { data, error } = await client.auth.mfa.enroll({ factorType: 'totp', friendlyName: `Payung ${Date.now()}` })
+  if (error || !data) throw new ApiError('INTERNAL', 'Could not start authenticator setup. Try again.')
+  return { factorId: data.id, qr: data.totp.qr_code, secret: data.totp.secret }
+}
+
+export async function mfaVerify(userId: string, factorId: string, code: string): Promise<void> {
+  await limitKey(`staff.mfa:u:${userId}`, 8, 600)
+  await mfaStatus(userId)
+  const client = await sessionClient()
+  const { error } = await client.auth.mfa.challengeAndVerify({ factorId, code })
+  if (error) throw new ApiError('UNAUTHENTICATED', 'That code did not work. Check the time on your phone and try the newest code.')
+}
+
 /** Revokes this session on the auth server and clears every auth cookie, even when the session already expired. */
 export async function endSession(): Promise<void> {
   const client = await sessionClient()
