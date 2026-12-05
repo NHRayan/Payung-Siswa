@@ -89,6 +89,7 @@ export function AppShell({ children, locale, staging }: { children: ReactNode; l
               <span className={styles.profileMeta}>{profile ? `${profile.programme} · ${t(`stage.${profile.stage}`)}` : t('finishSetup')}</span>
             </span>
           </Link>
+          <p className={styles.madeBy}>{t('madeBy')} · © 2026</p>
         </div>
       </nav>
 

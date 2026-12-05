@@ -20,6 +20,7 @@ export function CallbackScreen() {
     ran.current = true
     const params = new URLSearchParams(window.location.hash.slice(1))
     window.history.replaceState(null, '', window.location.pathname)
+    const recovery = params.get('type') === 'recovery'
     const accessToken = params.get('access_token')
     const refreshToken = params.get('refresh_token')
     if (!accessToken || !refreshToken) { setFailed(true); return }
@@ -29,7 +30,7 @@ export function CallbackScreen() {
       body: JSON.stringify({ accessToken, refreshToken }),
     }).then((res) => {
       if (!res.ok) { setFailed(true); return }
-      router.replace(readStore().profile ? '/home' : '/welcome/about')
+      router.replace(recovery ? '/me/password' : readStore().profile ? '/home' : '/welcome/about')
       router.refresh()
     }).catch(() => setFailed(true))
   }, [router])

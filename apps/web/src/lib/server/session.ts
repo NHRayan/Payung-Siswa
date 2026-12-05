@@ -176,6 +176,64 @@ export async function adoptSession(accessToken: string, refreshToken: string): P
   await assertActive(data.user.id, client)
 }
 
+// ---------------------------------------------------------------------------
+// Password accounts. With "Confirm email" off in Supabase, sign-up returns a session at once and
+// no email is needed. With it on, the student confirms through Supabase's standard link.
+
+export const TERMS_VERSION = '2026-12-05'
+const BAD_LOGIN = 'Email or password is not right.'
+
+export interface SignUpInput { name: string; email: string; matric: string; password: string }
+
+export async function signUpWithPassword(input: SignUpInput): Promise<{ signedIn: boolean }> {
+  const e = env()
+  await limitKey(`me.sign-up:e:${emailKey(input.email)}`, 5, 600)
+  const client = await sessionClient()
+  const { data, error } = await client.auth.signUp({
+    email: normaliseEmail(input.email),
+    password: input.password,
+    options: {
+      emailRedirectTo: `${e.SITE_URL.replace(/\/$/, '')}/api/v1/me/confirm`,
+      data: { display_name: input.name.trim(), matric_no: input.matric.trim().toUpperCase(), terms_version: TERMS_VERSION, terms_accepted_at: new Date().toISOString() },
+    },
+  })
+  if (error) {
+    if (error.code === 'user_already_exists' || error.code === 'email_exists') throw new ApiError('CONFLICT', 'An account with this email already exists. Sign in instead.')
+    if (error.code === 'weak_password') throw new ApiError('VALIDATION', 'Choose a stronger password: at least 8 characters with letters and numbers.')
+    throw mapSendError(error)
+  }
+  // Supabase hides existing addresses by returning a user with no identities.
+  if (data.user && data.user.identities?.length === 0) throw new ApiError('CONFLICT', 'An account with this email already exists. Sign in instead.')
+  return { signedIn: Boolean(data.session) }
+}
+
+export async function signInWithPassword(email: string, password: string): Promise<void> {
+  await limitKey(`me.password:e:${emailKey(email)}`, 8, 600)
+  const client = await sessionClient()
+  const { data, error } = await client.auth.signInWithPassword({ email: normaliseEmail(email), password })
+  if (error?.code === 'email_not_confirmed') throw new ApiError('FORBIDDEN', 'Confirm your email first: open the link we sent when you created the account.')
+  if (error || !data.user || !data.session) throw new ApiError('UNAUTHENTICATED', BAD_LOGIN)
+  await assertActive(data.user.id, client)
+}
+
+/** Same response whether or not the address has an account. */
+export async function requestPasswordReset(email: string): Promise<void> {
+  const e = env()
+  await limitKey(`me.reset:e:${emailKey(email)}`, 3, 3600)
+  const client = createClient(e.SUPABASE_URL, e.SUPABASE_ANON_KEY, { auth: { persistSession: false, autoRefreshToken: false } })
+  const { error } = await client.auth.resetPasswordForEmail(normaliseEmail(email), { redirectTo: `${e.SITE_URL.replace(/\/$/, '')}/api/v1/me/confirm?next=/me/password` })
+  if (error && (error.status === 429 || error.code === 'over_email_send_rate_limit')) throw mapSendError(error)
+  if (error) console.error(JSON.stringify({ level: 'error', route: 'me.password-reset', msg: 'reset send failed', code: error.code ?? null }))
+}
+
+export async function changePassword(password: string): Promise<void> {
+  const client = await sessionClient()
+  const { error } = await client.auth.updateUser({ password })
+  if (error?.code === 'same_password') throw new ApiError('VALIDATION', 'Choose a password you have not used here before.')
+  if (error?.code === 'weak_password') throw new ApiError('VALIDATION', 'Choose a stronger password: at least 8 characters with letters and numbers.')
+  if (error) throw new ApiError('UNAUTHENTICATED', 'Your reset link has expired. Ask for a new one.')
+}
+
 /** Revokes this session on the auth server and clears every auth cookie, even when the session already expired. */
 export async function endSession(): Promise<void> {
   const client = await sessionClient()
