@@ -44,3 +44,5 @@
   to { opacity: 0; transform: translateY(-26px) scale(1.1); }
 }
 
+.stage { position: fixed; inset: 0; z-index: 60; overflow: hidden; pointer-events: none; contain: strict; }
+.stage .cat { position: absolute; }

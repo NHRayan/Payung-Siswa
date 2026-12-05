@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl'
 import { ArrowRight, Eye, EyeOff, Info, MailCheck } from 'lucide-react'
 import { Link, useRouter } from '@/i18n/navigation'
 import { OnboardingFrame } from '@/components/onboarding/OnboardingFrame'
+import { LegalSheet } from '@/components/legal/LegalSheet'
 import { readStore } from '@/lib/repo'
 import styles from '@/styles/onboarding.module.css'
 
@@ -32,6 +33,8 @@ export function AccountScreen({ locale, mode: initial, linkError = false }: { lo
   const [tried, setTried] = useState(false)
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState<string | null>(linkError ? t('errors.link') : null)
+  const [legal, setLegal] = useState<'terms' | 'privacy' | null>(null)
+  const [exists, setExists] = useState(false)
 
   const addr = email.trim().toLowerCase()
   const errs = {
@@ -68,6 +71,7 @@ export function AccountScreen({ locale, mode: initial, linkError = false }: { lo
     try {
       if (mode === 'create') {
         const r = await post('/api/v1/me/sign-up', { name: name.trim(), email: addr, matric, password, acceptTerms: true })
+        if (r.status === 409) { setExists(true); setMessage(t('errors.exists')); return }
         if (!r.ok) { setMessage(r.status === 429 ? t('errors.tooMany') : r.data.error?.message ?? t('errors.generic')); return }
         try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ displayName: name.trim(), matricNo: matric, terms: true })) } catch { /* private mode */ }
         if (r.data.signedIn) enter()
@@ -163,17 +167,24 @@ export function AccountScreen({ locale, mode: initial, linkError = false }: { lo
           <label className={`${styles.check} ${show_('terms') ? styles.checkError : ''}`}>
             <input type="checkbox" checked={terms} onChange={(e) => setTerms(e.target.checked)} aria-invalid={Boolean(show_('terms'))} />
             <span>
-              {t('agree')} <Link href="/terms" target="_blank" rel="noopener">{t('termsLink')}</Link> {t('and')} <Link href="/privacy" target="_blank" rel="noopener">{t('privacyLink')}</Link>. {t('agreeTail')}
+              {t('agree')} <button type="button" className={styles.linkBtn} onClick={(e) => { e.preventDefault(); setLegal('terms') }}>{t('termsLink')}</button> {t('and')} <button type="button" className={styles.linkBtn} onClick={(e) => { e.preventDefault(); setLegal('privacy') }}>{t('privacyLink')}</button>. {t('agreeTail')}
             </span>
           </label>
         )}
 
         {message && <p className={styles.error} role="alert">{message}</p>}
+        {exists && mode === 'create' && (
+          <div className={styles.row}>
+            <button type="button" className={styles.ghost} onClick={() => { setExists(false); setMode('signin'); setMessage(null); setPassword('') }}>{t('signIn')}</button>
+            <button type="button" className={styles.ghost} onClick={() => { setExists(false); setMode('forgot'); setMessage(null) }}>{t('forgot')}</button>
+          </div>
+        )}
         <button type="submit" className={styles.primary} disabled={busy} aria-busy={busy}>
           {mode === 'create' ? t('create') : mode === 'signin' ? t('signIn') : t('sendReset')}
           <ArrowRight size={18} strokeWidth={2} aria-hidden="true" className={styles.flip} />
         </button>
       </form>
+      <LegalSheet kind={legal} onClose={() => setLegal(null)} />
       <p className={styles.switch}>
         {mode === 'create' ? (
           <>{t('haveAccount')} <button type="button" className={styles.linkBtn} onClick={() => switchTo('signin')}>{t('signIn')}</button></>

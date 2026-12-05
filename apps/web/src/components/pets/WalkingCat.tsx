@@ -226,5 +226,6 @@ export function WalkingCat() {
 /** Shows the cat unless the student switched it off in Settings. */
 export function CatHost() {
   const { catOn } = useStore()
-  return catOn ? <WalkingCat /> : null
+  // A clipped stage: the cat can walk off any edge without widening the page on phones.
+  return catOn ? <div className={styles.stage} aria-hidden="true"><WalkingCat /></div> : null
 }

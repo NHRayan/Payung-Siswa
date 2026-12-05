@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl'
 import { ArrowRight, Lock } from 'lucide-react'
 import { CONSENT_SCHEMA_VERSION } from '@payung/contract'
 import { Link, useRouter, usePathname } from '@/i18n/navigation'
+import { LegalSheet } from '@/components/legal/LegalSheet'
 import { OnboardingFrame } from '@/components/onboarding/OnboardingFrame'
 import { PROGRAMME_CODES, STUDY_STAGES, PRIVACY_VERSION, readStore, setProfile, setConsent, type Profile } from '@/lib/repo'
 import styles from '@/styles/onboarding.module.css'
@@ -48,6 +49,7 @@ export function AboutScreen({ locale }: { locale: string }) {
   const router = useRouter()
   const pathname = usePathname()
   const [draft, setDraft] = useState<Draft>(EMPTY)
+  const [legal, setLegal] = useState<'terms' | 'privacy' | null>(null)
   const [ready, setReady] = useState(false)
   const [tried, setTried] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -130,7 +132,8 @@ export function AboutScreen({ locale }: { locale: string }) {
       ['askAi', 'privacy.ai'],
     ] as const
     return (
-      <OnboardingFrame step="privacy">
+      <OnboardingFrame step="privacy" locale={locale}>
+        <LegalSheet kind={legal} onClose={() => setLegal(null)} />
         <h1 className={styles.title}>{t('privacy.title')}</h1>
         <p className={styles.lead}>{t('privacy.lead')}</p>
         <form className={styles.form} onSubmit={finish} noValidate>
@@ -162,7 +165,7 @@ export function AboutScreen({ locale }: { locale: string }) {
           <label className={`${styles.check} ${tried && !draft.terms ? styles.checkError : ''}`}>
             <input type="checkbox" checked={draft.terms} onChange={(e) => set('terms', e.target.checked)} aria-invalid={tried && !draft.terms} aria-describedby="terms-error" />
             <span>
-              {t('privacy.agree')} <Link href="/terms" target="_blank">{t('privacy.terms')}</Link>. {t('privacy.usage')}
+              {t('privacy.agree')} <button type="button" className={styles.linkBtn} onClick={(e) => { e.preventDefault(); setLegal('terms') }}>{t('privacy.terms')}</button>. {t('privacy.usage')}
             </span>
           </label>
           {tried && !draft.terms && <p id="terms-error" className={styles.error} role="alert">{t('privacy.termsRequired')}</p>}
@@ -179,7 +182,7 @@ export function AboutScreen({ locale }: { locale: string }) {
   }
 
   return (
-    <OnboardingFrame step="about">
+    <OnboardingFrame step="about" locale={locale}>
       <h1 className={styles.title}>{t('about.title')}</h1>
       <p className={styles.lead}>{t('about.lead')}</p>
       <form className={styles.form} onSubmit={continueAbout} noValidate>
