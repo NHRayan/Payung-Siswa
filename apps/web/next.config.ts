@@ -16,7 +16,7 @@ const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   transpilePackages: ['@payung/contract', '@payung/engine'],
-  serverExternalPackages: ['postgres', '@sentry/node'],
+  serverExternalPackages: ['postgres', '@sentry/node', 'nodemailer'],
   async headers() {
     return [
       { source: '/:path*', headers: security },

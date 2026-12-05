@@ -12,6 +12,7 @@ import { useToast } from '@/components/Toast'
 import { useStore } from '@/lib/useStore'
 import { setCatOn, setProfile, PROGRAMME_CODES, STUDY_STAGES, type Profile } from '@/lib/repo'
 import { useRouter } from '@/i18n/navigation'
+import { SiteCredit } from '@/components/site/SiteCredit'
 import ws from '@/styles/workspace.module.css'
 
 const LOCALE_NAMES: Record<string, string> = { en: 'English', ms: 'Bahasa Melayu', 'zh-Hans': '中文', ar: 'العربية' }
@@ -104,7 +105,8 @@ export function SettingsScreen({ locale }: { locale: string }) {
         </p>
       </div>
 
-      <Link href='/me/privacy' className='btn btn-ghost btn-full' style={{ marginTop: 16 }}>Privacy</Link>
+      <Link href='/privacy' className='btn btn-ghost btn-full' style={{ marginTop: 16 }}>Privacy</Link>
+      <div style={{ marginTop: 24 }}><SiteCredit /></div>
 
       <Sheet open={confirmOpen} onClose={() => setConfirmOpen(false)} title={t('clearData')} variant="center">
         <p className="t-body txt-secondary">{t('clearWarning')}</p>
@@ -201,6 +203,7 @@ function AccountActions() {
       <h2 id="data-h" className={ws.cardTitle}>{t('yourData')}</h2>
       <div className={ws.actions}>
         <a href="/api/v1/me/export" className={ws.btn} download>{t('download')}</a>
+        <Link href="/me/password" className={ws.btn}>{t('changePassword')}</Link>
         <Link href="/feedback" className={ws.btn}>{t('feedback')}</Link>
         <Link href="/terms" className={ws.btn}>{t('terms')}</Link>
         <button type="button" className={ws.btnPrimary} onClick={() => void signOut()} disabled={busy} aria-busy={busy}>{t('signOut')}</button>

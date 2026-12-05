@@ -8,8 +8,8 @@ const intl = createMiddleware(routing)
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
-  // API and admin are not localized; everything else resolves a locale.
-  if (pathname.startsWith('/api') || pathname.startsWith('/admin')) {
+  // API, admin and the staff workspace are not localized; everything else resolves a locale.
+  if (pathname.startsWith('/api') || pathname.startsWith('/admin') || pathname.startsWith('/staff')) {
     return security(request)
   }
   // Let next-intl resolve the locale (URL prefix, then cookie), then layer the CSP.
@@ -26,7 +26,7 @@ export function proxy(request: NextRequest) {
 
 // Account first: every student page needs a session. Only the landing page, the account flow and the
 // legal pages are open. The cookie check only routes people; every API still verifies the session itself.
-const PUBLIC_PATHS = new Set(['', '/', '/sign-in', '/me/sign-in', '/terms', '/privacy'])
+const PUBLIC_PATHS = new Set(['', '/', '/sign-in', '/me/sign-in', '/terms', '/privacy', '/auth/callback'])
 const LOCALE_PATH = /^\/(en|ms|zh-Hans|ar)(\/.*)?$/
 
 function requireAccount(request: NextRequest): NextResponse | null {

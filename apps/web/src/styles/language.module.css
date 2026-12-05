@@ -1,0 +1,21 @@
+/* Author: Nahid Hasan Rayan (NHR) */
+.menu { position: relative; isolation: isolate; z-index: 70; }
+.trigger {
+  display: inline-flex; align-items: center; gap: 6px; height: 40px; min-width: 44px; padding-inline: 12px;
+  border: 1px solid var(--otl-subtle); border-radius: 999px; background: transparent;
+  color: var(--txt-secondary); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.trigger:hover { border-color: var(--otl-default); color: var(--txt-primary); }
+.dark .trigger { border-color: var(--night-line); color: var(--on-night-muted); }
+.dark .trigger:hover { color: var(--on-night); }
+.list {
+  position: absolute; top: calc(100% + 8px); inset-inline-end: 0; width: max-content; min-width: 196px;
+  max-width: calc(100vw - 32px); margin: 0; padding: 6px; list-style: none;
+  background: var(--bg-surface); border: 1px solid var(--otl-subtle); border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(11, 22, 38, 0.06);
+}
+.item {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding-inline: 12px;
+  border-radius: 10px; color: var(--txt-primary); text-decoration: none; font-size: 15px;
+}
+.item:hover, .item[aria-current='true'] { background: var(--mist); color: var(--canopy); }

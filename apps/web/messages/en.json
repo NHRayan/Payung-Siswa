@@ -293,39 +293,62 @@
     "needsVerificationLabel": "Needs verification"
   },
   "account": {
-    "signIn": "Sign in",
-    "signInTitle": "Sign in to Payung",
+    "createTitle": "Create your account",
+    "createLead": "It takes a minute. Your documents stay on your phone.",
+    "signInTitle": "Welcome back",
+    "signInLead": "Sign in with your email and password.",
+    "forgotTitle": "Reset your password",
+    "forgotLead": "Enter your account email. If it has an account, we send a link to choose a new password.",
+    "name": "Full name",
     "email": "Email",
-    "sendLink": "Continue with email",
-    "sentLink": "Check your email for the link.",
-    "signedOutTitle": "No account needed",
-    "signedOutBody": "Everything works without an account. Signing in only keeps your dates on more than one device.",
-    "claimTitle": "Add your dates?",
-    "claimBody": "You have {count} dates on this phone. Add them to your account?",
-    "claimAdd": "Add them",
-    "claimKeep": "Keep them on this phone",
-    "claimResult": "Added {added}, kept {kept}",
-    "download": "Download my data",
-    "downloaded": "Download started",
-    "deleteTitle": "Delete my account",
-    "deleteWarning": "This removes your dates from our servers. It cannot be undone.",
-    "deleteTyped": "Type DELETE to confirm",
-    "deleteConfirm": "Delete my account",
-    "deleted": "Your data is gone from our servers",
-    "deletedBody": "Everything still works on this phone.",
-    "signOut": "Sign out",
-    "signedInAs": "Signed in as {email}",
-    "storageLocal": "Dates stored on this phone",
-    "storageRemote": "Dates synced to your account",
-    "codeTitle": "Enter your code",
-    "codeBody": "We sent a code to {email}. It may take a minute.",
-    "codeLabel": "Code from your email",
-    "verifyCode": "Verify and sign in",
-    "codeInvalid": "That code did not work. Check it and try again.",
-    "resendIn": "Send again in {seconds}s",
-    "resend": "Send a new code",
-    "changeEmail": "Use a different email",
-    "tooMany": "Too many tries. Wait a few minutes and try again."
+    "emailHelp": "Any email works. Your @graduate.utm.my address is best, because UTM International writes to it too.",
+    "notStudent": "That works. Offices recognise @graduate.utm.my addresses faster.",
+    "matric": "Matric number",
+    "matricHelp": "For example A24MJ0000. Offices use it to find your record.",
+    "password": "Password",
+    "passwordHelp": "At least 8 characters, with letters and numbers.",
+    "forgot": "Forgot password?",
+    "show": "Show password",
+    "hide": "Hide password",
+    "agree": "I have read and agree to the",
+    "termsLink": "Terms of Use",
+    "and": "and the",
+    "privacyLink": "Privacy Notice",
+    "agreeTail": "I confirm the details I give are my own.",
+    "create": "Create account",
+    "createShort": "Create an account",
+    "signIn": "Sign in",
+    "sendReset": "Send reset link",
+    "haveAccount": "Already have an account?",
+    "noAccount": "New to Payung?",
+    "backToSignIn": "Back to sign in",
+    "confirm": {
+      "title": "Confirm your email",
+      "lead": "We sent a confirmation link to",
+      "help": "Open it on any device to finish creating your account. It can take a few minutes. Check spam if you do not see it."
+    },
+    "reset": {
+      "title": "Check your email",
+      "lead": "If an account exists, a reset link is on its way to",
+      "help": "Open the link, then choose a new password. Check spam if you do not see it within a few minutes."
+    },
+    "newPasswordTitle": "Choose a new password",
+    "newPassword": "New password",
+    "savePassword": "Save password",
+    "newPasswordDone": "Your password is updated. Use it next time you sign in.",
+    "toHome": "Go to Home",
+    "errors": {
+      "name": "Enter your full name.",
+      "email": "Enter a valid email address.",
+      "matric": "Enter your matric number, 6 to 12 letters and digits.",
+      "password": "Use at least 8 characters, with letters and numbers.",
+      "passwordEmpty": "Enter your password.",
+      "terms": "Tick the box to accept the Terms of Use and Privacy Notice.",
+      "tooMany": "Too many tries. Wait a few minutes, then try again.",
+      "offline": "You are offline. Connect to the internet and try again.",
+      "generic": "Something went wrong. Please try again.",
+      "link": "That link has expired or was already used. Sign in with your password, or reset it."
+    }
   },
   "consent": {
     "title": "Choices for this phone",
@@ -377,7 +400,8 @@
     "download": "Download my data",
     "feedback": "Send feedback",
     "terms": "Terms and privacy",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "changePassword": "Change password"
   },
   "offline": {
     "banner": "Offline — results from your phone",
@@ -673,33 +697,34 @@
     "steps": {
       "label": "Step {n} of {total}",
       "email": "Email",
-      "code": "Code",
+      "code": "Check email",
       "about": "About you",
-      "privacy": "Privacy"
+      "privacy": "Privacy",
+      "account": "Account"
     },
     "email": {
       "title": "Create your account",
       "signInTitle": "Welcome back",
-      "lead": "No password to remember. We email you a 6-digit code each time you sign in.",
-      "label": "Student email",
+      "lead": "No password to remember. We email you a sign-in link each time.",
+      "label": "Email",
       "placeholder": "you@graduate.utm.my",
-      "help": "Use your @graduate.utm.my address. UTM International sends pass notices there too.",
-      "notStudent": "This is not a @graduate.utm.my address. You can still continue, but offices recognise your student email faster.",
-      "send": "Send my code",
+      "help": "Any email works. Your @graduate.utm.my address is best, because UTM International writes to it too.",
+      "notStudent": "That works. Offices recognise @graduate.utm.my addresses faster, so use it if you have one.",
+      "send": "Email me a sign-in link",
       "haveAccount": "Already have an account?",
       "signIn": "Sign in",
       "noAccount": "New to Payung?",
       "create": "Create an account"
     },
     "code": {
-      "title": "Check your inbox",
-      "lead": "If that address can be used, a code is on its way to",
-      "label": "6-digit code",
+      "title": "Check your email",
+      "lead": "If that address can be used, an email is on its way to",
+      "label": "Got a 6-digit code instead? Type it here",
       "digit": "Digit {n} of {total}",
-      "help": "Codes expire after 10 minutes. You can also tap the link in the same email.",
+      "help": "Open the email and tap the sign-in link, on this phone or any device. If the email shows a 6-digit code, you can type it here instead.",
       "verify": "Verify",
       "change": "Change email",
-      "resend": "Send a new code",
+      "resend": "Send another email",
       "resendIn": "Resend in {seconds}"
     },
     "about": {
@@ -757,8 +782,10 @@
       "retry": "Something went wrong. Please try again.",
       "offline": "You are offline. Connect to the internet and try again.",
       "codeInvalid": "That code did not work. Check the newest email, or send a new code.",
-      "link": "That sign-in link has expired or was already used. Enter your email for a new code."
-    }
+      "link": "That sign-in link has expired or was already used. Enter your email to get a new one.",
+      "send": "We could not send the email just now. Wait a minute and try again. If it keeps happening, use Send feedback on the home page."
+    },
+    "language": "Language"
   },
   "shell": {
     "primary": "Main",
@@ -791,7 +818,8 @@
       "requests": "Requests",
       "more": "More"
     },
-    "feedback": "Send feedback"
+    "feedback": "Send feedback",
+    "madeBy": "Designed and developed by Nahid Hasan Rayan"
   },
   "site": {
     "cta": "Create my plan",
@@ -2026,7 +2054,11 @@
         "sub": "Tell the team"
       },
       "terms": {
-        "title": "Terms and privacy",
+        "title": "Terms of Use",
+        "sub": "The rules for using Payung"
+      },
+      "privacy": {
+        "title": "Privacy Notice",
         "sub": "What we keep and why"
       }
     }
@@ -2092,6 +2124,326 @@
           "Use Send feedback in the app. Feedback is named so the team can reply."
         ]
       }
+    }
+  },
+  "callback": {
+    "title": "Signing you in…",
+    "body": "This takes a second.",
+    "failedTitle": "That link did not work",
+    "failedBody": "It may have expired or been used already. Sign in with your password, or ask for a new link.",
+    "again": "Back to sign in"
+  },
+  "legal2": {
+    "back": "Back",
+    "effective": "Effective 5 December 2026 · Version 2026-12-05",
+    "termsTitle": "Terms of Use",
+    "privacyTitle": "Privacy Notice",
+    "otherTerms": "Read the Privacy Notice",
+    "otherPrivacy": "Read the Terms of Use",
+    "shortTitle": "In short",
+    "termsShort": [
+      "Payung is an independent planning aid, not an official UTM, EMGS or Immigration service.",
+      "Check important dates and fees with the official source before you act.",
+      "Keep your password private, give honest details, and be respectful to staff and students.",
+      "Payung is free and provided as it is. Our liability is limited as far as Malaysian law allows."
+    ],
+    "privacyShort": [
+      "Document photos never leave your phone.",
+      "Offices see your details only when you send them a request, and only what the preview shows.",
+      "Usage data is counted in aggregate, never sold, and never used for advertising.",
+      "You can download, correct or delete your data at any time."
+    ],
+    "terms": [
+      {
+        "h": "About these terms",
+        "p": [
+          "These Terms of Use (the \"Terms\") govern your use of Payung Siswa, including the website at payung-siswa.vercel.app and any related services (together, \"Payung\" or the \"Service\"). Payung is designed, developed and operated by Nahid Hasan Rayan (\"we\", \"us\", \"our\").",
+          "By creating an account, ticking the box to accept these Terms, or using the Service, you agree to these Terms and to our Privacy Notice. If you do not agree, do not use the Service."
+        ]
+      },
+      {
+        "h": "What Payung is, and what it is not",
+        "p": [
+          "Payung is an independent planning aid that helps international students organise dates, documents and support at UTM Kuala Lumpur.",
+          "Payung is not an official service of Universiti Teknologi Malaysia (UTM), Education Malaysia Global Services (EMGS), the Immigration Department of Malaysia or any other authority, and it is not endorsed by them. Names of these organisations are used only to describe where information comes from.",
+          "Payung does not submit applications, make decisions, approve passes or act on your behalf. Only the relevant authority can do that. Always follow the instructions of UTM International, EMGS and the Immigration Department."
+        ]
+      },
+      {
+        "h": "Not professional advice",
+        "p": [
+          "Information in Payung, including dates, checklists, fees, office hours, hospital lists and answers from Ask NHR, is general information for planning only. It is not legal, immigration, medical, financial or academic advice.",
+          "Dates are calculated from published rules and the details you enter. Rules, fees and procedures can change without notice. You are responsible for checking important information with the official source before you act, especially before deadlines, payments and travel.",
+          "In a medical emergency call 999. Payung guides you to care. It does not diagnose, treat or give medical advice."
+        ]
+      },
+      {
+        "h": "Who can use Payung",
+        "p": [
+          "Payung is intended for students, staff and representatives connected with UTM Kuala Lumpur. You must be at least 18 years old, or have the consent of a parent or guardian, to create an account.",
+          "You must give accurate information, including your own name, email address and matric number, and keep it up to date."
+        ]
+      },
+      {
+        "h": "Your account",
+        "p": [
+          "You are responsible for keeping your password confidential and for activity under your account. Use a password you do not use elsewhere. Tell us promptly at nhrayan@gmail.com if you believe your account has been used without permission.",
+          "We may suspend or close an account that breaks these Terms, is used to harm others, or where we are required to do so by law. You can stop using Payung and ask us to delete your account at any time."
+        ]
+      },
+      {
+        "h": "Acceptable use",
+        "p": [
+          "You agree not to: impersonate another person or use another student's matric number; submit false, misleading or unlawful content; harass, threaten or abuse staff, representatives or other students; upload malicious code or try to access accounts, data or systems you are not allowed to access; probe, scan or overload the Service; scrape or copy the Service by automated means; or use Payung for any purpose that breaks Malaysian law, including the Computer Crimes Act 1997 and the Communications and Multimedia Act 1998.",
+          "Requests and messages you send to offices or representatives must be honest and relevant. Do not include passport numbers, card details or other sensitive information unless an official form asks for it."
+        ]
+      },
+      {
+        "h": "Your content",
+        "p": [
+          "You keep ownership of the content you submit, such as messages, questions and feedback. You give us a non-exclusive, royalty-free licence to store, process and display that content only as needed to run the Service, deliver your requests and improve Payung.",
+          "Feedback is named so we can reply. If you send ideas, we may use them without any obligation to you."
+        ]
+      },
+      {
+        "h": "Ask NHR and automated features",
+        "p": [
+          "Ask NHR uses automated tools, which may include third-party AI models, to explain approved information. Answers can be incomplete or wrong. Payung's own rules, not the AI, calculate dates. Before a question is sent to an AI provider, your name, matric number, email address and exact dates are removed.",
+          "Do not rely on an automated answer for a decision with legal, financial or health consequences without checking the official source or asking a person."
+        ]
+      },
+      {
+        "h": "Third-party services and links",
+        "p": [
+          "Payung links to external websites and services, such as UTM, EMGS, Google Forms, Google Maps, hospitals and insurers. We do not control them and are not responsible for their content, availability or practices. Their own terms and privacy policies apply."
+        ]
+      },
+      {
+        "h": "Intellectual property",
+        "p": [
+          "Payung, including its design, software, text, graphics, logo and name, is owned by Nahid Hasan Rayan and protected by the Copyright Act 1987 of Malaysia and other laws. Copyright © 2026 Nahid Hasan Rayan. All rights reserved.",
+          "You may use Payung for your personal, non-commercial purposes. You may not copy, modify, distribute, sell, reverse engineer or create derivative works from any part of Payung without our written permission, except as allowed by law. Official documents and third-party names remain the property of their owners."
+        ]
+      },
+      {
+        "h": "Availability and changes to the Service",
+        "p": [
+          "Payung is provided free of charge, on an \"as is\" and \"as available\" basis. We may change, pause or end any feature, or the whole Service, at any time. We do not guarantee that it will be uninterrupted, error-free or always secure, or that emails and reminders will always be delivered on time. Keep your own record of important dates."
+        ]
+      },
+      {
+        "h": "Disclaimer and limitation of liability",
+        "p": [
+          "To the fullest extent permitted by law, we disclaim all warranties, express or implied, including accuracy, fitness for a particular purpose and non-infringement.",
+          "To the fullest extent permitted by law, we are not liable for any indirect, incidental, special or consequential loss, or for loss arising from: missed deadlines, fines or penalties (including Special Pass charges); decisions made by UTM, EMGS, the Immigration Department or any other authority; reliance on information or automated answers in Payung; failure of email, reminders or third-party services; or unauthorised access to your account caused by your failure to keep your password safe.",
+          "Where liability cannot be excluded, our total liability to you for any claim relating to the Service is limited to RM100. Nothing in these Terms excludes liability that cannot be excluded under Malaysian law, including any rights you have under the Consumer Protection Act 1999 that cannot be limited by contract."
+        ]
+      },
+      {
+        "h": "Indemnity",
+        "p": [
+          "You agree to compensate us for reasonable losses and costs arising from your breach of these Terms or your misuse of the Service, to the extent permitted by law."
+        ]
+      },
+      {
+        "h": "Changes to these Terms",
+        "p": [
+          "We may update these Terms. We will show the new effective date here and, for important changes, tell you in the app or by email. If you keep using Payung after a change takes effect, you accept the updated Terms. If you do not agree, stop using Payung and ask us to delete your account."
+        ]
+      },
+      {
+        "h": "Governing law",
+        "p": [
+          "These Terms are governed by the laws of Malaysia. You and we agree to try to resolve any dispute informally first by contacting nhrayan@gmail.com. Any dispute that cannot be resolved informally will be subject to the exclusive jurisdiction of the courts of Kuala Lumpur, Malaysia.",
+          "If any part of these Terms is found unenforceable, the rest stays in effect. Our failure to enforce a term is not a waiver. These Terms and the Privacy Notice are the whole agreement between you and us about the Service."
+        ]
+      },
+      {
+        "h": "Contact",
+        "p": [
+          "Nahid Hasan Rayan, Payung Siswa, Kuala Lumpur, Malaysia. Email: nhrayan@gmail.com. You can also use Send feedback in the app."
+        ]
+      }
+    ],
+    "privacy": [
+      {
+        "h": "Who we are",
+        "p": [
+          "This Privacy Notice explains how Nahid Hasan Rayan, who operates Payung Siswa (\"we\"), collects and uses your personal data, in line with the Personal Data Protection Act 2010 of Malaysia (PDPA), as amended in 2024. We are the data controller for the personal data described here."
+        ]
+      },
+      {
+        "h": "What we collect",
+        "p": [
+          "Account details you give us: name, email address, matric number and a password (stored only as a secure hash by our authentication provider). Later you may add your programme, study stage and language.",
+          "What you choose to save: document types and expiry dates, passport blank pages, reminders, and your request and message history with offices and representatives.",
+          "Usage and technical data: pages opened, steps completed, whether answers helped, error reports, and basic device and browser information. This is used in aggregate and is not linked to your name, email, matric number or documents in our analytics.",
+          "We do not collect your passport number, card numbers or bank details. Document photos and the text read from them stay on your phone and are deleted after reading. They are never uploaded."
+        ]
+      },
+      {
+        "h": "Why we use it",
+        "p": [
+          "To create and secure your account; to calculate your dates and show your plan; to send reminders and service emails you ask for; to deliver requests to the office or representative you choose; to answer questions and feedback; to keep Payung safe and prevent misuse; to improve Payung using aggregated usage data; and to meet legal obligations."
+        ]
+      },
+      {
+        "h": "Is it required?",
+        "p": [
+          "Your name, email address, matric number and password are required to create an account, because offices need them to find your record. Other details are optional. If you do not give the required details, you can still read public pages but cannot use your account features."
+        ]
+      },
+      {
+        "h": "Who we share it with",
+        "p": [
+          "Offices and representatives: only when you send a request, and only the details shown in the preview before you send (for example your name, matric number, programme and message).",
+          "Service providers who process data for us under their own security obligations: Supabase (database and sign-in, Singapore region), Vercel (hosting), our email delivery provider, and, for Ask NHR, an AI provider that receives only your question with personal details removed.",
+          "Authorities, if the law requires it. We never sell your personal data and never share it for advertising."
+        ]
+      },
+      {
+        "h": "Transfers outside Malaysia",
+        "p": [
+          "Some providers store or process data outside Malaysia, including in Singapore and the United States. We use providers that protect data to a standard comparable to the PDPA and limit what is sent to what is needed."
+        ]
+      },
+      {
+        "h": "How long we keep it",
+        "p": [
+          "We keep account data while your account is active. If you delete your account, we delete or anonymise your personal data within 30 days, except records we must keep by law or to resolve disputes, and backups that expire on their normal cycle. Request records may be kept for up to 2 years so offices can follow up, then deleted or anonymised."
+        ]
+      },
+      {
+        "h": "How we protect it",
+        "p": [
+          "Data is encrypted in transit. Access is limited by role and checked by the database and the server. Sign-in sessions use secure, HttpOnly cookies. Sensitive staff actions are logged. No system is perfectly secure; if a personal data breach is likely to harm you, we will notify you and the Personal Data Protection Commissioner as the law requires."
+        ]
+      },
+      {
+        "h": "Your rights",
+        "p": [
+          "You can: see and download your data (Settings, Download my data); correct it (Settings, Profile); withdraw consent for optional processing such as email reminders or Ask NHR AI answers; ask us to limit processing; ask for a copy in a portable format; and ask us to delete your account. Email nhrayan@gmail.com with the subject \"Personal data request\". We will reply within 21 days. We may ask you to confirm your identity first."
+        ]
+      },
+      {
+        "h": "Children",
+        "p": [
+          "Payung is not designed for children under 18. If you are under 18, use Payung only with a parent or guardian's consent."
+        ]
+      },
+      {
+        "h": "Changes and language",
+        "p": [
+          "We may update this notice and will show the new effective date here. This notice is provided in English; a Bahasa Melayu version is available on request at nhrayan@gmail.com."
+        ]
+      },
+      {
+        "h": "Contact",
+        "p": [
+          "Nahid Hasan Rayan, Payung Siswa, Kuala Lumpur, Malaysia. Email: nhrayan@gmail.com."
+        ]
+      }
+    ]
+  },
+  "credit": {
+    "made": "Designed and developed by {name}.",
+    "copyright": "© {year} {name}. All rights reserved.",
+    "independent": "Payung Siswa is an independent planning aid for international students. It is not an official service of UTM, EMGS or the Immigration Department of Malaysia."
+  },
+  "home3": {
+    "nav": {
+      "label": "Main",
+      "how": "How it works",
+      "privacy": "Privacy",
+      "language": "Language",
+      "signIn": "Sign in",
+      "create": "Create account"
+    },
+    "hero": {
+      "kicker": "For international students at UTM Kuala Lumpur",
+      "title": "Know what to do",
+      "em": "next.",
+      "lead": "Your student pass, insurance and passport in one calm plan, with every date, document and office in the right order.",
+      "create": "Create your account",
+      "signIn": "Sign in",
+      "trust": {
+        "free": "Free for students",
+        "private": "Documents stay on your phone",
+        "sourced": "Built on official sources"
+      }
+    },
+    "preview": {
+      "kicker": "Your next step",
+      "today": "Today",
+      "title": "Request your verification and attendance letters",
+      "unit": "days to start",
+      "doIt": "Do it now",
+      "caption": "Example plan for a pass expiring on Sunday 14 March 2027."
+    },
+    "rule": {
+      "eyebrow": "The renewal rule",
+      "title": "Three dates decide your renewal.",
+      "lead": "Payung works them out from your expiry date and reminds you before each one.",
+      "source": "Source: UTM KL renewal checklist. Your own dates appear after you add your pass.",
+      "start": {
+        "when": "3 months before",
+        "what": "Start preparing. Letters, photos and insurance take time.",
+        "short": "Start"
+      },
+      "target": {
+        "when": "2 months before",
+        "what": "Aim to submit at the UTM International counter.",
+        "short": "Submit by"
+      },
+      "last": {
+        "when": "1.5 months before",
+        "what": "Last day before the RM154 Special Pass charge.",
+        "short": "Last day, no fine"
+      }
+    },
+    "features": {
+      "eyebrow": "Everything in one place",
+      "title": "Less searching. More done.",
+      "plan": {
+        "title": "One checklist, in counter order",
+        "body": "Every document you need, linked to its source, ready when you reach the counter."
+      },
+      "offices": {
+        "title": "Offices, open or closed",
+        "body": "Live hours for UTM International, MJIIT and the Health Centre. Book a visit and follow it to the end."
+      },
+      "care": {
+        "title": "Care when you need it",
+        "body": "Unwell at night? Three questions, then the nearest panel hospital that takes your insurance."
+      },
+      "ask": {
+        "title": "Ask NHR",
+        "body": "Plain answers in your language, with sources, and a person when you need one."
+      }
+    },
+    "privacy": {
+      "title": "Your documents never leave",
+      "em": "your phone.",
+      "p1": "Scans are read on your phone and deleted. Only the dates are kept.",
+      "p2": "Offices see your details only when you send them a request.",
+      "p3": "Ask NHR removes your name and matric number before anything is sent."
+    },
+    "sources": {
+      "title": "Built on official sources",
+      "registrar": "UTM KL Registrar",
+      "utmi": "UTM International",
+      "emgs": "EMGS",
+      "pku": "UTM KL Health Centre",
+      "mjiit": "MJIIT Academic Office"
+    },
+    "final": {
+      "title": "Your next step is already waiting.",
+      "lead": "Create your account in a minute. It is free."
+    },
+    "footer": {
+      "label": "Footer",
+      "terms": "Terms of Use",
+      "privacy": "Privacy Notice"
     }
   }
 }

@@ -16,6 +16,14 @@ const Schema = z.object({
   RELEASE_SHA: z.string().default('dev'),
   BREVO_API_KEY: z.string().optional(),
   BREVO_WEBHOOK_SECRET: z.string().optional(),
+  // Outgoing mail over SMTP. A Gmail account with an app password works without owning a domain:
+  // SMTP_USER=you@gmail.com, SMTP_PASS=<16-letter app password>. Host and port default to Gmail.
+  SMTP_HOST: z.string().trim().default('smtp.gmail.com'),
+  SMTP_PORT: z.coerce.number().int().default(465),
+  SMTP_USER: z.string().trim().optional(),
+  SMTP_PASS: z.string().transform((v) => v.replace(/\s+/g, '')).optional(),
+  MAIL_FROM: z.string().trim().email().optional(),
+  MAIL_FROM_NAME: z.string().trim().default('Payung Siswa'),
   AI_PROVIDER: z.string().default('none'),
   AI_BASE_URL: z.string().optional(),
   AI_MODEL: z.string().optional(),

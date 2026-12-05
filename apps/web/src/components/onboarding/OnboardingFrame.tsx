@@ -6,12 +6,14 @@ import { useTranslations } from 'next-intl'
 import { CalendarCheck, ListChecks, Users } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { RainCanopy, Wordmark, PayungMark } from '@/components/canopy/Canopy'
+import { SiteCredit } from '@/components/site/SiteCredit'
+import { LanguageMenu } from '@/components/locale/LanguageMenu'
 import styles from '@/styles/onboarding.module.css'
 
-export const ONBOARDING_STEPS = ['email', 'code', 'about', 'privacy'] as const
+export const ONBOARDING_STEPS = ['account', 'about', 'privacy'] as const
 export type OnboardingStep = (typeof ONBOARDING_STEPS)[number]
 
-export function OnboardingFrame({ step, children }: { step: OnboardingStep; children: ReactNode }) {
+export function OnboardingFrame({ step, children, locale }: { step: OnboardingStep; children: ReactNode; locale?: string }) {
   const t = useTranslations('onboard')
   const index = ONBOARDING_STEPS.indexOf(step)
   return (
@@ -34,7 +36,10 @@ export function OnboardingFrame({ step, children }: { step: OnboardingStep; chil
       </aside>
 
       <div className={styles.formSide}>
-        <Link href="/" className={styles.mobileBrand} aria-label="Payung Siswa"><PayungMark size={36} /></Link>
+        <div className={styles.formTop}>
+          <Link href="/" className={styles.mobileBrand} aria-label="Payung Siswa"><PayungMark size={36} /></Link>
+          {locale && <LanguageMenu locale={locale} label={t('language')} />}
+        </div>
         <div className={styles.formInner}>
           <ol className={styles.stepper} aria-label={t('steps.label', { n: index + 1, total: ONBOARDING_STEPS.length })}>
             {ONBOARDING_STEPS.map((s, i) => (
@@ -45,6 +50,7 @@ export function OnboardingFrame({ step, children }: { step: OnboardingStep; chil
             ))}
           </ol>
           {children}
+          <div className={styles.frameCredit}><SiteCredit compact /></div>
         </div>
       </div>
     </div>

@@ -6,10 +6,12 @@
 .panel { display: none; }
 
 .formSide { display: flex; flex-direction: column; padding: 20px 20px 40px; }
-.mobileBrand { align-self: flex-start; border-radius: 10px; margin-bottom: 28px; }
+.formTop { width: 100%; max-width: 480px; margin: 0 auto 28px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.mobileBrand { border-radius: 10px; }
+.frameCredit { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--otl-subtle); }
 .formInner { width: 100%; max-width: 480px; margin-inline: auto; display: flex; flex-direction: column; }
 
-.stepper { list-style: none; margin: 0 0 32px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.stepper { list-style: none; margin: 0 0 32px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .stepper li { display: flex; flex-direction: column; gap: 8px; }
 .stepBar { height: 4px; border-radius: 4px; background: var(--otl-subtle); }
 .stepDone .stepBar { background: var(--jade); }
@@ -69,7 +71,7 @@ select.input { appearance: auto; }
 .codeBox[aria-invalid='true'] { border-color: var(--bad-fg); }
 
 /* Language segmented */
-.segmented { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px; background: var(--bg-sunken); border-radius: 14px; }
+.segmented { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; background: var(--bg-sunken); border-radius: 14px; }
 .segment {
   min-height: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--txt-secondary);
   font: inherit; font-size: 14px; font-weight: 500; cursor: pointer;
@@ -126,5 +128,17 @@ select.input { appearance: auto; }
   .benefits strong { display: block; color: var(--on-night); font-size: 15px; font-weight: 600; }
   .panelFoot { margin: 0; font-size: 12px; color: var(--on-night-soft); }
   .formSide { padding: 48px 48px 56px; justify-content: center; }
-  .mobileBrand { display: none; }
+  .mobileBrand { visibility: hidden; }
 }
+
+.fieldError { margin: 0; font-size: 13px; line-height: 1.5; color: var(--bad-fg); }
+.labelRow { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.linkBtn { padding: 0; border: 0; background: none; color: var(--canopy); font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.passwordWrap { position: relative; }
+.passwordWrap .input { padding-inline-end: 52px; }
+.eye {
+  position: absolute; inset-block: 0; inset-inline-end: 4px; width: 44px; display: grid; place-items: center;
+  border: 0; background: none; color: var(--txt-muted); cursor: pointer; border-radius: 10px;
+}
+.eye:hover { color: var(--canopy); }
+.doneIcon { width: 56px; height: 56px; display: grid; place-items: center; border-radius: 16px; background: var(--mist); color: var(--canopy); margin-bottom: 8px; }
