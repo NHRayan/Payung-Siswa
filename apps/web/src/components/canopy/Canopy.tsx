@@ -8,12 +8,12 @@ import styles from '@/styles/canopy.module.css'
 const cleanId = (id: string) => id.replace(/[^a-zA-Z0-9_-]/g, '')
 
 export function PayungMark({ size = 32, tone = 'night' }: { size?: number; tone?: 'night' | 'bare' }) {
+  // The mark: a saffron canopy over a J-shaped handle. Covered, and on your way.
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" className={styles.mark}>
       {tone === 'night' && <rect width="32" height="32" rx="9" fill="var(--night)" />}
-      <path d="M6.5 17.5a9.5 9.5 0 0 1 19 0" fill="none" stroke="var(--mist)" strokeWidth="2.2" strokeLinecap="round" />
-      <path d="M16 8v15a2.5 2.5 0 0 1-5 0" fill="none" stroke="var(--rain)" strokeWidth="2.2" strokeLinecap="round" />
-      <path d="M9 5.5l-1 2M13 4.5l-1 2M21 4.5l-1 2M25 5.5l-1 2" stroke="var(--rain)" strokeWidth="1.2" strokeLinecap="round" opacity="0.7" />
+      <path d="M6.5 17a9.5 9.5 0 0 1 19 0z" fill="var(--rain)" />
+      <path d="M16 17v6.2a2.4 2.4 0 0 1-4.8 0" fill="none" stroke={tone === 'night' ? 'var(--on-night)' : 'var(--txt-primary)'} strokeWidth="2.2" strokeLinecap="round" />
     </svg>
   )
 }

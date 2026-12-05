@@ -14,7 +14,7 @@ export interface RoadmapSummaryInput {
 }
 
 const C = {
-  night: '#0E2724', canopy: '#174B45', jade: '#168675', rain: '#8FD6C2', mist: '#E4F2EE',
+  night: '#0B0D12', canopy: '#15171F', jade: '#C2490D', rain: '#FF9A4D', mist: '#FFF0E3',
   paper: '#F6F5F0', ink: '#1B2826', muted: '#65736F', line: '#E4E7E1', warnBg: '#FBF0D8', warnFg: '#7A4E0D',
 }
 

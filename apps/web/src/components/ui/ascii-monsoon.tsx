@@ -1,7 +1,7 @@
 // Author: Nahid Hasan Rayan (NHR)
 'use client'
 // ASCII monsoon: rain falls as characters and stops at the canopy arc. Under the arc it is calm.
-// Drawn on one canvas, paused off-screen and in background tabs, a still frame for reduced motion.
+// The canopy follows the pointer. Drawn on one canvas, paused off-screen and in background tabs, a still frame for reduced motion.
 import { useEffect, useRef } from 'react'
 
 const GLYPHS = ['/', '/', '/', '|', ':', '.', '`']
@@ -18,10 +18,10 @@ export function AsciiMonsoon({ className = '' }: { className?: string }) {
     const ctx = canvas.getContext('2d')
     if (!ctx) return
     const css = getComputedStyle(document.documentElement)
-    const rain = css.getPropertyValue('--rain').trim() || 'white'
-    const soft = css.getPropertyValue('--on-night-soft').trim() || 'white'
+    const rain = css.getPropertyValue('--drizzle').trim() || 'white'
+    const soft = css.getPropertyValue('--rain').trim() || 'white'
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    let w = 0, h = 0, cx = 0, cy = 0, r = 0, raf = 0, visible = true
+    let w = 0, h = 0, cx = 0, cy = 0, r = 0, raf = 0, visible = true, home = 0, target = 0
     let drops: Drop[] = []
 
     const under = (x: number, y: number) => (x - cx) ** 2 + (y - cy) ** 2 < r * r
@@ -41,13 +41,15 @@ export function AsciiMonsoon({ className = '' }: { className?: string }) {
       ctx!.font = `500 ${CELL - 3}px ui-monospace, "Geist Mono", monospace`
       // The canopy: a wide arc whose top sits at about 58 percent of the height.
       r = Math.max(w, h) * 0.62
-      cx = w * (w > 900 ? 0.66 : 0.5)
+      home = w * (w > 900 ? 0.66 : 0.5)
+      cx = target = home
       cy = h * 0.58 + r
       const count = Math.round((w * h) / (CELL * CELL * 2.2))
       drops = Array.from({ length: count }, () => { const d = { x: 0, y: 0, v: 0, g: '/', a: 0 }; spawn(d, false); return d })
     }
 
     function frame() {
+      cx += (target - cx) * 0.06
       ctx!.clearRect(0, 0, w, h)
       ctx!.fillStyle = rain
       for (const d of drops) {
@@ -58,7 +60,7 @@ export function AsciiMonsoon({ className = '' }: { className?: string }) {
       }
       // The arc itself, drawn in dots so it reads as part of the same character grid.
       ctx!.fillStyle = soft
-      ctx!.globalAlpha = 0.75
+      ctx!.globalAlpha = 0.9
       const step = CELL / r
       for (let t = Math.PI * 1.02; t < Math.PI * 1.98; t += step) {
         const x = cx + r * Math.cos(t), y = cy + r * Math.sin(t)
@@ -68,6 +70,11 @@ export function AsciiMonsoon({ className = '' }: { className?: string }) {
       if (!reduce && visible && !document.hidden) raf = requestAnimationFrame(frame)
     }
 
+    // Hold the umbrella: the canopy drifts towards the pointer, then settles home when it leaves.
+    const host = canvas.parentElement
+    const onMove = (e: PointerEvent) => { const b = canvas.getBoundingClientRect(); target = Math.min(w * 0.85, Math.max(w * 0.15, e.clientX - b.left)) }
+    const onLeave = () => { target = home }
+    if (!reduce) { host?.addEventListener('pointermove', onMove); host?.addEventListener('pointerleave', onLeave) }
     const restart = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame) }
     size(); frame()
     const ro = new ResizeObserver(() => { size(); restart() })
@@ -76,7 +83,7 @@ export function AsciiMonsoon({ className = '' }: { className?: string }) {
     io.observe(canvas)
     const onVis = () => { if (!document.hidden) restart() }
     document.addEventListener('visibilitychange', onVis)
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); document.removeEventListener('visibilitychange', onVis) }
+    return () => { host?.removeEventListener('pointermove', onMove); host?.removeEventListener('pointerleave', onLeave); cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); document.removeEventListener('visibilitychange', onVis) }
   }, [])
 
   return <canvas ref={ref} className={className} aria-hidden="true" />

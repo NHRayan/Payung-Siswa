@@ -5,7 +5,7 @@
 
 export interface SignInEmailInput { code: string; link: string; minutes: number }
 
-const C = { canopy: '#174B45', ink: '#1B2826', muted: '#65736F', paper: '#F6F5F0', line: '#E4E7E1', mist: '#E4F2EE' }
+const C = { canopy: '#15171F', ink: '#14161C', muted: '#6B7080', paper: '#F7F6F3', line: '#E8E6E1', mist: '#FFF0E3' }
 
 export function renderSignInEmail({ code, link, minutes }: SignInEmailInput): { subject: string; text: string; html: string } {
   const subject = `${code} is your Payung Siswa code`

@@ -2,6 +2,8 @@
 // Landing: one dark field, ASCII monsoon that stops at the canopy, one call to action, every idea said once.
 import { getTranslations } from 'next-intl/server'
 import { ArrowRight, ArrowDown, ListChecks, Clock3, HeartPulse, MessageCircle } from 'lucide-react'
+import { Reveal } from '@/components/ui/reveal'
+import { DateTry, LiveOffices, AskDemo, TickList } from '@/components/marketing/LandingLive'
 import { Link } from '@/i18n/navigation'
 import { PayungMark } from '@/components/canopy/Canopy'
 import { NightField } from '@/components/ui/night-field'
@@ -11,8 +13,6 @@ import { SiteCredit } from '@/components/site/SiteCredit'
 import { KlClock } from '@/components/marketing/KlClock'
 import s from '@/styles/landing.module.css'
 
-const RULE = ['start', 'target', 'last'] as const
-const FEATURES = [{ key: 'plan', Icon: ListChecks }, { key: 'offices', Icon: Clock3 }, { key: 'care', Icon: HeartPulse }, { key: 'ask', Icon: MessageCircle }] as const
 const PRIVACY = ['p1', 'p2', 'p3'] as const
 const SOURCES = ['registrar', 'utmi', 'emgs', 'pku', 'mjiit'] as const
 
@@ -50,34 +50,43 @@ export default async function Landing({ locale }: { locale: string }) {
       <main id="main">
         <section id="rule" className={s.section} aria-labelledby="rule-title">
           <p className={s.index}>01</p>
-          <div className={s.head}>
+          <Reveal className={s.head}>
             <h2 id="rule-title" className={s.h2}>{t('rule.title')}</h2>
             <p className={s.sub}>{t('rule.lead')}</p>
-          </div>
-          <ol className={s.timeline}>
-            {RULE.map((k, i) => (
-              <li key={k} className={s[`tl${i}` as 'tl0']}>
-                <span className={s.dot} aria-hidden="true" />
-                <span className={s.when}>{t(`rule.${k}.when`)}</span>
-                <span className={s.what}>{t(`rule.${k}.what`)}</span>
-              </li>
-            ))}
-          </ol>
+          </Reveal>
+          <Reveal className={s.tryWrap} delay={120}><DateTry /></Reveal>
         </section>
 
         <section className={s.section} aria-labelledby="roof-title">
           <p className={s.index}>02</p>
-          <div className={s.head}><h2 id="roof-title" className={s.h2}>{t('roof.title')}</h2></div>
-          <ul className={s.features}>
-            {FEATURES.map(({ key, Icon }) => (
-              <li key={key}><Icon size={22} strokeWidth={1.6} aria-hidden="true" /><h3>{t(`roof.${key}.title`)}</h3><p>{t(`roof.${key}.body`)}</p></li>
-            ))}
+          <Reveal className={s.head}><h2 id="roof-title" className={s.h2}>{t('roof.title')}</h2></Reveal>
+          <ul className={s.bento}>
+            <Reveal as="li" className={`${s.tile} ${s.tileWide}`}>
+              <ListChecks size={22} strokeWidth={1.6} aria-hidden="true" />
+              <h3>{t('roof.plan.title')}</h3><p>{t('roof.plan.body')}</p>
+              <TickList />
+            </Reveal>
+            <Reveal as="li" className={s.tile} delay={80}>
+              <Clock3 size={22} strokeWidth={1.6} aria-hidden="true" />
+              <h3>{t('roof.offices.title')}</h3><p>{t('roof.offices.body')}</p>
+              <LiveOffices />
+            </Reveal>
+            <Reveal as="li" className={`${s.tile} ${s.tileDark} ${s.tileWide}`} delay={160}>
+              <MessageCircle size={22} strokeWidth={1.6} aria-hidden="true" />
+              <h3>{t('roof.ask.title')}</h3><p>{t('roof.ask.body')}</p>
+              <AskDemo />
+            </Reveal>
+            <Reveal as="li" className={s.tile} delay={240}>
+              <HeartPulse size={22} strokeWidth={1.6} aria-hidden="true" />
+              <h3>{t('roof.care.title')}</h3><p>{t('roof.care.body')}</p>
+              <span className={s.big999} aria-hidden="true">999</span>
+            </Reveal>
           </ul>
         </section>
 
         <NightField as="section" innerClassName={s.privacy} labelledBy="privacy-title">
           <p className={s.indexDark}>03</p>
-          <h2 id="privacy-title" className={s.statement}>{t('privacy.title')} <em>{t('privacy.em')}</em></h2>
+          <Reveal><h2 id="privacy-title" className={s.statement}>{t('privacy.title')} <em>{t('privacy.em')}</em></h2></Reveal>
           <ul className={s.points}>{PRIVACY.map((k) => <li key={k}>{t(`privacy.${k}`)}</li>)}</ul>
         </NightField>
 
