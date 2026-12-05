@@ -10,6 +10,8 @@ import { createServerClient } from '@supabase/ssr'
 import { env } from './env'
 import { ApiError } from './errors'
 import { sql } from './sql'
+import { mailChannel, sendMail } from './mailer'
+import { renderSignInEmail } from './templates/signInEmail'
 
 export type CookieToSet = { name: string; value: string; options?: Record<string, unknown> }
 
@@ -69,10 +71,59 @@ export function mapSendError(err: { status?: number; code?: string }): ApiError 
   return new ApiError('INTERNAL', 'Could not send the sign-in email. Try again shortly.')
 }
 
-/** Sends one email carrying both a one-time code and a confirm link. Same outcome for new and existing addresses. */
+type AdminAuth = {
+  generateLink: (p: { type: 'magiclink'; email: string }) => Promise<{
+    data: { properties?: { email_otp?: string; hashed_token?: string; verification_type?: string } | null } | null
+    error: { status?: number; code?: string; message?: string } | null
+  }>
+  createUser: (p: { email: string; email_confirm: boolean }) => Promise<{ error: { status?: number; code?: string; message?: string } | null }>
+}
+
+function adminAuth(): AdminAuth {
+  const e = env()
+  return createClient(e.SUPABASE_URL, e.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false, autoRefreshToken: false } }).auth.admin as unknown as AdminAuth
+}
+
+const isMissingUser = (err: { status?: number; code?: string; message?: string }) =>
+  err.code === 'user_not_found' || err.status === 404 || /not found/i.test(err.message ?? '')
+
+/**
+ * Creates the code and link with the admin API (which sends nothing) and delivers them through
+ * Payung's own mailer. New addresses get an account first; owning the inbox is still proven,
+ * because no session exists until the code or link from this email is used.
+ */
+export async function sendOwnSignInEmail(email: string, auth: AdminAuth = adminAuth(), send = sendMail): Promise<void> {
+  const address = normaliseEmail(email)
+  let res = await auth.generateLink({ type: 'magiclink', email: address })
+  if (res.error && isMissingUser(res.error)) {
+    const created = await auth.createUser({ email: address, email_confirm: true })
+    if (created.error && created.error.code !== 'email_exists' && created.error.status !== 422) throw mapSendError(created.error)
+    res = await auth.generateLink({ type: 'magiclink', email: address })
+  }
+  if (res.error) throw mapSendError(res.error)
+  const props = res.data?.properties
+  if (!props?.email_otp || !props.hashed_token) throw new ApiError('INTERNAL', 'Could not send the sign-in email. Try again shortly.')
+  const site = env().SITE_URL.replace(/\/$/, '')
+  const type = props.verification_type === 'signup' ? 'signup' : 'magiclink'
+  const link = `${site}/api/v1/me/confirm?token_hash=${encodeURIComponent(props.hashed_token)}&type=${type}`
+  const mail = renderSignInEmail({ code: props.email_otp, link, minutes: 60 })
+  try {
+    await send({ to: address, ...mail })
+  } catch (err) {
+    console.error(JSON.stringify({ level: 'error', route: 'me.sign-in', msg: 'mailer send failed', error: err instanceof Error ? err.message.slice(0, 120) : 'unknown' }))
+    throw new ApiError('INTERNAL', 'Could not send the sign-in email. Try again shortly.')
+  }
+}
+
+/**
+ * Sends one email carrying both a one-time code and a confirm link. Same outcome for new and
+ * existing addresses. With SMTP or Brevo configured, Payung sends it itself; otherwise Supabase's
+ * own mailer and templates are used.
+ */
 export async function requestSignIn(email: string): Promise<void> {
   const e = env()
   await limitKey(`me.sign-in:e:${emailKey(email)}`, 3, 600)
+  if (mailChannel() !== 'none') return sendOwnSignInEmail(email)
   const client = createClient(e.SUPABASE_URL, e.SUPABASE_ANON_KEY, { auth: { persistSession: false, autoRefreshToken: false } })
   const { error } = await client.auth.signInWithOtp({
     email: normaliseEmail(email),

@@ -680,11 +680,11 @@
     "email": {
       "title": "Create your account",
       "signInTitle": "Welcome back",
-      "lead": "No password to remember. We email you a 6-digit code each time you sign in.",
-      "label": "Student email",
+      "lead": "No password to remember. We email you a 6-digit code and a sign-in link each time.",
+      "label": "Email",
       "placeholder": "you@graduate.utm.my",
-      "help": "Use your @graduate.utm.my address. UTM International sends pass notices there too.",
-      "notStudent": "This is not a @graduate.utm.my address. You can still continue, but offices recognise your student email faster.",
+      "help": "Any email works. Your @graduate.utm.my address is best, because UTM International writes to it too.",
+      "notStudent": "That works. Offices recognise @graduate.utm.my addresses faster, so use it if you have one.",
       "send": "Send my code",
       "haveAccount": "Already have an account?",
       "signIn": "Sign in",
@@ -696,7 +696,7 @@
       "lead": "If that address can be used, a code is on its way to",
       "label": "6-digit code",
       "digit": "Digit {n} of {total}",
-      "help": "Codes expire after 10 minutes. You can also tap the link in the same email.",
+      "help": "The code and link work once. Use whichever is easier: type the code here, or tap the link in the email on any device.",
       "verify": "Verify",
       "change": "Change email",
       "resend": "Send a new code",
@@ -757,7 +757,8 @@
       "retry": "Something went wrong. Please try again.",
       "offline": "You are offline. Connect to the internet and try again.",
       "codeInvalid": "That code did not work. Check the newest email, or send a new code.",
-      "link": "That sign-in link has expired or was already used. Enter your email for a new code."
+      "link": "That sign-in link has expired or was already used. Enter your email to get a new one.",
+      "send": "We could not send the email just now. Wait a minute and try again. If it keeps happening, use Send feedback on the home page."
     }
   },
   "shell": {

@@ -53,7 +53,7 @@ export function AccountScreen({ locale, mode, linkError = false }: { locale: str
         try { sessionStorage.setItem(EMAIL_KEY, trimmed) } catch { /* private mode */ }
         requestAnimationFrame(() => inputs.current[0]?.focus())
       } else {
-        setMessage(res.status === 429 ? t('errors.tooMany') : t('errors.retry'))
+        setMessage(res.status === 429 ? t('errors.tooMany') : res.status >= 500 ? t('errors.send') : t('errors.retry'))
       }
     } catch {
       setMessage(t('errors.offline'))
