@@ -1,18 +1,26 @@
 // Author: Nahid Hasan Rayan (NHR)
-import { IBM_Plex_Sans, IBM_Plex_Mono, Noto_Sans_SC } from 'next/font/google'
+import { Geist, Geist_Mono, Instrument_Serif, Noto_Sans_SC } from 'next/font/google'
 
-export const plexSans = IBM_Plex_Sans({
+export const geistSans = Geist({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  weight: ['400', '500', '600', '700'],
   display: 'swap',
-  variable: '--plex-sans',
+  variable: '--geist-sans',
 })
 
-export const plexMono = IBM_Plex_Mono({
+export const geistMono = Geist_Mono({
   subsets: ['latin'],
   weight: ['400', '500'],
   display: 'swap',
-  variable: '--plex-mono',
+  variable: '--geist-mono',
+})
+
+export const instrumentSerif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: ['normal', 'italic'],
+  display: 'swap',
+  variable: '--instrument-serif',
 })
 
 export const notoSc = Noto_Sans_SC({

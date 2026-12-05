@@ -2,13 +2,13 @@
 // Admin: English-only, no locale, desktop-first. Not part of the student path.
 import type { Metadata } from 'next'
 import '../globals.css'
-import { plexSans, plexMono } from '@/lib/fonts'
+import { geistSans, geistMono, instrumentSerif } from '@/lib/fonts'
 
 export const metadata: Metadata = { title: 'Payung admin', robots: { index: false, follow: false } }
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" dir="ltr" className={`${plexSans.variable} ${plexMono.variable}`}>
+    <html lang="en" dir="ltr" className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable}`}>
       <body>
         <div className="app-shell">
           <nav className="sidebar" aria-label="Admin">
