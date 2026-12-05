@@ -7,7 +7,9 @@ type Span = [open: string, close: string]
 type Week = [Span[], Span[], Span[], Span[], Span[], Span[], Span[]]
 
 export interface OfficeHours {
-  id: 'utm-international' | 'mjiit-office' | 'pku' | 'utmkl-library'
+  id: 'utm-international' | 'mjiit-office' | 'pku' | 'utmkl-library' | 'utmdigital-kl' | 'menara-razak-library'
+  /** Shown in Home's Open right now */
+  home?: boolean
   week: Week
   phone: string | null
   email: string | null
@@ -21,10 +23,12 @@ const FRI_MJIIT: Span[] = [['08:30', '12:30'], ['14:30', '16:00']]
 const OFFICE_DAY: Span[] = [['08:00', '17:00']]
 
 export const OFFICE_HOURS: OfficeHours[] = [
-  { id: 'utm-international', week: [[], MON_THU_UTMI, MON_THU_UTMI, MON_THU_UTMI, MON_THU_UTMI, FRI_UTMI, []], phone: null, email: 'isckl@utm.my', emergency24h: false },
-  { id: 'mjiit-office', week: [[], MON_THU_MJIIT, MON_THU_MJIIT, MON_THU_MJIIT, MON_THU_MJIIT, FRI_MJIIT, []], phone: '+60322031517', email: null, emergency24h: false },
-  { id: 'pku', week: [[], OFFICE_DAY, OFFICE_DAY, OFFICE_DAY, OFFICE_DAY, OFFICE_DAY, []], phone: '+60326154457', email: null, emergency24h: true },
-  { id: 'utmkl-library', week: [OFFICE_DAY, [['08:00', '22:15']], [['08:00', '22:15']], [['08:00', '22:15']], [['08:00', '22:15']], [['08:00', '22:15']], OFFICE_DAY], phone: '+60326154301', email: null, emergency24h: false },
+  { id: 'utm-international', home: true, week: [[], MON_THU_UTMI, MON_THU_UTMI, MON_THU_UTMI, MON_THU_UTMI, FRI_UTMI, []], phone: null, email: 'isckl@utm.my', emergency24h: false },
+  { id: 'mjiit-office', home: true, week: [[], MON_THU_MJIIT, MON_THU_MJIIT, MON_THU_MJIIT, MON_THU_MJIIT, FRI_MJIIT, []], phone: '+60322031517', email: null, emergency24h: false },
+  { id: 'pku', home: true, week: [[], OFFICE_DAY, OFFICE_DAY, OFFICE_DAY, OFFICE_DAY, OFFICE_DAY, []], phone: '+60326154457', email: null, emergency24h: true },
+  { id: 'utmkl-library', home: true, week: [OFFICE_DAY, [['08:00', '22:15']], [['08:00', '22:15']], [['08:00', '22:15']], [['08:00', '22:15']], [['08:00', '22:15']], OFFICE_DAY], phone: '+60326154301', email: null, emergency24h: false },
+  { id: 'utmdigital-kl', week: [[], OFFICE_DAY, OFFICE_DAY, OFFICE_DAY, OFFICE_DAY, OFFICE_DAY, []], phone: '+60326154440', email: null, emergency24h: false },
+  { id: 'menara-razak-library', week: [[], OFFICE_DAY, OFFICE_DAY, OFFICE_DAY, OFFICE_DAY, OFFICE_DAY, OFFICE_DAY], phone: '+60321805074', email: null, emergency24h: false },
 ]
 
 export type OpenState =

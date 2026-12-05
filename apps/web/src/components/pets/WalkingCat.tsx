@@ -2,9 +2,11 @@
 'use client'
 // Mochi, the Payung cat. A small fluffy ginger cat walks along the edges of the screen, turns the
 // corners, vanishes in a puff, and comes back five seconds later from somewhere else.
-// Decorative only: hidden from assistive technology, never in the way of a tap, and absent
-// for anyone who prefers reduced motion. Clicking it with a mouse gets a heart.
+// Decorative only: hidden from assistive technology and never in the way of a tap. It shows on
+// every device and screen; the one off switch is in Settings, which also meets WCAG 2.2.2 (pause).
+// Clicking it with a mouse gets a heart.
 import { useEffect, useRef, useState } from 'react'
+import { useStore } from '@/lib/useStore'
 import styles from '@/styles/cat.module.css'
 
 const W = 52
@@ -91,13 +93,8 @@ export function WalkingCat() {
   const [enabled, setEnabled] = useState(false)
   const petUntil = useRef(0)
 
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const sync = () => setEnabled(!mq.matches)
-    sync()
-    mq.addEventListener('change', sync)
-    return () => mq.removeEventListener('change', sync)
-  }, [])
+  // Mount after hydration only, so server HTML never carries the cat.
+  useEffect(() => setEnabled(true), [])
 
   useEffect(() => {
     if (!enabled) return
@@ -113,9 +110,13 @@ export function WalkingCat() {
 
     const box = () => {
       const phone = window.innerWidth < 1024
-      // On phones the bottom tab bar is the floor.
-      const floor = phone ? 64 + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--safe-bottom')) || 0) : 0
-      return { w: window.innerWidth, h: window.innerHeight - floor, speed: phone ? SPEED_PHONE : SPEED_DESKTOP }
+      // When the phone tab bar is showing, its top edge is the floor.
+      const bar = document.querySelector<HTMLElement>('[data-tabbar]')
+      const floor = bar && bar.offsetHeight > 0 ? bar.offsetHeight : 0
+      const vv = window.visualViewport
+      const w = vv?.width ?? window.innerWidth
+      const h = (vv?.height ?? window.innerHeight) - floor
+      return { w, h, speed: phone ? SPEED_PHONE : SPEED_DESKTOP }
     }
 
     /** Position on the inner perimeter, walking anticlockwise from the bottom left, feet always on the edge. */
@@ -220,4 +221,10 @@ export function WalkingCat() {
       ))}
     </div>
   )
+}
+
+/** Shows the cat unless the student switched it off in Settings. */
+export function CatHost() {
+  const { catOn } = useStore()
+  return catOn ? <WalkingCat /> : null
 }

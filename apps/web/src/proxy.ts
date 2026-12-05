@@ -49,7 +49,10 @@ function cspFor(dev: boolean): string {
   return [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ''}`,
-    `style-src 'self' 'nonce-${nonce}'${dev ? " 'unsafe-inline'" : ''}`,
+    // Dev tools inject unnonced <style> tags; a nonce would cancel 'unsafe-inline', so dev drops it.
+    dev ? "style-src 'self' 'unsafe-inline'" : `style-src 'self' 'nonce-${nonce}'`,
+    // Style attributes (React style props on older screens) are layout only; scripts stay nonce-locked.
+    "style-src-attr 'unsafe-inline'",
     "img-src 'self' blob: data:",
     "font-src 'self'",
     "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.ingest.sentry.io",
@@ -67,16 +70,16 @@ function security(request: NextRequest) {
   const headers = new Headers(request.headers)
   const nonce = Buffer.from(crypto.randomUUID()).toString('base64')
   headers.set('x-nonce', nonce)
-  headers.set('Content-Security-Policy', cspFor(process.env.NODE_ENV === 'development'))
+  headers.set('Content-Security-Policy', cspFor(process.env.NODE_ENV !== 'production'))
   const response = NextResponse.next({ request: { headers } })
-  response.headers.set('Content-Security-Policy', cspFor(process.env.NODE_ENV === 'development'))
+  response.headers.set('Content-Security-Policy', cspFor(process.env.NODE_ENV !== 'production'))
   return response
 }
 
 export const config = {
   matcher: [{
     // Root-level PWA assets (sw.js, manifest, icons) must never be locale-prefixed.
-    source: '/((?!_next/static|_next/image|favicon.ico|sw.js|manifest.webmanifest|icons/|ocr/).*)',
+    source: '/((?!_next/static|_next/image|favicon.ico|favicon.png|sw.js|mockServiceWorker.js|manifest.webmanifest|icons/|ocr/).*)',
     missing: [{ type: 'header', key: 'next-router-prefetch' }, { type: 'header', key: 'purpose', value: 'prefetch' }],
   }],
 }

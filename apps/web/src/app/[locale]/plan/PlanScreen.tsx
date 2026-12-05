@@ -138,7 +138,7 @@ export function PlanScreen() {
             {step.id === 'pay_fee' && <a href={SOURCES.payhub} target="_blank" rel="noopener noreferrer" className={styles.btn}>payhub.utm.my<ExternalLink size={14} aria-hidden="true" /></a>}
             {step.id === 'myutm_docs' && <a href={SOURCES.myutm} target="_blank" rel="noopener noreferrer" className={styles.btn}>MyUTM<ExternalLink size={14} aria-hidden="true" /></a>}
             {step.where && MAPS[step.where] && <a href={MAPS[step.where]} target="_blank" rel="noopener noreferrer" className={styles.btn}><MapPin size={16} aria-hidden="true" />{t('detail.directions')}</a>}
-            {step.id === 'submit' && <Link href="/appointments" className={styles.btn}>{t('detail.book')}</Link>}
+            {step.id === 'submit' && <Link href="/requests/new" className={styles.btn}>{t('detail.book')}</Link>}
             <button type="button" className={styles.btn} onClick={() => openNhr(null, t('detail.askPrompt', { step: t(`steps.${step.id}.title`) }))}>
               <MessageCircle size={16} aria-hidden="true" />{t('detail.ask')}
             </button>

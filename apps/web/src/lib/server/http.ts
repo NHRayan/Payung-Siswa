@@ -25,7 +25,9 @@ export const clientIp = (req: Request) => req.headers.get('x-forwarded-for')?.sp
 
 export function allowedOrigins(): Set<string> {
   const e = env()
-  const list = [e.SITE_URL, ...e.ALLOWED_ORIGINS.split(',')].map((s) => s.trim()).filter(Boolean)
+  // This deployment's own Vercel hostnames are always allowed, so preview builds can submit forms.
+  const own = [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL].filter(Boolean).map((h) => `https://${h}`)
+  const list = [e.SITE_URL, ...e.ALLOWED_ORIGINS.split(','), ...own].map((s) => s.trim()).filter(Boolean)
   return new Set(list.map((u) => { try { return new URL(u).origin } catch { return u } }))
 }
 /** A browser write must come from an allowed origin. Non-browser callers must present a Bearer token. */

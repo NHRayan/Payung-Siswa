@@ -14,14 +14,14 @@ const CODE_LENGTH = 6
 const STUDENT_DOMAIN = '@graduate.utm.my'
 const EMAIL_KEY = 'payung-pending-email'
 
-export function AccountScreen({ locale, mode }: { locale: string; mode: 'create' | 'signin' }) {
+export function AccountScreen({ locale, mode, linkError = false }: { locale: string; mode: 'create' | 'signin'; linkError?: boolean }) {
   const t = useTranslations('onboard')
   const router = useRouter()
   const [email, setEmail] = useState('')
   const [digits, setDigits] = useState<string[]>(Array(CODE_LENGTH).fill(''))
   const [step, setStep] = useState<'email' | 'code'>('email')
   const [busy, setBusy] = useState(false)
-  const [message, setMessage] = useState<string | null>(null)
+  const [message, setMessage] = useState<string | null>(linkError ? t('errors.link') : null)
   const [wait, setWait] = useState(0)
   const inputs = useRef<(HTMLInputElement | null)[]>([])
 

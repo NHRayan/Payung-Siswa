@@ -1,11 +1,8 @@
 // Author: Nahid Hasan Rayan (NHR)
-import { setRequestLocale } from 'next-intl/server'
-import { AppointmentsScreen } from './AppointmentsScreen'
+import { redirect } from 'next/navigation'
 
-export const metadata = { title: 'Appointments — Payung' }
-
+// Appointments now live in the Requests inbox with questions and letters.
 export default async function AppointmentsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
-  setRequestLocale(locale)
-  return <AppointmentsScreen />
+  redirect(`/${locale}/requests`)
 }

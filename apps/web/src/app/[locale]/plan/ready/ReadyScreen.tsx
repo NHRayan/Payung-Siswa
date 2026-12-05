@@ -32,7 +32,7 @@ export function ReadyScreen() {
         </div>
         <div className={`${styles.actions} ${styles.noPrint}`}>
           <button type="button" className={styles.btn} onClick={() => window.print()}><Printer size={16} aria-hidden="true" />{t('print')}</button>
-          <Link href="/appointments" className={styles.btnPrimary}><CalendarCheck size={16} aria-hidden="true" />{t('book')}</Link>
+          <Link href="/requests/new" className={styles.btnPrimary}><CalendarCheck size={16} aria-hidden="true" />{t('book')}</Link>
         </div>
       </header>
 

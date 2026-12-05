@@ -9,6 +9,8 @@ import { useToast } from './Toast'
 const HINT_KEY = 'payung-install-hint-dismissed'
 const VISITS_KEY = 'payung-visits'
 
+let updateToastShown = false
+
 export function PwaRuntime() {
   const t = useTranslations('pwa')
   const toast = useToast()
@@ -16,6 +18,8 @@ export function PwaRuntime() {
 
   useEffect(() => {
     if (!('serviceWorker' in navigator)) return
+    // Mock preview owns the service worker slot; registering both makes them replace each other.
+    try { if (window.localStorage.getItem('payung-mock') === '1' && window.location.port) return } catch { /* ignore */ }
 
     // Count visits — install hint appears on the second visit only.
     let visits = 1
@@ -30,7 +34,8 @@ export function PwaRuntime() {
         reg.addEventListener('updatefound', () => {
           const sw = reg.installing
           sw?.addEventListener('statechange', () => {
-            if (sw.state === 'installed' && navigator.serviceWorker.controller) {
+            if (sw.state === 'installed' && navigator.serviceWorker.controller && !updateToastShown) {
+              updateToastShown = true
               // A new version is ready.
               toast.show({
                 message: t('updateReady'),

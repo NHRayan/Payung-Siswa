@@ -4,11 +4,10 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
 import {
-  Home, Route, Inbox, FileText, Building2, MessageCircle, Plus, Globe, Menu, Search, WifiOff,
+  Home, Route, Inbox, FileText, Building2, MessageCircle, Plus, Globe, Menu, Search, WifiOff, GraduationCap, Stethoscope, MessageSquareHeart,
 } from 'lucide-react'
 import { Link, usePathname, useRouter } from '@/i18n/navigation'
 import { readStore } from '@/lib/repo'
-import { WalkingCat } from '@/components/pets/WalkingCat'
 import { Sheet } from '@/components/Sheet'
 import { useOffline } from '@/components/Offline'
 import { useNhr } from '@/components/NhrSheet'
@@ -23,18 +22,20 @@ type Item = { href: string; key: string; Icon: typeof Home; match: (p: string) =
 const ITEMS: Item[] = [
   { href: '/home', key: 'home', Icon: Home, match: (p) => p === '/home' },
   { href: '/plan', key: 'journey', Icon: Route, match: (p) => p.startsWith('/plan') || p.startsWith('/roadmap') },
-  { href: '/appointments', key: 'requests', Icon: Inbox, match: (p) => p.startsWith('/appointments') },
-  { href: '/documents', key: 'documents', Icon: FileText, match: (p) => p.startsWith('/documents') },
+  { href: '/requests', key: 'requests', Icon: Inbox, match: (p) => p.startsWith('/requests') },
+  { href: '/academic', key: 'academic', Icon: GraduationCap, match: (p) => p.startsWith('/academic') },
+  { href: '/documents', key: 'documents', Icon: FileText, match: (p) => p.startsWith('/documents') || p.startsWith('/welcome') },
   { href: '/offices', key: 'offices', Icon: Building2, match: (p) => p.startsWith('/offices') },
+  { href: '/medical', key: 'medical', Icon: Stethoscope, match: (p) => p.startsWith('/medical') },
   { href: '/help', key: 'askNhr', Icon: MessageCircle, match: (p) => p.startsWith('/help') },
 ]
 
 const TABS: Item[] = [
   ITEMS[0]!,
   ITEMS[1]!,
-  ITEMS[5]!,
+  ITEMS[7]!,
   ITEMS[2]!,
-  { href: '/me', key: 'more', Icon: Menu, match: (p) => p.startsWith('/me') || p.startsWith('/documents') || p.startsWith('/offices') },
+  { href: '/more', key: 'more', Icon: Menu, match: (p) => ['/more', '/me', '/academic', '/documents', '/offices', '/medical', '/feedback', '/welcome'].some((x) => p.startsWith(x)) },
 ]
 
 function initials(name: string): string {
@@ -62,7 +63,7 @@ export function AppShell({ children, locale, staging }: { children: ReactNode; l
         <Link href="/home" className={styles.brand}>
           <Wordmark onNight sub="UTM Kuala Lumpur" />
         </Link>
-        <Link href="/appointments" className={styles.newRequest}>
+        <Link href="/requests/new" className={styles.newRequest}>
           <Plus size={18} strokeWidth={2} aria-hidden="true" />
           {t('newRequest')}
         </Link>
@@ -77,6 +78,10 @@ export function AppShell({ children, locale, staging }: { children: ReactNode; l
           ))}
         </ul>
         <div className={styles.sidebarFoot}>
+          <Link href="/feedback" className={styles.navItem} aria-current={pathname.startsWith('/feedback') ? 'page' : undefined}>
+            <MessageSquareHeart size={18} strokeWidth={1.75} aria-hidden="true" />
+            {t('feedback')}
+          </Link>
           <Link href="/me/settings" className={styles.profileRow}>
             <span className={styles.avatar} aria-hidden="true">{initials(profile?.displayName ?? '')}</span>
             <span className={styles.profileText}>
@@ -126,7 +131,7 @@ export function AppShell({ children, locale, staging }: { children: ReactNode; l
         </main>
       </div>
 
-      <nav className={styles.tabs} aria-label={t('primary')}>
+      <nav className={styles.tabs} aria-label={t('primary')} data-tabbar="">
         {TABS.map(({ href, key, Icon, match }) => (
           <Link key={key} href={href} className={styles.tab} aria-current={match(pathname) ? 'page' : undefined}>
             <Icon size={21} strokeWidth={1.75} aria-hidden="true" />
@@ -134,8 +139,6 @@ export function AppShell({ children, locale, staging }: { children: ReactNode; l
           </Link>
         ))}
       </nav>
-
-      {store.catOn && <WalkingCat />}
 
       <Sheet open={localeOpen} onClose={() => setLocaleOpen(false)} title={t('language')}>
         <div className={styles.localeList}>
