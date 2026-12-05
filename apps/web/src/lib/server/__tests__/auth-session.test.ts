@@ -179,8 +179,9 @@ describe('GET /api/v1/me/confirm', () => {
     expect(state.jar.size).toBe(0)
     const wrongType = await confirmGET(get('token_hash=abc123&type=recovery'))
     expect(wrongType.headers.get('location')).toBe('https://payung.example/sign-in?mode=signin&error=link')
-    const missing = await confirmGET(get('type=email'))
-    expect(missing.headers.get('location')).toBe('https://payung.example/sign-in?mode=signin&error=link')
+    // No token_hash: Supabase's standard link put the tokens in the fragment, so the callback page finishes it.
+    const fragment = await confirmGET(get('type=email'))
+    expect(fragment.headers.get('location')).toBe('https://payung.example/en/auth/callback')
   })
 })
 

@@ -164,6 +164,18 @@ export async function confirmLink(tokenHash: string, type: ConfirmType): Promise
   await assertActive(data.user.id, client)
 }
 
+/**
+ * Supabase's standard email link ({{ .ConfirmationURL }}) signs in on Supabase's side and returns the
+ * tokens in the URL fragment, which only the browser can read. The callback page posts them here;
+ * setSession checks them with the auth server before any cookie is written.
+ */
+export async function adoptSession(accessToken: string, refreshToken: string): Promise<void> {
+  const client = await sessionClient()
+  const { data, error } = await client.auth.setSession({ access_token: accessToken, refresh_token: refreshToken })
+  if (error || !data.user || !data.session) throw new ApiError('UNAUTHENTICATED', BAD_CODE)
+  await assertActive(data.user.id, client)
+}
+
 /** Revokes this session on the auth server and clears every auth cookie, even when the session already expired. */
 export async function endSession(): Promise<void> {
   const client = await sessionClient()

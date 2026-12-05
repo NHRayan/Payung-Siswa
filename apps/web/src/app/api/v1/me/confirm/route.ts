@@ -11,7 +11,10 @@ const redirectTo = (path: string): Response =>
 export const GET = route({ name: 'me.confirm', auth: 'none', rate: { scope: 'me.confirm', max: 20, windowSec: 600 } }, async ({ url }) => {
   const tokenHash = url.searchParams.get('token_hash')
   const type = url.searchParams.get('type')
-  if (!tokenHash || tokenHash.length > 256 || !isConfirmType(type)) return redirectTo('/sign-in?mode=signin&error=link')
+  // Supabase's standard link signs in on its side and puts the tokens in the fragment. Browsers keep the
+  // fragment across this redirect, so the callback page can finish the sign-in.
+  if (!tokenHash) return redirectTo('/en/auth/callback')
+  if (tokenHash.length > 256 || !isConfirmType(type)) return redirectTo('/sign-in?mode=signin&error=link')
   try {
     await confirmLink(tokenHash, type)
   } catch (e) {
