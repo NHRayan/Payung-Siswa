@@ -1,7 +1,18 @@
 // Author: Nahid Hasan Rayan (NHR)
-import { redirect } from 'next/navigation'
+import { setRequestLocale } from 'next-intl/server'
+import { AccountScreen } from './AccountScreen'
 
-export default async function SignInAlias({ params }: { params: Promise<{ locale: string }> }) {
+export const metadata = { title: 'Create your account · Payung Siswa' }
+
+export default async function SignInPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>
+  searchParams: Promise<{ mode?: string }>
+}) {
   const { locale } = await params
-  redirect(`/${locale}/me/sign-in`)
+  const { mode } = await searchParams
+  setRequestLocale(locale)
+  return <AccountScreen locale={locale} mode={mode === 'signin' ? 'signin' : 'create'} />
 }

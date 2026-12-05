@@ -1,11 +1,7 @@
 // Author: Nahid Hasan Rayan (NHR)
-import { setRequestLocale } from 'next-intl/server'
-import { SignInScreen } from './SignInScreen'
+import { redirect } from 'next/navigation'
 
-export const metadata = { title: 'Sign in — Payung' }
-
-export default async function SignInPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function LegacySignIn({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
-  setRequestLocale(locale)
-  return <SignInScreen locale={locale} />
+  redirect(`/${locale}/sign-in?mode=signin`)
 }

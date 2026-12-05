@@ -1,7 +1,7 @@
 // Author: Nahid Hasan Rayan (NHR)
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
-import { plexSans, plexMono, notoSc } from '@/lib/fonts'
+import { geistSans, geistMono, instrumentSerif, notoSc } from '@/lib/fonts'
 
 export const metadata: Metadata = {
   title: 'Payung',
@@ -24,7 +24,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="" dir="ltr" className={`${plexSans.variable} ${plexMono.variable} ${notoSc.variable}`}>
+    <html lang="" dir="ltr" className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} ${notoSc.variable}`}>
       <body>{children}</body>
     </html>
   )

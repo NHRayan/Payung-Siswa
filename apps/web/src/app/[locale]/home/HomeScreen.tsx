@@ -1,149 +1,255 @@
 // Author: Nahid Hasan Rayan (NHR)
 'use client'
-import { useEffect, useMemo, useState } from 'react'
-import { useLocale, useTranslations } from 'next-intl'
-import { checkObligation } from '@payung/engine'
-import { JOURNEY_STEP_KEYS, type JourneyStep, type ObligationType } from '@payung/contract'
+// Home: one next step under the canopy, document health, this week, requests, Ask NHR, open now.
+import { useEffect, useState, type FormEvent } from 'react'
+import { useTranslations, useLocale } from 'next-intl'
+import { ArrowRight, Plus, ScanLine, Send, Phone, Mail } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
-import { useStore } from '@/lib/repoBridge'
-import { useToday } from '@/lib/useToday'
-import { useRuleSet } from '@/lib/useRules'
-import { longDate, obligationDays } from '@/lib/format'
-import { alertLevel, pickPrimary, readiness } from '@/lib/dashboard'
-import styles from '@/styles/portal.module.css'
-import d from '@/styles/dashboard.module.css'
+import { RainCanopy, CanopyGauge, StatusChip } from '@/components/canopy/Canopy'
+import { CountUp } from '@/components/canopy/CountUp'
+import { useNhr } from '@/components/NhrSheet'
+import { usePlan, gaugeFor, countdownKey } from '@/lib/usePlan'
+import { docHealth, STEPS, SOURCES, type StepId } from '@/lib/renewal'
+import { setRenewalStep, snoozeNextStep } from '@/lib/repo'
+import { OFFICE_HOURS, openState, shortTime } from '@/lib/officeHours'
+import { dayLabel, longDayLabel } from '@/lib/format'
+import styles from '@/styles/workspace.module.css'
 
-type Part = 'Morning' | 'Afternoon' | 'Evening'
-type Appt = { id: string; ref: string; status: string; typeTitle: string; startsAt: string | null; requestedAt: string }
-const tone = (s: string): string => (s === 'confirmed' || s === 'completed' ? 'pill-verified' : s === 'requested' ? 'pill-warn' : 'pill-draft')
+const PROMPTS = ['p1', 'p2', 'p3'] as const
+
+function greetingKey(): 'morning' | 'afternoon' | 'evening' {
+  const h = (new Date().getUTCHours() + 8) % 24
+  return h < 12 ? 'morning' : h < 18 ? 'afternoon' : 'evening'
+}
 
 export function HomeScreen() {
-  const t = useTranslations('portal.home')
-  const td = useTranslations('portal.documents')
-  const tk = useTranslations('check')
-  const tp = useTranslations('plan')
+  const t = useTranslations('home2')
+  const tj = useTranslations('journey')
   const locale = useLocale()
-  const today = useToday()
-  const store = useStore()
-  const { data: ruleSet } = useRuleSet()
-  const [part, setPart] = useState<Part>('Morning')
-  const [rows, setRows] = useState<Appt[] | null>(null)
+  const { store, today, plan, hydrated } = usePlan()
+  const { open: openNhr } = useNhr()
+  const [question, setQuestion] = useState('')
+  const day = (s: string, year = false) => dayLabel(s, locale, { year })
 
-  useEffect(() => {
-    const h = Number(new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hour12: false, timeZone: 'Asia/Kuala_Lumpur' }).format(new Date()))
-    setPart(h < 12 ? 'Morning' : h < 18 ? 'Afternoon' : 'Evening')
-    let live = true
-    fetch('/api/v1/appointments').then((r) => (r.ok ? r.json() : null)).then((x: { items: Appt[] } | null) => { if (live) setRows(x?.items ?? null) }).catch(() => {})
-    return () => { live = false }
-  }, [])
+  if (!hydrated) return <div className={styles.page} aria-busy="true" />
 
-  const primary = useMemo(() => pickPrimary(store.obligations), [store.obligations])
-  const result = useMemo(
-    () => (primary && ruleSet ? checkObligation({ type: primary.type as ObligationType, expiry: primary.expiry, today }, ruleSet) : null),
-    [primary, ruleSet, today],
-  )
-  const ready = useMemo(() => readiness(store.obligations, today), [store.obligations, today])
-  const steps: JourneyStep[] = useMemo(() => {
-    const statuses = primary ? store.obligations.find((o) => o.id === primary.id)?.steps?.[0] : undefined
-    return JOURNEY_STEP_KEYS.map((key) => ({ key, status: statuses?.find((s) => s.key === key)?.status ?? 'todo' })) as JourneyStep[]
-  }, [primary, store.obligations])
+  const name = store.profile?.displayName
+  const health = docHealth(store, today)
+  const attention = health.filter((h) => h.tone === 'late').length
+  const snoozed = store.snoozedOn === today
+  const next = plan?.nextStep ?? null
 
-  const days = primary ? obligationDays(primary.expiry, today) : null
-  const applyDays = result?.applyBy ? obligationDays(result.applyBy, today) : null
-  const level = alertLevel(days, applyDays)
-  const finished = steps.filter((s) => s.status !== 'todo').length
-  const upcoming = steps.filter((s) => s.status === 'todo').slice(0, 3)
-  const typeLabel = primary ? tk(`obligation.${primary.type}` as 'obligation.student_pass') : ''
-  const fmt = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', timeZone: 'Asia/Kuala_Lumpur' })
+  const ask = (e: FormEvent) => {
+    e.preventDefault()
+    openNhr(null, question.trim() || undefined)
+    setQuestion('')
+  }
 
   return (
-    <div className={`content ${d.wide}`}>
-      <header className={styles.pageIntro}>
-        <p className="t-kicker">Payung Siswa</p>
-        <h1 className="t-h1">{t(`greet${part}` as 'greetMorning')}</h1>
+    <div className={styles.page}>
+      <header className={styles.head}>
+        <div className={styles.headText}>
+          <span className={styles.date}>{longDayLabel(today, locale)}</span>
+          <h1 className={styles.title}>{name ? t(`greet.${greetingKey()}`, { name }) : t('greetPlain')}</h1>
+          <p className={styles.lead}>
+            {!plan ? t('status.setup') : attention > 0 ? t('status.attention', { n: attention }) : next ? t('status.one') : t('status.clear')}
+          </p>
+        </div>
+        <div className={styles.actions}>
+          <Link href="/welcome/documents" className={styles.btn}><ScanLine size={16} strokeWidth={2} aria-hidden="true" />{t('addDocument')}</Link>
+          <Link href="/appointments" className={styles.btnPrimary}><Plus size={16} strokeWidth={2} aria-hidden="true" />{t('newRequest')}</Link>
+        </div>
       </header>
 
-      {level !== 'none' && (
-        <div className={d.alert} role={level === 'late' ? 'alert' : 'status'} style={{ marginBottom: 12 }}>
-          <p className="t-body">{level === 'late' ? t('alertLate', { type: typeLabel }) : t('alertSoon')}</p>
-          <Link href="/plan" className="btn btn-link">{t('journeyAll')}</Link>
-        </div>
-      )}
+      {plan ? <NextStepHero plan={plan} today={today} next={next} snoozed={snoozed} /> : <SetupHero />}
 
-      <div className={d.grid}>
-        <section className={`card ${d.hero} ${d.s8}`} aria-live="polite">
-          <div className={d.heroTop}>
-            <p className="t-kicker">{t('nextDate')}</p>
-            {days !== null && <span className={`pill ${level === 'late' ? 'pill-draft' : level === 'soon' ? 'pill-warn' : 'pill-verified'}`}>{t(level === 'late' ? 'statusLate' : level === 'soon' ? 'statusSoon' : 'statusOk')}</span>}
+      <section aria-labelledby="health">
+        <h2 id="health" className="sr-only">{t('health')}</h2>
+        <ul className={styles.tiles}>
+          {health.map((h) => (
+            <li key={h.key}>
+              <Link href={h.status === 'add' ? `/welcome/documents?type=${h.key}` : '/documents'} className={styles.tile}>
+                <span className={styles.tileName}>{t(`docs.${h.key}`)}</span>
+                <StatusChip tone={h.tone}>{tj(`health.${h.status}`)}</StatusChip>
+                <span className={styles.tileMeta}>
+                  {h.status === 'add' ? t('docMeta.add')
+                    : h.key === 'passport' ? t('docMeta.passport', { months: h.monthsLeft ?? 0, pages: h.blankPages ?? '?' })
+                    : h.key === 'ikad' ? t('docMeta.ikad')
+                    : h.key === 'student_pass' && plan ? (today < plan.dates.start ? t('docMeta.renewFrom', { date: day(plan.dates.start) }) : t('docMeta.submitBy', { date: day(plan.dates.target) }))
+                    : t('docMeta.expires', { date: day(h.expiry!, true) })}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <div className={styles.grid}>
+        <section className={styles.card} aria-labelledby="week">
+          <div className={styles.cardHead}>
+            <h2 id="week" className={styles.cardTitle}>{t('week.title')}</h2>
+            {plan && <span className={styles.cardSub}>{t('week.progress', { done: plan.doneCount, total: STEPS.length })}</span>}
           </div>
-          {primary && days !== null ? (
+          {plan ? (
+            <ul className={styles.rows}>
+              {STEPS.filter((s) => !store.renewalDone.includes(s.id)).slice(0, 4).map((s) => {
+                const due = plan.dueDate(s)
+                return (
+                  <li key={s.id} className={styles.row}>
+                    <input type="checkbox" className={styles.checkbox} id={`wk-${s.id}`} checked={false} onChange={() => setRenewalStep(s.id, true)} />
+                    <label htmlFor={`wk-${s.id}`} className={styles.rowText}>
+                      <span className={styles.rowTitle}>{tj(`steps.${s.id}.title`)}</span>
+                      <span className={styles.rowMeta}>{due ? t('week.by', { date: day(due) }) : tj('when.after')}</span>
+                    </label>
+                    <Link href={`/plan?step=${s.id}`} className={styles.linkBtn}>{t('week.open')}</Link>
+                  </li>
+                )
+              })}
+            </ul>
+          ) : <p className={styles.cardSub}>{t('week.empty')}</p>}
+          {plan && <Link href="/plan/ready" className={styles.linkBtn}>{t('week.ready')} <ArrowRight size={14} aria-hidden="true" className={styles.flip} /></Link>}
+        </section>
+
+        <section className={styles.card} aria-labelledby="ask">
+          <h2 id="ask" className={styles.cardTitle}>{t('ask.title')}</h2>
+          <form onSubmit={ask} className={styles.formRow}>
+            <label className="sr-only" htmlFor="q">{t('ask.label')}</label>
+            <input id="q" className={styles.input} value={question} onChange={(e) => setQuestion(e.target.value)} placeholder={t('ask.placeholder')} />
+            <button type="submit" className={styles.btnPrimary} aria-label={t('ask.send')}><Send size={16} aria-hidden="true" /></button>
+          </form>
+          <div className={styles.chips}>
+            {PROMPTS.map((p) => (
+              <button key={p} type="button" className={styles.suggest} onClick={() => openNhr(null, t(`ask.${p}`))}>{t(`ask.${p}`)}</button>
+            ))}
+          </div>
+          <p className={styles.cardSub}>{t('ask.care')} <Link href="/offices" className={styles.linkBtn}>{t('ask.careLink')}</Link></p>
+        </section>
+
+        <section className={styles.card} aria-labelledby="requests">
+          <div className={styles.cardHead}>
+            <h2 id="requests" className={styles.cardTitle}>{t('requests.title')}</h2>
+            <Link href="/appointments" className={styles.linkBtn}>{t('requests.all')}</Link>
+          </div>
+          <p className={styles.cardSub}>{t('requests.empty')}</p>
+          <Link href="/appointments" className={styles.btn}><Plus size={16} aria-hidden="true" />{t('requests.new')}</Link>
+        </section>
+
+        <OpenNow />
+      </div>
+    </div>
+  )
+}
+
+function NextStepHero({ plan, today, next, snoozed }: { plan: NonNullable<ReturnType<typeof usePlan>['plan']>; today: string; next: StepId | null; snoozed: boolean }) {
+  const t = useTranslations('home2')
+  const tj = useTranslations('journey')
+  const locale = useLocale()
+  const day = (s: string) => dayLabel(s, locale)
+  const d = plan.dates
+  const g = gaugeFor(d, today)
+  const ck = countdownKey(plan.countdown)
+  const value = String(plan.countdown.days)
+  const unit = t(`gauge.${ck}`, { n: plan.countdown.days })
+  const doIt = next === 'letters'
+    ? <a href={SOURCES.letterForm} target="_blank" rel="noopener noreferrer" className={styles.btnRain}>{t('hero.doIt')}<ArrowRight size={16} aria-hidden="true" className={styles.flip} /></a>
+    : next === 'pay_fee'
+      ? <a href={SOURCES.payhub} target="_blank" rel="noopener noreferrer" className={styles.btnRain}>{t('hero.doIt')}<ArrowRight size={16} aria-hidden="true" className={styles.flip} /></a>
+      : <Link href={next ? `/plan?step=${next}` : '/plan'} className={styles.btnRain}>{t('hero.doIt')}<ArrowRight size={16} aria-hidden="true" className={styles.flip} /></Link>
+
+  return (
+    <section className={styles.hero} aria-labelledby="next-step">
+      <RainCanopy variant="card" />
+      <div className={styles.heroInner}>
+        <div className={styles.heroCopy}>
+          <span className={styles.heroKicker}>{t('hero.kicker')}</span>
+          {next && !snoozed ? (
             <>
-              <p className="t-h3">{typeLabel}</p>
-              <p className={d.heroNumber}>{days === 0 ? td('expiresToday') : days > 0 ? td('daysLeft', { days }) : td('pastDue', { days: Math.abs(days) })}</p>
-              <p className="t-small txt-secondary">{longDate(primary.expiry, locale)}{result?.applyBy ? ` | ${t('applyBy', { date: longDate(result.applyBy, locale) })}` : ''}</p>
-              <p className="t-caption txt-muted">{t('sourceNote')}</p>
+              <h2 id="next-step" className={styles.heroTitle}>{tj(`steps.${next}.title`)}</h2>
+              <p className={styles.heroReason}>{next === 'letters' ? t('hero.lettersReason', { start: day(d.start) }) : tj(`steps.${next}.why`)}</p>
+              <div className={styles.heroActions}>
+                {doIt}
+                <Link href="/plan" className={styles.btnGhostNight}>{t('hero.all')}</Link>
+                <button type="button" className={styles.heroLink} onClick={() => snoozeNextStep(today)}>{t('hero.tomorrow')}</button>
+              </div>
             </>
           ) : (
             <>
-              <p className="t-h3">{t('noDates')}</p>
-              <Link href="/check" className="btn btn-primary">{t('addDate')}</Link>
+              <h2 id="next-step" className={styles.heroTitle}>{next ? t('hero.snoozed') : t('hero.allDone')}</h2>
+              <div className={styles.heroActions}><Link href="/plan" className={styles.btnGhostNight}>{t('hero.all')}</Link></div>
             </>
           )}
-        </section>
-
-        <section className={`card ${styles.dataCard} ${d.s4}`} aria-labelledby="ready-h">
-          <h2 id="ready-h" className="t-h3">{t('readinessTitle')}</h2>
-          <div className={d.stats} style={{ gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }}>
-            {([['valid', ready.valid], ['expiring', ready.expiring], ['expired', ready.expired], ['missing', ready.missing]] as const).map(([k, n]) => (
-              <div key={k} className={d.statBox}><span className={d.statValue}>{n}</span><span className="t-caption txt-secondary">{t(k)}</span></div>
-            ))}
-          </div>
-          <p className="t-caption txt-muted">{t('readinessNote')}</p>
-          <Link href="/documents" className="btn btn-link">{t('documents')}</Link>
-        </section>
-
-        <section className={`card ${styles.dataCard} ${d.s7}`} aria-labelledby="j-h">
-          <h2 id="j-h" className="t-h3">{t('journeyTitle')}</h2>
-          {primary ? (
-            <>
-              <p className="t-small txt-secondary">{t('journeyCount', { done: finished, total: steps.length })}</p>
-              <div className={d.bar} role="progressbar" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={finished}><div className={d.barFill} style={{ width: `${(finished / steps.length) * 100}%` }} /></div>
-              <div>
-                {upcoming.map((s, i) => (
-                  <div key={s.key} className={d.stepRow}>
-                    <span className={`${d.stepNum} ${i === 0 ? d.stepNow : ''}`}>{finished + i + 1}</span>
-                    <span className="t-body">{tp(`step.${s.key}` as 'step.gather_documents')}</span>
-                  </div>
-                ))}
-              </div>
-            </>
-          ) : <p className="t-body txt-secondary">{t('journeyEmpty')}</p>}
-          <Link href="/plan" className="btn btn-secondary">{t('journeyAll')}</Link>
-        </section>
-
-        <section className={`card ${styles.dataCard} ${d.s5}`} aria-labelledby="r-h">
-          <h2 id="r-h" className="t-h3">{t('requestsTitle')}</h2>
-          {rows && rows.length > 0 ? rows.slice(0, 3).map((a) => (
-            <Link key={a.id} href="/appointments" className={d.reqRow}>
-              <span><span className="t-body">{a.typeTitle}</span><br /><span className="t-caption txt-muted">{fmt.format(new Date(a.startsAt ?? a.requestedAt))}</span></span>
-              <span className={`pill ${tone(a.status)}`}>{t(`status.${a.status}` as 'status.requested')}</span>
-            </Link>
-          )) : <p className="t-body txt-secondary">{t('requestsEmpty')}</p>}
-          <Link href="/appointments" className="btn btn-secondary">{t('requestsNew')}</Link>
-        </section>
-
-        <section className={`card ${styles.dataCard} ${d.s7}`}>
-          <h2 className="t-h3">{t('askTitle')}</h2>
-          <p className="t-small txt-secondary">{t('askBody')}</p>
-          <Link href="/help" className="btn btn-primary">{t('askCta')}</Link>
-        </section>
-
-        <section className={`card ${styles.dataCard} ${d.s5}`}>
-          <h2 className="t-h3">{t('officesTitle')}</h2>
-          <p className="t-small txt-secondary">{t('officesBody')}</p>
-          <Link href="/offices" className="btn btn-secondary">{t('officesCta')}</Link>
-        </section>
+        </div>
+        <div className={styles.heroGauge}>
+          <CanopyGauge size="lg" progress={g.progress} sunAt={g.sunAt} emberAt={g.emberAt} value={<CountUp to={plan.countdown.days} />} unit={unit} label={`${value} ${unit}`} />
+          <dl className={styles.heroDates}>
+            <div><dd>{day(d.start)}</dd><dt>{t('dates.start')}</dt></div>
+            <div><dd><span className={styles.dotSun} aria-hidden="true" />{day(d.target)}</dd><dt>{t('dates.target')}</dt></div>
+            <div><dd><span className={styles.dotEmber} aria-hidden="true" />{day(d.lastDay)}</dd><dt>{t('dates.lastDay')}</dt></div>
+          </dl>
+        </div>
       </div>
-    </div>
+    </section>
+  )
+}
+
+function SetupHero() {
+  const t = useTranslations('home2')
+  return (
+    <section className={styles.hero} aria-labelledby="setup">
+      <RainCanopy variant="card" />
+      <div className={styles.heroInner}>
+        <div className={styles.heroCopy}>
+          <span className={styles.heroKicker}>{t('setup.kicker')}</span>
+          <h2 id="setup" className={styles.heroTitle}>{t('setup.title')}</h2>
+          <p className={styles.heroReason}>{t('setup.lead')}</p>
+          <div className={styles.heroActions}>
+            <Link href="/welcome/documents" className={styles.btnRain}>{t('setup.cta')}<ArrowRight size={16} aria-hidden="true" className={styles.flip} /></Link>
+          </div>
+        </div>
+        <div className={styles.heroGauge}>
+          <CanopyGauge size="lg" progress={0} sunAt={0.43} emberAt={0.57} value="–" unit={t('setup.gauge')} label={t('setup.gauge')} />
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function OpenNow() {
+  const t = useTranslations('home2')
+  const [now, setNow] = useState<number | null>(null)
+  useEffect(() => {
+    setNow(Date.now())
+    const id = setInterval(() => setNow(Date.now()), 60_000)
+    return () => clearInterval(id)
+  }, [])
+  const days = t.raw('days') as string[]
+  return (
+    <section className={styles.card} aria-labelledby="open-now">
+      <div className={styles.cardHead}>
+        <h2 id="open-now" className={styles.cardTitle}>{t('open.title')}</h2>
+        <Link href="/offices" className={styles.linkBtn}>{t('open.all')}</Link>
+      </div>
+      <ul className={styles.rows}>
+        {OFFICE_HOURS.map((o) => {
+          const s = now === null ? null : openState(o, now)
+          return (
+            <li key={o.id} className={styles.row}>
+              <span className={styles.rowText}>
+                <span className={styles.rowTitle}>{t(`open.${o.id}`)}</span>
+                <span className={styles.rowMeta}>
+                  {!s ? '' : s.kind === 'open' ? t('open.until', { time: shortTime(s.until) })
+                    : s.kind === 'emergency' ? t('open.emergency', { day: days[s.opensDay]!, time: shortTime(s.opensAt) })
+                    : s.sameDay ? t('open.later', { time: shortTime(s.opensAt) }) : t('open.opens', { day: days[s.opensDay]!, time: shortTime(s.opensAt) })}
+                </span>
+              </span>
+              {s && <StatusChip tone={s.kind === 'open' ? 'ok' : s.kind === 'emergency' ? 'soon' : 'neutral'}>{t(`open.${s.kind}`)}</StatusChip>}
+              {o.phone && <a href={`tel:${o.phone}`} className={styles.linkBtn} aria-label={t('open.call', { office: t(`open.${o.id}`) })}><Phone size={16} aria-hidden="true" /></a>}
+              {o.email && <a href={`mailto:${o.email}`} className={styles.linkBtn} aria-label={t('open.email', { office: t(`open.${o.id}`) })}><Mail size={16} aria-hidden="true" /></a>}
+            </li>
+          )
+        })}
+      </ul>
+      <p className={styles.source}>{t('open.holidays')}</p>
+    </section>
   )
 }

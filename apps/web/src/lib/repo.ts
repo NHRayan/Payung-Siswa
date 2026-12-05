@@ -16,9 +16,37 @@ const ObligationSchema = z.object({
   checkedAt: z.string().nullable(),
   journey: z.object({ emgsPercent: z.number().int().min(0).max(100).nullable() }).optional(),
   steps: z.array(JourneyStepsSchema).optional(),
+  blankPages: z.number().int().min(0).max(80).nullable().optional(),
 })
 
 export type Obligation = z.infer<typeof ObligationSchema>
+
+export const PROGRAMME_CODES = ['SECJH', 'SCSEH', 'SMJCH', 'SMJEH', 'SMJMH'] as const
+export const STUDY_STAGES = ['new', 'continuing', 'final'] as const
+
+// Onboarding answers stay on this device until the profile migration is approved (plan §8.2).
+const ProfileSchema = z.object({
+  displayName: z.string().trim().min(1).max(60),
+  matricNo: z.string().trim().regex(/^[A-Z0-9]{6,12}$/),
+  programme: z.enum(PROGRAMME_CODES),
+  stage: z.enum(STUDY_STAGES),
+  email: z.string().max(254).nullable().default(null),
+  termsAcceptedAt: z.string().nullable().default(null),
+  prefs: z.object({
+    emailReminders: z.boolean().default(true),
+    saveToAccount: z.boolean().default(true),
+    askAi: z.boolean().default(true),
+  }).default({ emailReminders: true, saveToAccount: true, askAi: true }),
+})
+export type Profile = z.infer<typeof ProfileSchema>
+
+const CustomReminderSchema = z.object({
+  id: z.string().max(40),
+  date: DateStrSchema,
+  time: z.string().regex(/^\d{2}:\d{2}$/),
+  note: z.string().max(120),
+})
+export type CustomReminder = z.infer<typeof CustomReminderSchema>
 
 const StoreSchema = z.object({
   version: z.literal(STORE_VERSION),
@@ -31,6 +59,13 @@ const StoreSchema = z.object({
   kitProgress: z.record(z.string(), z.array(z.string())),
   firstResultAt: z.string().nullable(),
   offlineSeen: z.boolean().default(false),
+  profile: ProfileSchema.nullable().default(null),
+  renewalDone: z.array(z.string().max(40)).max(40).default([]),
+  readyDone: z.array(z.string().max(40)).max(20).default([]),
+  remindersOff: z.array(z.string().max(40)).max(20).default([]),
+  customReminders: z.array(CustomReminderSchema).max(20).default([]),
+  snoozedOn: z.string().nullable().default(null),
+  catOn: z.boolean().default(true),
 })
 
 export type Store = z.infer<typeof StoreSchema>
@@ -43,6 +78,13 @@ const EMPTY: Store = {
   kitProgress: {},
   firstResultAt: null,
   offlineSeen: false,
+  profile: null,
+  renewalDone: [],
+  readyDone: [],
+  remindersOff: [],
+  customReminders: [],
+  snoozedOn: null,
+  catOn: true,
 }
 
 const KEY = 'payung-store'
@@ -157,4 +199,65 @@ export function setOfflineSeen() {
 
 export function setKitProgress(kitId: string, doneKeys: string[]) {
   return updateStore((s) => ({ ...s, kitProgress: { ...s.kitProgress, [kitId]: doneKeys } }))
+}
+
+/** One record per document type: saving a passport again replaces the old passport. */
+export function upsertObligation(input: { type: Obligation['type']; expiry: string; blankPages?: number | null }) {
+  return updateStore((s) => {
+    const now = new Date().toISOString()
+    const existing = s.obligations.find((o) => o.type === input.type)
+    const ob: Obligation = existing
+      ? { ...existing, expiry: input.expiry, blankPages: input.blankPages ?? existing.blankPages ?? null, updatedAt: now, checkedAt: now }
+      : {
+          id: `${input.type}-${Math.random().toString(36).slice(2, 10)}`,
+          type: input.type, expiry: input.expiry, label: null, blankPages: input.blankPages ?? null,
+          createdAt: now, updatedAt: now, checkedAt: now,
+        }
+    const others = s.obligations.filter((o) => o.type !== input.type)
+    return { ...s, obligations: [...others, ob].slice(0, 20) }
+  })
+}
+
+export function setProfile(profile: Profile) {
+  return updateStore((s) => ({ ...s, profile }))
+}
+
+function toggleIn(list: string[], id: string, on: boolean): string[] {
+  const has = list.includes(id)
+  if (on && !has) return [...list, id]
+  if (!on && has) return list.filter((x) => x !== id)
+  return list
+}
+
+export function setRenewalStep(id: string, done: boolean) {
+  return updateStore((s) => ({ ...s, renewalDone: toggleIn(s.renewalDone, id, done) }))
+}
+
+export function setReadyItem(id: string, done: boolean) {
+  return updateStore((s) => ({ ...s, readyDone: toggleIn(s.readyDone, id, done) }))
+}
+
+export function setReminderOn(id: string, on: boolean) {
+  return updateStore((s) => ({ ...s, remindersOff: toggleIn(s.remindersOff, id, !on) }))
+}
+
+export function addCustomReminder(r: Omit<CustomReminder, 'id'>) {
+  return updateStore((s) => ({
+    ...s,
+    customReminders: [...s.customReminders, { ...r, id: Math.random().toString(36).slice(2, 10) }].slice(-20),
+  }))
+}
+
+export function removeCustomReminder(id: string) {
+  return updateStore((s) => ({ ...s, customReminders: s.customReminders.filter((r) => r.id !== id) }))
+}
+
+export function snoozeNextStep(today: string) {
+  return updateStore((s) => ({ ...s, snoozedOn: today }))
+}
+
+export const PRIVACY_VERSION = '2026-12-05'
+
+export function setCatOn(on: boolean) {
+  return updateStore((s) => ({ ...s, catOn: on }))
 }

@@ -9,3 +9,10 @@
   overflow: clip;
   background: var(--bg-inverse);
 }
+
+.focusMain {
+  display: block;
+  min-height: 100vh;
+  background: var(--bg-canvas);
+}
+.focusMain:focus, .marketingMain:focus { outline: none; }

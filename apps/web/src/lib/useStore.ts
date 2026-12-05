@@ -11,6 +11,13 @@ const SERVER_SNAPSHOT: Store = {
   kitProgress: {},
   firstResultAt: null,
   offlineSeen: false,
+  profile: null,
+  renewalDone: [],
+  readyDone: [],
+  remindersOff: [],
+  customReminders: [],
+  snoozedOn: null,
+  catOn: true,
 }
 
 export function useStore(): Store {

@@ -1,0 +1,65 @@
+/* Author: Nahid Hasan Rayan (NHR) */
+.page { max-width: 820px; display: flex; flex-direction: column; gap: 24px; }
+.flip { flex: none; }
+[dir='rtl'] .flip { transform: scaleX(-1); }
+.intro { display: flex; flex-direction: column; gap: 10px; }
+.kicker { font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--jade); }
+.title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 5vw, 48px); line-height: 1.04; letter-spacing: -0.01em; }
+.lead { margin: 0; font-size: 17px; line-height: 1.55; color: var(--txt-secondary); max-width: 600px; }
+
+.card { background: var(--bg-surface); border: 1px solid var(--otl-subtle); border-radius: var(--radius-card); padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+.cardHead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.cardTitle { margin: 0; font-size: 18px; font-weight: 600; }
+.progressText { font-size: 14px; font-weight: 500; color: var(--txt-secondary); }
+.meter { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.meter span { height: 6px; border-radius: 6px; background: var(--otl-subtle); transition: background-color 200ms ease; }
+.meter .meterOn { background: var(--jade); }
+
+.list { list-style: none; margin: 4px 0 0; padding: 0; }
+.item { border-top: 1px solid var(--otl-subtle); }
+.itemMain { display: grid; grid-template-columns: 40px 1fr; gap: 12px 14px; align-items: center; padding: 16px 0; }
+.icon { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--bg-sunken); color: var(--txt-secondary); }
+.iconDone { background: var(--mist); color: var(--jade); }
+.itemText { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.itemName { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; }
+.req { font-size: 12px; font-weight: 500; color: var(--txt-muted); }
+.itemSub { font-size: 14px; color: var(--txt-muted); }
+.itemActions { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.scanBtn, .typeBtn {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding-inline: 14px; border-radius: 10px;
+  font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none;
+}
+.scanBtn { background: var(--canopy); color: var(--on-night); border: 0; }
+.scanBtn:hover { background: var(--night); }
+.typeBtn { background: transparent; border: 1px solid var(--otl-default); color: var(--txt-primary); }
+.typeBtn:hover { border-color: var(--otl-strong); }
+.linkBtn { min-height: 40px; padding-inline: 10px; border: 0; background: none; color: var(--canopy); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.linkBtn:hover { text-decoration: underline; }
+
+.inline { display: grid; gap: 14px; padding: 0 0 18px; margin-inline-start: 54px; }
+.inlineField { display: flex; flex-direction: column; gap: 6px; }
+.inlineField label { font-size: 14px; font-weight: 600; }
+.input { height: 48px; padding-inline: 12px; border: 1px solid var(--otl-default); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--txt-primary); font: inherit; font-size: 16px; max-width: 320px; }
+.input[aria-invalid='true'] { border-color: var(--bad-fg); }
+.help { margin: 0; font-size: 13px; color: var(--txt-muted); }
+.error { margin: 0; font-size: 13px; color: var(--bad-fg); }
+.save { justify-self: start; min-height: 44px; padding-inline: 20px; border: 0; border-radius: 12px; background: var(--canopy); color: var(--on-night); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.save:hover { background: var(--night); }
+
+.privacy { margin: 4px 0 0; display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: var(--ok-fg); background: var(--mist); border-radius: var(--radius-control); padding: 12px 14px; }
+.privacy svg { flex: none; margin-top: 2px; }
+
+.footer { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.build {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding-inline: 24px; border: 0; border-radius: 14px;
+  background: var(--canopy); color: var(--on-night); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer;
+}
+.build:hover:not(:disabled) { background: var(--night); }
+.build:disabled { opacity: 0.45; cursor: not-allowed; }
+.footNote { font-size: 14px; color: var(--txt-muted); }
+
+@media (min-width: 720px) {
+  .card { padding: 24px 28px; }
+  .itemMain { grid-template-columns: 40px 1fr auto; }
+  .itemActions { grid-column: auto; justify-content: flex-end; }
+}

@@ -1,6 +1,6 @@
 // Author: Nahid Hasan Rayan (NHR)
 import { z } from 'zod'
-import { LocaleSchema } from './i18n'
+import { LocaleSchema, DateStrSchema } from './i18n'
 
 // Mirrors the check constraint on public.consents. The browser holds scope
 // meaning; the server only stores the grant and its version.
@@ -69,3 +69,12 @@ export const ConsentsStateSchema = z.object({
   scopes: z.array(ConsentScopeSchema),
 })
 export type ConsentsState = z.infer<typeof ConsentsStateSchema>
+
+/** Ask for the renewal roadmap summary email. Dates are recomputed on the server from the expiry. */
+export const RoadmapSummaryRequestSchema = z.object({
+  expiry: DateStrSchema,
+  displayName: z.string().trim().min(1).max(60).optional(),
+  locale: LocaleSchema.optional(),
+}).strict()
+export type RoadmapSummaryRequest = z.infer<typeof RoadmapSummaryRequestSchema>
+export const RoadmapSummaryResponseSchema = z.object({ ok: z.literal(true), queued: z.boolean() })

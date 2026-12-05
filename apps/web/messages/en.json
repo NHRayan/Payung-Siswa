@@ -50,25 +50,6 @@
     "environmentStaging": "STAGING",
     "notBuiltYet": "Not built yet"
   },
-  "landing": {
-    "tagline": "Be ready before the rain.",
-    "promise1": "Know whose turn it is.",
-    "promise2": "Know the date to apply by.",
-    "cta": "Check my date",
-    "noSignup": "No sign-up. Works offline.",
-    "howWorks": "How it works",
-    "how1": "Add your expiry date.",
-    "how2": "We check the rules and show the proof.",
-    "how3": "You apply on time.",
-    "footer": "Made for UTM KL students · Unofficial",
-    "eyebrow": "UTM Kuala Lumpur · International student companion",
-    "heroBody": "A clearer way to keep track of important student dates, understand the next step and find the right support. Start with the information you already have; no account is required to check a date.",
-    "secondaryCta": "Open student workspace",
-    "privacyTitle": "Private by default. Clear about every next step.",
-    "privacyBody": "Your expiry dates stay in the existing on-device store by default. The checker uses reviewed rule data and shows when a case needs verification.",
-    "privacyLink": "Privacy summary",
-    "termsLink": "Terms of use"
-  },
   "check": {
     "title": "Check your date",
     "whatExpires": "What expires?",
@@ -381,7 +362,9 @@
     "rulesVersion": "Rules version",
     "contractVersion": "Contract version",
     "releaseSha": "Release",
-    "copySha": "Copy"
+    "copySha": "Copy",
+    "cat": "Mochi the cat",
+    "catBody": "A small cat that walks along the edges of the screen. Click it for a heart."
   },
   "offline": {
     "banner": "Offline — results from your phone",
@@ -587,108 +570,779 @@
     "privacyChoicesTitle": "Your choices",
     "privacyChoicesBody": "You can remove local dates from the Documents screen and delete appointment drafts individually. You can also clear site data in your browser. Do not enter personal identifiers into local notes. Account export, deletion and consent controls apply only where the corresponding connected feature is available."
   },
-  "landingV4": {
-    "eyebrow": "International student support Â· UTM Kuala Lumpur",
-    "title": "Payung Siswa",
-    "tagline": "Your international student journey, simplified.",
-    "subtitle": "Know the next step. Prepare with confidence. Get the right help.",
-    "primaryCta": "Check my date",
-    "secondaryCta": "Open my workspace",
-    "privacyNote": "Explore the date checker without creating an account.",
-    "scrollLabel": "Scroll to try the date checker",
-    "tickerLabel": "Student support areas",
-    "ticker": [
-      "Student pass",
-      "Passport",
-      "Health insurance",
-      "Medical check",
-      "i-Kad",
-      "Appointments",
-      "Support"
-    ],
-    "tryIt": {
-      "eyebrow": "A quick check",
-      "title": "Try it. Ten seconds.",
-      "intro": "Choose your student-pass expiry date to see how much time remains.",
-      "dateLabel": "When does your student pass expire?",
-      "empty": "Choose a date",
-      "daysLeft": "{days} days left",
-      "expiresToday": "Expires today",
-      "expiredBy": "Expired {days} days ago",
-      "note": "Calendar days only. This preview does not submit or save your date.",
-      "continue": "Open the full checker"
+  "documents2": {
+    "kicker": "Step 2 of 3 · your documents",
+    "title": "Welcome to Payung",
+    "titleNamed": "Welcome, {name}",
+    "lead": "Add your documents and we will build your renewal roadmap, with every date, document and fee.",
+    "yourDocuments": "Your documents",
+    "progress": "{done} of {total} required",
+    "required": "Required",
+    "optional": "Optional",
+    "added": "Added",
+    "saved": "Expires {date}",
+    "savedPassport": "Expires {date} · {pages} blank pages",
+    "scan": "Scan",
+    "type": "Type dates",
+    "edit": "Edit",
+    "expiry": "Expiry date",
+    "expiryRequired": "Enter the expiry date.",
+    "blankPages": "Blank pages left",
+    "blankPagesHelp": "UTM asks for more than 7 blank pages. Count the empty visa pages.",
+    "save": "Save",
+    "privacy": "Scans are read on your phone and deleted. Only document type, expiry date and blank pages are saved.",
+    "build": "Build my roadmap",
+    "readyNote": "Everything we need is here.",
+    "needNote": "Add {left, plural, one {# more required document} other {# more required documents}} to continue.",
+    "types": {
+      "student_pass": {
+        "name": "Student pass",
+        "sub": "The sticker in your passport"
+      },
+      "passport": {
+        "name": "Passport",
+        "sub": "Expiry date and blank pages left"
+      },
+      "insurance": {
+        "name": "Medical insurance",
+        "sub": "The end date on your EMGS insurance letter"
+      },
+      "ikad": {
+        "name": "i-Kad",
+        "sub": "Renews with your pass"
+      }
+    }
+  },
+  "scan": {
+    "cancel": "Cancel",
+    "title": "Scan {doc}",
+    "frame": {
+      "student_pass": "Place the pass sticker inside the frame",
+      "passport": "Place the photo page inside the frame",
+      "insurance": "Place the page with the cover dates inside the frame",
+      "ikad": "Place the front of the card inside the frame"
     },
-    "features": {
-      "eyebrow": "A clearer way forward",
-      "title": "Built to remove the guesswork.",
-      "intro": "Clear next steps, practical tools and guidance that helps you know where to turn.",
-      "items": [
-        {
-          "title": "Your journey, in order",
-          "body": "See the next task, its deadline and what to prepareâ€”without digging through scattered messages.",
-          "badge": "Clear next steps"
-        },
-        {
-          "title": "Private by default",
-          "body": "Start with the information needed for planning. Keep control of what you choose to share.",
-          "badge": "You choose"
-        },
-        {
-          "title": "Sources you can check",
-          "body": "Understand where guidance comes from, and when requirements need confirmation.",
-          "badge": "Source-led"
-        },
-        {
-          "title": "People, not black boxes",
-          "body": "Use Ask NHR for plain-language help, and turn to the right office when a decision needs a person.",
-          "badge": "Human support"
-        }
-      ]
+    "tip": "Good light, no glare. The photo stays on this phone and is deleted after reading.",
+    "take": "Take a photo",
+    "typeInstead": "Type the dates instead",
+    "reading": "Reading on your phone…",
+    "review": {
+      "title": "Check what we read",
+      "lead": "We read this on your phone. Fix anything that looks wrong before saving.",
+      "document": "Document",
+      "expiry": "Expiry date",
+      "check": "Please check",
+      "expiryRequired": "Enter the expiry date."
+    },
+    "failed": {
+      "title": "We could not read a date",
+      "lead": "Type it from the document, or retake the photo in better light."
+    },
+    "deleted": "The photo has been deleted. Only these details are saved.",
+    "retake": "Retake",
+    "save": "Save date"
+  },
+  "onboard": {
+    "continue": "Continue",
+    "back": "Back",
+    "panel": {
+      "title": "Know what to do",
+      "titleEm": "next.",
+      "lead": "Your student pass, insurance and documents in one calm plan, with the right office one tap away.",
+      "b1": "Never miss a deadline",
+      "b1body": "Dates worked out from verified rules, with reminders.",
+      "b2": "Know exactly what to bring",
+      "b2body": "Step-by-step checklists, each linked to its source.",
+      "b3": "Reach the right people",
+      "b3body": "Book UTM International or a Society representative and follow every request to the end.",
+      "foot": "Unofficial planning aid for international students at UTM Kuala Lumpur."
     },
     "steps": {
-      "eyebrow": "How it works",
-      "title": "Three steps from worry to done.",
-      "items": [
-        {
-          "title": "Enter a date",
-          "body": "Add your student-pass expiry date by hand. Explore the checker without signing in."
-        },
-        {
-          "title": "Understand your plan",
-          "body": "See the time remaining and the next steps to prepare."
-        },
-        {
-          "title": "Find the right help",
-          "body": "Explore guides, office details and support options in one place."
-        }
-      ]
+      "label": "Step {n} of {total}",
+      "email": "Email",
+      "code": "Code",
+      "about": "About you",
+      "privacy": "Privacy"
     },
-    "assistant": {
-      "eyebrow": "Guidance with clear boundaries",
-      "title": "Ask NHR explains. Rules decide.",
-      "body": "Use the date checker for clear calculations. Ask NHR helps explain guidance in plain language; it does not replace official decisions or advice from the responsible office."
+    "email": {
+      "title": "Create your account",
+      "signInTitle": "Welcome back",
+      "lead": "No password to remember. We email you a 6-digit code each time you sign in.",
+      "label": "Student email",
+      "placeholder": "you@graduate.utm.my",
+      "help": "Use your @graduate.utm.my address. UTM International sends pass notices there too.",
+      "notStudent": "This is not a @graduate.utm.my address. You can still continue, but offices recognise your student email faster.",
+      "send": "Send my code",
+      "haveAccount": "Already have an account?",
+      "signIn": "Sign in",
+      "noAccount": "New to Payung?",
+      "create": "Create an account"
+    },
+    "code": {
+      "title": "Check your inbox",
+      "lead": "If that address can be used, a code is on its way to",
+      "label": "6-digit code",
+      "digit": "Digit {n} of {total}",
+      "help": "Codes expire after 10 minutes. You can also tap the link in the same email.",
+      "verify": "Verify",
+      "change": "Change email",
+      "resend": "Send a new code",
+      "resendIn": "Resend in {seconds}"
+    },
+    "about": {
+      "title": "A little about you",
+      "lead": "This shapes your plan. You can change it any time.",
+      "name": "What should we call you?",
+      "nameRequired": "Tell us what to call you.",
+      "language": "Language",
+      "matric": "Matric number",
+      "matricHelp": "Needed so offices can find your record when you send a request. Saved as you typed it.",
+      "matricInvalid": "Enter your matric number, 6 to 12 letters and digits, for example A24MJ0000.",
+      "programme": "Programme",
+      "programmePick": "Choose your programme",
+      "programmeRequired": "Choose your programme.",
+      "stage": "Where are you in your studies?",
+      "stages": {
+        "new": "Just arrived, first semester",
+        "continuing": "Continuing",
+        "final": "Final semester"
+      },
+      "stageHelp": "New students get arrival steps. Final-semester students get pass cancellation steps.",
+      "stageRequired": "Choose where you are in your studies."
+    },
+    "programmes": {
+      "SECJH": "Computer Science (Software Engineering)",
+      "SCSEH": "Software Engineering",
+      "SMJCH": "Chemical Process Engineering",
+      "SMJEH": "Electronic Systems Engineering",
+      "SMJMH": "Mechanical Precision Engineering"
     },
     "privacy": {
-      "eyebrow": "Your information matters",
-      "title": "Private by default. Shared by choice.",
-      "intro": "Know what the current experience stores and what it does not send.",
-      "cards": [
-        {
-          "title": "Keep control of your details",
-          "body": "Only enter information needed for your planning. Review the privacy information before sharing personal details."
-        },
-        {
-          "title": "Appointment drafts are local",
-          "body": "Appointment requests are currently saved in this browser. They are not sent to UTM or ISS, and no appointment is confirmed."
-        }
-      ],
-      "privacyLink": "Read privacy summary",
-      "termsLink": "Read terms"
+      "title": "Your privacy, your choice",
+      "lead": "Turn on only what helps you. Each one can be changed later in Settings.",
+      "reminders": {
+        "title": "Email reminders",
+        "desc": "A week before your safe start date, and before each deadline."
+      },
+      "save": {
+        "title": "Save dates to my account",
+        "desc": "Your dates follow you to any device you sign in on."
+      },
+      "ai": {
+        "title": "Ask NHR with AI",
+        "desc": "Answers in your language. Your name and matric number are removed first."
+      },
+      "local": "Document photos and scanned text always stay on this phone. They are never uploaded.",
+      "agree": "I agree to the",
+      "terms": "Terms and privacy",
+      "usage": "Payung uses anonymous usage data to improve, never your personal details.",
+      "termsRequired": "Please agree to the Terms and privacy to continue.",
+      "submit": "Add my documents"
     },
-    "finalCta": {
-      "eyebrow": "Start with one clear step",
-      "title": "Know what to do next."
+    "errors": {
+      "tooMany": "Too many tries. Wait a minute, then try again.",
+      "retry": "Something went wrong. Please try again.",
+      "offline": "You are offline. Connect to the internet and try again.",
+      "codeInvalid": "That code did not work. Check the newest email, or send a new code."
+    }
+  },
+  "shell": {
+    "primary": "Main",
+    "newRequest": "New request",
+    "yourProfile": "Your profile",
+    "finishSetup": "Finish setting up",
+    "staging": "PREVIEW",
+    "offline": "Offline",
+    "search": "Search guides and offices",
+    "language": "Language",
+    "stage": {
+      "new": "First semester",
+      "continuing": "Continuing",
+      "final": "Final semester"
     },
-    "footer": "A student planning aid for UTM Kuala Lumpur. It is not an official decision from UTM, EMGS or Immigration."
+    "nav": {
+      "home": "Home",
+      "journey": "My journey",
+      "requests": "Requests",
+      "documents": "Documents",
+      "offices": "Offices",
+      "askNhr": "Ask NHR"
+    },
+    "tabs": {
+      "home": "Home",
+      "journey": "Journey",
+      "askNhr": "Ask NHR",
+      "requests": "Requests",
+      "more": "More"
+    }
+  },
+  "site": {
+    "cta": "Create my plan",
+    "nav": {
+      "label": "Site",
+      "how": "How it works",
+      "privacy": "Privacy",
+      "offices": "Offices",
+      "language": "Change language",
+      "signIn": "Sign in"
+    },
+    "hero": {
+      "kicker": "For international students at UTM Kuala Lumpur",
+      "title": "Know what to do",
+      "titleEm": "next.",
+      "lead": "Payung turns your student pass, insurance and passport dates into one calm plan, with every document, fee and office in the right order.",
+      "note": "Free for UTM KL international students. Sign up with your @graduate.utm.my email.",
+      "haveAccount": "I have an account"
+    },
+    "preview": {
+      "kicker": "Your next step",
+      "today": "Today",
+      "title": "Request your verification and attendance letters",
+      "unit": "days to start",
+      "doIt": "Do it now",
+      "all": "All steps",
+      "sr": "Example: a student whose pass expires on Sunday 14 March 2027 sees their next step, request the letters, and 9 days until the renewal starts."
+    },
+    "dates": {
+      "start": "Start",
+      "target": "Submit by",
+      "lastDay": "Last day, no RM154 fine",
+      "lastDayShort": "last day, no fine"
+    },
+    "weather": {
+      "title": "Studying abroad comes with weather.",
+      "lead": "Payung is the canopy: everything you need to stay legal, insured and on time, in one place.",
+      "rain": "The rain",
+      "canopy": "The canopy",
+      "r01": "Rules are spread across UTM, EMGS and Immigration, and they do not always agree.",
+      "c01": "One checklist in the order the counter checks it, with every source linked.",
+      "r02": "Submit too late and you pay RM154 for a Special Pass.",
+      "c02": "A safe start date, a target date and reminders a week ahead.",
+      "r03": "Offices close for lunch, and for longer on Fridays.",
+      "c03": "Live opening hours and bookable counter visits.",
+      "r04": "When you are sick at night, you do not know which hospital takes your insurance.",
+      "c04": "Care now: three questions, then the nearest panel hospital."
+    },
+    "how": {
+      "title": "Three steps. About two minutes.",
+      "add": {
+        "title": "Add your documents",
+        "body": "Scan them on your phone or type the dates. Photos never leave the phone."
+      },
+      "roadmap": {
+        "title": "Get your roadmap",
+        "body": "Every date, document and fee, worked out from official rules and emailed to you."
+      },
+      "done": {
+        "title": "Get it done",
+        "body": "Request letters, book the counter and get reminded before every deadline."
+      }
+    },
+    "privacy": {
+      "title": "Your documents never leave",
+      "titleEm": "your phone.",
+      "p1": "Scans are read on your phone and deleted. Only dates are kept.",
+      "p2": "Offices see your details only when you send them a request.",
+      "p3": "Ask NHR removes your name and matric number before anything is sent."
+    },
+    "sources": {
+      "title": "Built on official sources",
+      "registrar": "UTM KL Registrar",
+      "utmi": "UTM International",
+      "emgs": "EMGS",
+      "pku": "UTM KL Health Centre",
+      "mjiit": "MJIIT Academic Office"
+    },
+    "final": {
+      "title": "Your next step is already waiting."
+    },
+    "footer": {
+      "label": "Footer",
+      "line": "Payung Siswa · a planning aid for international students. Not an official UTM service.",
+      "terms": "Terms and privacy",
+      "feedback": "Feedback"
+    },
+    "rules": {
+      "title": "The renewal rule, in three dates",
+      "startLabel": "Start",
+      "start": "3 months before expiry",
+      "targetLabel": "Submit by",
+      "target": "2 months before",
+      "lastLabel": "Last day, no RM154 fine",
+      "last": "1.5 months before",
+      "cta": "Create an account and Payung works out your exact dates.",
+      "note": "From the UTM KL renewal checklist. Your dates are calculated after you sign in."
+    }
+  },
+  "roadmap": {
+    "kicker": "Step 3 of 3 · your roadmap",
+    "title": "Your renewal roadmap is ready",
+    "calendar": "Add all dates to my calendar",
+    "seeEmail": "See the email",
+    "dashboard": "Go to my dashboard",
+    "calendarNote": "From your Payung Siswa renewal roadmap. A planning aid, not an official UTM notice.",
+    "keyDates": "Key dates",
+    "empty": {
+      "title": "Add your student pass first",
+      "lead": "Your roadmap is built from the expiry date on your pass sticker.",
+      "cta": "Add my documents"
+    },
+    "email": {
+      "sent": "We have also emailed this summary to",
+      "sentNoAddress": "We have also emailed this summary to your student email.",
+      "sending": "Sending a copy to your email…",
+      "signin": "Sign in to get this summary by email.",
+      "signinCta": "Sign in",
+      "failed": "We could not email the summary right now. Everything is saved here."
+    },
+    "warn": {
+      "insurance": "Your insurance ends on {date}, before your submit date of {target}. Renew it through EMGS first.",
+      "passport": "Your passport will have about {months} months left when you submit. UTM asks for more than 18.",
+      "pages": "Your passport has {pages} blank pages. UTM asks for more than 7."
+    },
+    "dates": {
+      "reminder": "Reminder email",
+      "reminderSub": "One week before you start",
+      "start": "Start your renewal",
+      "startSub": "Safe start, 3 months before expiry",
+      "target": "Submit by",
+      "targetSub": "Our target, 2 months before expiry",
+      "lastDay": "Last day without a fine",
+      "lastDaySub": "After this, a RM154 Special Pass",
+      "expiry": "Student pass expires"
+    },
+    "costs": {
+      "title": "What it costs",
+      "admin": "UTM admin fee",
+      "adminNote": "Pay at payhub.utm.my and keep the receipt",
+      "visa": "EMGS visa fee",
+      "visaNote": "EMGS emails an invoice after you submit",
+      "onInvoice": "On invoice",
+      "insurance": "Medical insurance",
+      "insuranceNote": "Renewed yearly through EMGS",
+      "onEmgs": "On EMGS invoice",
+      "special": "Special Pass, only if late",
+      "specialNote": "If you submit after {date}"
+    },
+    "bring": {
+      "title": "Documents to bring",
+      "letters": "Request both letters",
+      "copies": {
+        "title": "Copies of every passport page",
+        "where": "All pages, with more than 18 months validity"
+      },
+      "photos": {
+        "title": "Two passport photos",
+        "where": "White background, dark clothes"
+      },
+      "verification": {
+        "title": "Student verification letter",
+        "where": "MJIIT Academic Office, ready in 3 working days"
+      },
+      "attendance": {
+        "title": "Attendance letter",
+        "where": "Over 80% attendance, MJIIT Academic Office"
+      },
+      "slip": {
+        "title": "Course registration slip",
+        "where": "MyUTM"
+      },
+      "results": {
+        "title": "Latest exam results",
+        "where": "MyUTM"
+      },
+      "receipt": {
+        "title": "RM30 admin fee receipt",
+        "where": "payhub.utm.my"
+      },
+      "source": "Source:",
+      "sourceName": "UTM KL renewal checklist",
+      "where": "Submit at UTM International, Menara Razak, Level 2."
+    },
+    "reminders": {
+      "title": "Reminders",
+      "lead": "These show on your dashboard. Turn any of them off, or add your own."
+    },
+    "auto": {
+      "reminder": "A week before you start",
+      "start": "Renewal starts",
+      "target": "Two days before submit by",
+      "lastDay": "Three days before the last day"
+    },
+    "suggest": {
+      "label": "Suggested reminders",
+      "letters": "Request letters",
+      "twoDays": "Check the checklist",
+      "invoice": "Check the EMGS invoice"
+    },
+    "custom": {
+      "title": "Add your own reminder",
+      "date": "Date",
+      "time": "Time",
+      "note": "Note",
+      "placeholder": "What should we remind you about?",
+      "add": "Add",
+      "untitled": "Reminder",
+      "remove": "Remove reminder: {note}"
+    },
+    "preview": {
+      "to": "To",
+      "subject": "Subject",
+      "yourEmail": "your student email",
+      "subjectLine": "Your student pass renewal plan: start {date}",
+      "hi": "Here is your",
+      "hiNamed": "Hi {name}, here is your",
+      "plan": "renewal plan",
+      "intro": "Your student pass expires on {expiry}. Start on {start} and you will have plenty of time.",
+      "start": "Start your renewal",
+      "target": "Submit at UTM International",
+      "lastDay": "Last day without a RM154 fine",
+      "expiry": "Student pass expires",
+      "costs": "Costs: RM30 UTM admin fee now. The EMGS visa fee comes on an invoice later. Submitting after {date} adds a RM154 Special Pass.",
+      "where": "Where: UTM International, UTMKL Services counter, Menara Razak, Level 2.",
+      "open": "Open my roadmap",
+      "reminder": "We will remind you on {date}.",
+      "footer": "Payung Siswa is a planning aid, not an official UTM service. Email settings · Unsubscribe"
+    }
+  },
+  "home2": {
+    "greet": {
+      "morning": "Good morning, {name}",
+      "afternoon": "Good afternoon, {name}",
+      "evening": "Good evening, {name}"
+    },
+    "greetPlain": "Welcome to Payung",
+    "status": {
+      "setup": "Add your documents to see your plan.",
+      "attention": "{n, plural, one {One document needs attention.} other {# documents need attention.}}",
+      "one": "One thing to do today. Everything else is on track.",
+      "clear": "Nothing to do today. Everything is on track."
+    },
+    "addDocument": "Add a document",
+    "newRequest": "New request",
+    "health": "Document health",
+    "docs": {
+      "student_pass": "Student pass",
+      "insurance": "Medical insurance",
+      "passport": "Passport",
+      "ikad": "i-Kad"
+    },
+    "docMeta": {
+      "add": "Add the date to track it",
+      "passport": "{months} months left · {pages} blank pages",
+      "ikad": "Renews with your pass",
+      "renewFrom": "Renew from {date}",
+      "submitBy": "Submit by {date}",
+      "expires": "Expires {date}"
+    },
+    "hero": {
+      "kicker": "Your next step",
+      "doIt": "Do it now",
+      "all": "See all steps",
+      "tomorrow": "Remind me tomorrow",
+      "lettersReason": "Takes two minutes. MJIIT needs 3 working days, so they will be ready before your renewal starts on {start}.",
+      "snoozed": "Snoozed until tomorrow.",
+      "allDone": "Every step is done. Well played."
+    },
+    "gauge": {
+      "toStart": "{n, plural, one {day to start} other {days to start}}",
+      "toSubmit": "{n, plural, one {day to submit} other {days to submit}}",
+      "toLastDay": "{n, plural, one {day without a fine} other {days without a fine}}",
+      "toExpiry": "{n, plural, one {day to expiry} other {days to expiry}}",
+      "expired": "{n, plural, one {day since expiry} other {days since expiry}}"
+    },
+    "dates": {
+      "start": "Start",
+      "target": "Submit by",
+      "lastDay": "Last day"
+    },
+    "setup": {
+      "kicker": "Get started",
+      "title": "Add your documents",
+      "lead": "Scan or type your pass, passport and insurance dates. Your roadmap appears in about a minute.",
+      "cta": "Add my documents",
+      "gauge": "your countdown"
+    },
+    "week": {
+      "title": "This week",
+      "progress": "{done} of {total} done",
+      "by": "By {date}",
+      "open": "Open",
+      "empty": "Your steps appear here once your pass date is added.",
+      "ready": "Ready to submit?"
+    },
+    "ask": {
+      "title": "Ask NHR",
+      "label": "Your question",
+      "placeholder": "Ask anything about your renewal",
+      "send": "Ask",
+      "p1": "What do I still need for my renewal?",
+      "p2": "Can I travel home in January?",
+      "p3": "I feel unwell. Where do I go?",
+      "care": "Emergency? Call 999.",
+      "careLink": "Health centre hours"
+    },
+    "requests": {
+      "title": "Your requests",
+      "all": "All requests",
+      "empty": "No requests yet. Visits, questions and letters you send appear here with their status.",
+      "new": "New request"
+    },
+    "days": [
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ],
+    "open": {
+      "title": "Open right now",
+      "all": "All offices",
+      "utm-international": "UTM International",
+      "mjiit-office": "MJIIT Academic Office",
+      "pku": "Health Centre (PKU)",
+      "utmkl-library": "UTM KL Library",
+      "open": "Open now",
+      "closed": "Closed",
+      "emergency": "Emergency only",
+      "until": "Until {time}",
+      "later": "Opens at {time}",
+      "opens": "Opens {day} at {time}",
+      "call": "Call {office}",
+      "email": "Email {office}",
+      "holidays": "Hours in Kuala Lumpur time. Public holidays may differ."
+    }
+  },
+  "journey": {
+    "kicker": "My journey",
+    "title": "Student pass renewal",
+    "summary": "Pass expires {expiry}. {done} of {total} steps done.",
+    "calendar": "Add to calendar",
+    "calendarNote": "From your Payung Siswa journey. A planning aid, not an official UTM notice.",
+    "ready": "Ready to submit?",
+    "costLine": "Cost: RM30 admin fee plus the EMGS visa fee on invoice. RM154 Special Pass if you submit after the last day.",
+    "empty": {
+      "title": "Add your student pass first",
+      "lead": "Your steps are built from the expiry date on your pass sticker.",
+      "cta": "Add my documents"
+    },
+    "rail": {
+      "label": "Key dates",
+      "today": "Today is {date}",
+      "start": "Start",
+      "target": "Submit by",
+      "lastDay": "Last day, no fine",
+      "expiry": "Pass expires"
+    },
+    "phase": {
+      "prepare": "Prepare",
+      "pay": "Pay and submit",
+      "collect": "Collect"
+    },
+    "chip": {
+      "done": "Done",
+      "next": "Next",
+      "todo": "To do"
+    },
+    "stepOf": "Step {n} of {total}",
+    "conflict": "UTM asks for copies of every passport page. EMGS lists fewer pages. Follow UTM, because UTM checks your documents first.",
+    "when": {
+      "by": "By {date}",
+      "target": "By {date}. Last day without a fine: {last}",
+      "after": "After you submit"
+    },
+    "detail": {
+      "when": "When",
+      "who": "Who",
+      "cost": "Cost",
+      "todo": "What to do",
+      "mark": "Mark as done",
+      "undo": "Mark as not done",
+      "letters": "Open the MJIIT letter form",
+      "directions": "Directions",
+      "book": "Book UTM International",
+      "ask": "Ask NHR about this",
+      "askPrompt": "Help me with this renewal step: {step}",
+      "source": "Source:"
+    },
+    "health": {
+      "add": "Add date",
+      "nothing": "Nothing to do",
+      "starts_soon": "Starts soon",
+      "renewing": "Renewing now",
+      "act_now": "Act now",
+      "fine": "Fine for renewal",
+      "expired": "Expired"
+    },
+    "steps": {
+      "passport_check": {
+        "title": "Check your passport",
+        "why": "UTM asks for more than 18 months of validity and more than 7 blank pages when you submit.",
+        "who": "You",
+        "cost": "Free",
+        "todo": [
+          "Look at the expiry date on the photo page.",
+          "Count the blank visa pages.",
+          "If either is short, renew your passport at your embassy first."
+        ]
+      },
+      "passport_copies": {
+        "title": "Copy every passport page",
+        "why": "UTM asks for copies of all pages. EMGS lists fewer, but follow UTM.",
+        "who": "You",
+        "cost": "Printing only",
+        "todo": [
+          "Copy every page on A4 paper.",
+          "Keep the copies in page order."
+        ]
+      },
+      "photos": {
+        "title": "Get two passport photos",
+        "why": "The application needs two recent photos.",
+        "who": "You",
+        "cost": "Photo shop price",
+        "todo": [
+          "White background.",
+          "Dark clothes."
+        ]
+      },
+      "insurance": {
+        "title": "Renew your medical insurance",
+        "why": "Insurance and i-Kad renew every year through EMGS. Your cover must run through the renewal.",
+        "who": "EMGS, through UTM International",
+        "cost": "On the EMGS invoice",
+        "todo": [
+          "Check the end date on your insurance letter.",
+          "If it ends before your submit date, ask UTM International about renewing through EMGS."
+        ]
+      },
+      "letters": {
+        "title": "Request your verification and attendance letters",
+        "why": "The MJIIT Academic Office prepares both letters in 3 working days.",
+        "who": "MJIIT Academic Office, MJIIT Building, Level 2",
+        "cost": "Check with the office",
+        "todo": [
+          "Fill in the MJIIT letter form for a student status letter and an attendance letter.",
+          "Attendance must be over 80% for taught programmes.",
+          "Collect both letters after 3 working days."
+        ]
+      },
+      "myutm_docs": {
+        "title": "Print your registration slip and latest results",
+        "why": "Both are on the UTM renewal checklist.",
+        "who": "You, on MyUTM",
+        "cost": "Printing only",
+        "todo": [
+          "Sign in to MyUTM.",
+          "Print this semester's course registration slip.",
+          "Print your latest exam results."
+        ]
+      },
+      "pay_fee": {
+        "title": "Pay the RM30 admin fee",
+        "why": "UTM charges an admin fee for each renewal.",
+        "who": "You, on payhub.utm.my",
+        "cost": "RM30",
+        "todo": [
+          "Pay RM30 at payhub.utm.my.",
+          "Email the receipt as the checklist asks, and keep a printed copy."
+        ]
+      },
+      "submit": {
+        "title": "Submit at UTM International",
+        "why": "Processing takes at least 2 months. Apply more than 1.5 months before expiry to avoid the RM154 Special Pass.",
+        "who": "UTM International, UTMKL Services counter, Menara Razak, Level 2",
+        "cost": "RM154 Special Pass only if late",
+        "todo": [
+          "Bring your original passport and every document on the checklist.",
+          "Submit by your target date.",
+          "Do not travel until the renewal is approved."
+        ]
+      },
+      "emgs_fee": {
+        "title": "Pay the EMGS visa fee",
+        "why": "EMGS sends an invoice by email after your application is in.",
+        "who": "You, through EMGS",
+        "cost": "On invoice",
+        "todo": [
+          "Watch your email for the EMGS invoice.",
+          "Pay only after the invoice arrives."
+        ]
+      },
+      "collect": {
+        "title": "Collect your passport and i-Kad",
+        "why": "Your passport comes back in 4 to 6 weeks. The i-Kad follows 3 to 4 weeks after endorsement.",
+        "who": "UTM International",
+        "cost": "Free",
+        "todo": [
+          "Wait for UTM International to tell you it is ready.",
+          "Collect your passport, then your i-Kad when it arrives."
+        ]
+      }
+    }
+  },
+  "ready": {
+    "back": "Back to my journey",
+    "title": "Ready to submit?",
+    "lead": "Tick each item as it goes in your folder. Submit by {date}, and no later than {last}.",
+    "leadNoDate": "Tick each item as it goes in your folder.",
+    "print": "Print checklist",
+    "book": "Book a visit",
+    "checklist": "In counter order",
+    "count": "{done} of {total}",
+    "readyAll": "You are ready to submit.",
+    "notYet": "{left, plural, one {One item left.} other {# items left.}}",
+    "items": {
+      "passport_original": {
+        "title": "Original passport",
+        "hint": "The passport itself, not a copy"
+      },
+      "passport_copies": {
+        "title": "Copies of every passport page",
+        "hint": "All pages, in order"
+      },
+      "photos": {
+        "title": "Two passport photos",
+        "hint": "White background, dark clothes"
+      },
+      "verification_letter": {
+        "title": "Student verification letter",
+        "hint": "MJIIT Academic Office"
+      },
+      "attendance_letter": {
+        "title": "Attendance letter",
+        "hint": "MJIIT Academic Office, over 80%"
+      },
+      "registration_slip": {
+        "title": "Course registration slip",
+        "hint": "MyUTM"
+      },
+      "results": {
+        "title": "Latest exam results",
+        "hint": "MyUTM"
+      },
+      "fee_receipt": {
+        "title": "RM30 admin fee receipt",
+        "hint": "payhub.utm.my"
+      }
+    },
+    "visit": {
+      "title": "UTM International counter",
+      "where": "UTMKL Services counter, Menara Razak, Level 2",
+      "monThu": "Mon to Thu",
+      "fri": "Friday",
+      "weekend": "Sat, Sun",
+      "closed": "Closed",
+      "tip": "Arrive before 12:00 or before 4:00 so there is time before the counter closes.",
+      "travel": "Do not travel until your renewal is approved."
+    },
+    "missing": {
+      "title": "Missing something?",
+      "lead": "Ask NHR what to do, or ask a person at UTM International.",
+      "ask": "Ask NHR",
+      "prompt": "I am missing a document for my student pass renewal. What should I do?"
+    }
   }
 }

@@ -1,294 +1,151 @@
 // Author: Nahid Hasan Rayan (NHR)
 'use client'
-// Plan /plan — Today card + roadmap + Dates tab. Derived from the engine result + journey state.
-import { useMemo, useState } from 'react'
+// My journey: the ten renewal steps in three phases, with a detail panel for the selected step.
+import { useEffect, useState } from 'react'
 import { useTranslations, useLocale } from 'next-intl'
+import { useSearchParams } from 'next/navigation'
+import { CalendarPlus, ExternalLink, MapPin, MessageCircle, Check, ArrowRight } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
-import { Check, Minus, Plus } from 'lucide-react'
-import { checkObligation } from '@payung/engine'
-import { JOURNEY_STEP_KEYS, type ObligationType, type JourneyStep } from '@payung/contract'
-import { useToday } from '@/lib/useToday'
-import { useRuleSet } from '@/lib/useRules'
-import { useStore, updateStore } from '@/lib/repoBridge'
-import { longDate, obligationDays } from '@/lib/format'
-import { OwnerChip } from '@/components/Pills'
-import { Sheet } from '@/components/Sheet'
-import { useToast } from '@/components/Toast'
-import { ResultCard } from '@/components/result/ResultCard'
-import { ProofLedger } from '@/components/result/ProofLedger'
+import { StatusChip, DateRail } from '@/components/canopy/Canopy'
+import { useNhr } from '@/components/NhrSheet'
+import { usePlan, gaugeFor } from '@/lib/usePlan'
+import { STEPS, SOURCES, type StepId, type Phase } from '@/lib/renewal'
+import { setRenewalStep } from '@/lib/repo'
+import { dayLabel } from '@/lib/format'
+import { buildEventsIcs, downloadIcs } from '@/lib/ics'
+import styles from '@/styles/workspace.module.css'
+import js from '@/styles/journey.module.css'
 
-// Step ownership: S student, U UTM, E EMGS, I Immigration.
-const OWNERS: Record<string, 'S' | 'U' | 'E' | 'I'> = {
-  gather_documents: 'S',
-  pay_fees: 'S',
-  submit_application: 'U',
-  emgs_processing: 'E',
-  passport_hand_in: 'S',
-  passport_returned: 'E',
-  immigration_stamp: 'I',
-  collect_pass: 'S',
-  update_records: 'U',
-}
+const PHASES: Phase[] = ['prepare', 'pay', 'collect']
+const MAPS: Partial<Record<string, string>> = { utmi: SOURCES.utmiMap, mjiit: SOURCES.mjiitMap }
 
 export function PlanScreen() {
-  const t = useTranslations('plan')
-  const tl = useTranslations('check')
-  const tc = useTranslations('common')
+  const t = useTranslations('journey')
   const locale = useLocale()
-  const today = useToday()
-  const { data: ruleSet } = useRuleSet()
-  const store = useStore()
-  const [tab, setTab] = useState<'roadmap' | 'dates'>('roadmap')
-  const [stepSheet, setStepSheet] = useState<string | null>(null)
+  const params = useSearchParams()
+  const { store, today, plan, hydrated } = usePlan()
+  const { open: openNhr } = useNhr()
+  const [selected, setSelected] = useState<StepId | null>(null)
+  const day = (s: string, year = false) => dayLabel(s, locale, { year })
 
-  // The primary obligation for the journey: the earliest-expiring student pass, else any student pass, else the first.
-  const primary = useMemo(() => {
-    const passes = store.obligations.filter((o) => o.type === 'student_pass')
-    const pool = passes.length ? passes : store.obligations
-    return [...pool].sort((a, b) => a.expiry.localeCompare(b.expiry))[0] ?? null
-  }, [store.obligations])
+  useEffect(() => {
+    const q = params.get('step')
+    if (q && STEPS.some((s) => s.id === q)) setSelected(q as StepId)
+  }, [params])
 
-  const result = useMemo(
-    () => (primary && ruleSet ? checkObligation({ type: primary.type as ObligationType, expiry: primary.expiry, today }, ruleSet) : null),
-    [primary, ruleSet, today],
-  )
-
-  const steps: JourneyStep[] = useMemo(() => {
-    if (!primary) return []
-    const ob = store.obligations.find((o) => o.id === primary.id)
-    const statuses = ob?.steps?.[0]
-    return JOURNEY_STEP_KEYS.map((key) => ({
-      key,
-      status: statuses?.find((s) => s.key === key)?.status ?? 'todo',
-    })) as JourneyStep[]
-  }, [primary, store.obligations])
-
-  if (!primary || !result || !ruleSet) {
+  if (!hydrated) return <div className={styles.page} aria-busy="true" />
+  if (!plan) {
     return (
-      <div className="content">
-        <h1 className="t-h1" style={{ marginBottom: 16 }}>{t('title')}</h1>
-        <div className="card" style={{ padding: 16 }}>
-          <p className="t-body" style={{ marginBottom: 8 }}>{t('startPlanBody')}</p>
-          <Link href='/check' className='btn btn-primary btn-full'>{t('startPlan')}</Link>
+      <div className={styles.page}>
+        <div className={`${styles.card} ${styles.empty}`}>
+          <h1 className={styles.title}>{t('empty.title')}</h1>
+          <p className={styles.lead}>{t('empty.lead')}</p>
+          <Link href="/welcome/documents" className={styles.btnPrimary}>{t('empty.cta')}</Link>
         </div>
       </div>
     )
   }
 
-  const currentIndex = steps.findIndex((s) => s.status === 'todo')
-  const currentKey = currentIndex >= 0 ? steps[currentIndex].key : null
-  const daysToApplyBy = result.applyBy ? obligationDays(result.applyBy, today) : -1
-  const showTodayCard = true
+  const d = plan.dates
+  const done = new Set(store.renewalDone)
+  const current = selected ?? plan.nextStep ?? STEPS[0]!.id
+  const step = STEPS.find((s) => s.id === current)!
+  const g = gaugeFor(d, today)
+  const due = plan.dueDate(step)
+  const todo = t.raw(`steps.${step.id}.todo`) as string[]
 
-  const toggleStep = (key: string) => {
-    // Optimistic update with rollback: updateStore is synchronous on localStorage.
-    const ob = store.obligations.find((o) => o.id === primary.id)
-    const prev = ob?.steps
-    const updated = (prev?.[0] ?? JOURNEY_STEP_KEYS.map((k) => ({ key: k, status: 'todo' as const }))).map((s) =>
-      s.key === key ? { ...s, status: s.status === 'done' ? ('todo' as const) : ('done' as const) } : s,
-    )
-    const res = updateStore((s) => ({
-      ...s,
-      obligations: s.obligations.map((o) => (o.id === primary.id ? { ...o, steps: [updated], updatedAt: new Date().toISOString() } : o)),
-    }))
-    if (!res.ok) {
-      // Rollback is implicit: nothing was written.
-      toastLater()
-    }
+  const chipFor = (id: StepId) => {
+    if (done.has(id)) return <StatusChip tone="ok">{t('chip.done')}</StatusChip>
+    if (id === plan.nextStep) return <StatusChip tone="soon">{t('chip.next')}</StatusChip>
+    return <StatusChip tone="neutral">{t('chip.todo')}</StatusChip>
   }
 
-  const toast = useToast()
-  function toastLater() {
-    toast.show({ message: tc('retry'), error: true })
-  }
+  const calendar = () => downloadIcs(buildEventsIcs([
+    { date: d.start, title: `Payung · ${t('rail.start')}`, key: 'j-start' },
+    { date: d.target, title: `Payung · ${t('rail.target')}`, key: 'j-target' },
+    { date: d.lastDay, title: `Payung · ${t('rail.lastDay')}`, key: 'j-last' },
+    { date: d.expiry, title: `Payung · ${t('rail.expiry')}`, key: 'j-expiry' },
+  ], t('calendarNote')), 'payung-journey.ics')
 
   return (
-    <div className="content">
-      <h1 className="t-h1" style={{ marginBottom: 16 }}>{t('title')}</h1>
-
-      {/* Today card — one step, one owner, no noise. */}
-      <div className="card" style={{ padding: 16, marginBottom: 16 }}>
-        <p className="t-kicker">{t('today', { date: longDate(today, locale) })}</p>
-        {currentKey && currentIndex < 2 ? (
-          <>
-            <h2 className="t-h3" style={{ display: 'flex', alignItems: 'center', gap: 8, margin: '12px 0 8px' }}>
-              <OwnerChip owner={OWNERS[currentKey]} />
-              {t(`step.${currentKey}`)}
-            </h2>
-            <p className="t-body txt-secondary" style={{ marginBottom: 12 }}>
-              {result.applyBy
-                ? t('nextApplyBy', { date: longDate(result.applyBy, locale), days: Math.max(0, daysToApplyBy) })
-                : t('safeToWaitBody')}
-            </p>
-            <button className="btn btn-secondary" onClick={() => setStepSheet(currentKey)}>{t('markDone')}</button>
-          </>
-        ) : (
-          <>
-            <h2 className="t-h3" style={{ display: 'flex', alignItems: 'center', gap: 8, margin: '12px 0 8px' }}>
-              <Check size={20} strokeWidth={1.5} aria-hidden="true" style={{ color: 'var(--ok-fg)' }} />
-              {t('safeToWait')}
-            </h2>
-            <p className="t-body txt-secondary">{t('safeToWaitBody')}</p>
-          </>
-        )}
-      </div>
-
-      <div className="segmented" role="tablist" style={{ marginBottom: 16 }}>
-        <button role="tab" aria-selected={tab === 'roadmap'} onClick={() => setTab('roadmap')}>{t('roadmapTab')}</button>
-        <button role="tab" aria-selected={tab === 'dates'} onClick={() => setTab('dates')}>{t('datesTab')}</button>
-      </div>
-
-      {tab === 'roadmap' ? (
-        <div className="card" style={{ padding: 0 }}>
-          {steps.map((step, i) => {
-            const current = step.key === currentKey
-            return (
-              <button
-                key={step.key}
-                className={`step-row${current ? ' step-current' : ''}`}
-                style={{ width: '100%', background: 'transparent', border: 'none', textAlign: 'start', cursor: 'pointer', fontFamily: 'inherit', color: 'inherit' }}
-                onClick={() => setStepSheet(step.key)}
-                aria-current={current ? 'step' : undefined}
-              >
-                <span style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 28 }}>
-                  {step.status === 'done' ? (
-                    <Check size={20} strokeWidth={1.5} aria-hidden="true" style={{ color: 'var(--ok-fg)' }} />
-                  ) : (
-                    <OwnerChip owner={OWNERS[step.key]} outlined={step.key !== currentKey} />
-                  )}
-                </span>
-                <span style={{ flex: 1 }}>
-                  <span className={`t-body${step.status === 'done' ? ' step-done-title' : ''}`} style={{ display: 'block', fontWeight: current ? 500 : 400 }}>
-                    {t(`step.${step.key}`)}
-                  </span>
-                  {current && result.applyBy && i === currentIndex && (
-                    <span className="t-caption txt-muted" style={{ display: 'block', marginTop: 2 }}>
-                      {t('deadline', { date: longDate(result.applyBy, locale) })}
-                    </span>
-                  )}
-                  {step.status === 'todo' && result.applyBy && i < currentIndex && (
-                    <span className="t-caption" style={{ display: 'block', marginTop: 2, color: 'var(--warn-fg)' }}>
-                      {t('dwellWarning')}
-                    </span>
-                  )}
-                </span>
-              </button>
-            )
-          })}
-
-          {/* EMGS progress stepper */}
-          {steps[3]?.status !== 'done' && (
-            <EmgsStep primaryId={primary.id} />
-          )}
+    <div className={styles.page}>
+      <header className={styles.head}>
+        <div className={styles.headText}>
+          <span className={styles.kicker}>{t('kicker')}</span>
+          <h1 className={styles.title}>{t('title')}</h1>
+          <p className={styles.lead}>{t('summary', { expiry: day(d.expiry, true), done: plan.doneCount, total: STEPS.length })}</p>
         </div>
-      ) : (
-        <DatesTab />
-      )}
+        <div className={styles.actions}>
+          <button type="button" className={styles.btn} onClick={calendar}><CalendarPlus size={16} aria-hidden="true" />{t('calendar')}</button>
+          <Link href="/plan/ready" className={styles.btnPrimary}>{t('ready')}<ArrowRight size={16} aria-hidden="true" className={styles.flip} /></Link>
+        </div>
+      </header>
 
-      <StepSheet stepKey={stepSheet} onClose={() => setStepSheet(null)} onToggle={toggleStep} steps={steps} />
-    </div>
-  )
-}
+      <section className={styles.card} aria-label={t('rail.label')}>
+        <DateRail todayAt={g.progress} todayLabel={t('rail.today', { date: day(today) })} points={[
+          { label: t('rail.start'), date: day(d.start), tone: 'jade', at: g.startAt },
+          { label: t('rail.target'), date: day(d.target), tone: 'sun', at: g.sunAt },
+          { label: t('rail.lastDay'), date: day(d.lastDay), tone: 'ember', at: g.emberAt },
+          { label: t('rail.expiry'), date: day(d.expiry), tone: 'ink', at: 1 },
+        ]} />
+        <p className={styles.source}>{t('costLine')}</p>
+      </section>
 
-function EmgsStep({ primaryId }: { primaryId: string }) {
-  const t = useTranslations('plan')
-  const store = useStore()
-  const toast = useToast()
-  const ob = store.obligations.find((o) => o.id === primaryId)
-  const pct = ob?.journey?.emgsPercent ?? 0
+      <div className={js.layout}>
+        <div className={js.steps}>
+          {PHASES.map((phase) => (
+            <section key={phase} aria-labelledby={`ph-${phase}`} className={js.phase}>
+              <h2 id={`ph-${phase}`} className={js.phaseTitle}>{t(`phase.${phase}`)}</h2>
+              <ol className={js.list}>
+                {STEPS.filter((s) => s.phase === phase).map((s) => {
+                  const n = STEPS.indexOf(s) + 1
+                  const sd = plan.dueDate(s)
+                  return (
+                    <li key={s.id}>
+                      <button type="button" className={js.step} aria-current={s.id === current ? 'step' : undefined} onClick={() => setSelected(s.id)}>
+                        <span className={`${js.num} ${done.has(s.id) ? js.numDone : ''}`} aria-hidden="true">{done.has(s.id) ? <Check size={14} strokeWidth={2.5} /> : String(n).padStart(2, '0')}</span>
+                        <span className={styles.rowText}>
+                          <span className={`${styles.rowTitle} ${done.has(s.id) ? styles.done : ''}`}>{t(`steps.${s.id}.title`)}</span>
+                          <span className={styles.rowMeta}>{sd ? t('when.by', { date: day(sd) }) : t('when.after')}</span>
+                        </span>
+                        {chipFor(s.id)}
+                      </button>
+                    </li>
+                  )
+                })}
+              </ol>
+            </section>
+          ))}
+          <p className={styles.warn}>{t('conflict')}</p>
+        </div>
 
-  const setPct = (v: number) => {
-    const clamped = Math.max(0, Math.min(100, v))
-    updateStore((s) => ({
-      ...s,
-      obligations: s.obligations.map((o) => (o.id === primaryId ? { ...o, journey: { ...o.journey, emgsPercent: clamped } } : o)),
-    }))
-    if (clamped === 50 || clamped === 90) toast.show({ message: t('handinWidget', { reached1: t('handinReached'), reached2: t('handinNotReached') }) })
-  }
-
-  const reached50 = pct >= 50
-  const reached90 = pct >= 90
-
-  return (
-    <div className="step-row" style={{ display: 'block' }}>
-      <p className="t-body" style={{ fontWeight: 500, marginBottom: 8 }}>{t('emgsProgress')}</p>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-        <button className="btn btn-ghost" style={{ width: 44, padding: 0 }} aria-label="−" onClick={() => setPct(pct - 10)}>
-          <Minus size={18} strokeWidth={1.5} aria-hidden="true" />
-        </button>
-        <span className="t-mono" style={{ fontSize: 18, minWidth: 56, textAlign: 'center' }}>{pct}%</span>
-        <button className="btn btn-ghost" style={{ width: 44, padding: 0 }} aria-label="+" onClick={() => setPct(pct + 10)}>
-          <Plus size={18} strokeWidth={1.5} aria-hidden="true" />
-        </button>
-      </div>
-      {/* Dual-threshold widget — never a single verdict. */}
-      <p className="t-small txt-secondary" style={{ marginTop: 8 }}>
-        {t('handinWidget', {
-          reached1: `${reached50 ? '50% ✓' : '50% ✗'}`,
-          reached2: `${reached90 ? '90% ✓' : '90% ✗'}`,
-        })}
-      </p>
-    </div>
-  )
-}
-
-function DatesTab() {
-  const t = useTranslations('plan')
-  const tl = useTranslations('check')
-  const locale = useLocale()
-  const today = useToday()
-  const { data: ruleSet } = useRuleSet()
-  const store = useStore()
-
-  return (
-    <div>
-      {store.obligations.length >= 18 && (
-        <p className="t-caption txt-muted" style={{ marginBottom: 8 }}>{t('capNotice')}</p>
-      )}
-      {store.obligations.map((ob) => {
-        const result = ruleSet ? checkObligation({ type: ob.type, expiry: ob.expiry, today }, ruleSet) : null
-        return (
-          <div key={ob.id} className="card" style={{ padding: 16, marginBottom: 8 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
-              <span className="t-h3">{tl(`obligation.${ob.type}`)}</span>
-              <bdi dir="ltr" className="t-mono">{ob.expiry}</bdi>
-            </div>
-            {result && (
-              <p className="t-small txt-secondary" style={{ marginTop: 4 }}>
-                {result.applyBy ? `${t('deadline', { date: longDate(result.applyBy, locale) })}` : tl('pastDate')}
-              </p>
-            )}
-          </div>
-        )
-      })}
-      <Link href='/check' className='btn btn-secondary btn-full'>{t('addDate')}</Link>
-    </div>
-  )
-}
-
-function StepSheet({ stepKey, onClose, onToggle, steps }: {
-  stepKey: string | null
-  onClose: () => void
-  onToggle: (key: string) => void
-  steps: JourneyStep[]
-}) {
-  const t = useTranslations('plan')
-  const step = steps.find((s) => s.key === stepKey)
-  return (
-    <Sheet open={!!stepKey} onClose={onClose} title={stepKey ? t(`step.${stepKey}`) : ''}>
-      {step && (
-        <>
-          <p className="t-body txt-secondary" style={{ marginBottom: 16 }}>
-            <OwnerChip owner={OWNERS[step.key]} />{' '}
-            {t(`owner.${OWNERS[step.key]}`)} — {t('ownerExplainer', { owner: OWNERS[step.key] })}
-          </p>
-          <div style={{ display: 'flex', gap: 8 }}>
-            <button className="btn btn-primary" onClick={() => { onToggle(step.key); onClose() }}>
-              {step.status === 'done' ? t('undoStep') : t('markDoneStep')}
+        <aside className={`${styles.card} ${js.detail}`} aria-labelledby="step-title" aria-live="polite">
+          <div className={styles.cardHead}>{chipFor(step.id)}<span className={styles.rowMeta}>{t('stepOf', { n: STEPS.indexOf(step) + 1, total: STEPS.length })}</span></div>
+          <h2 id="step-title" className={js.detailTitle}>{t(`steps.${step.id}.title`)}</h2>
+          <p className={styles.lead}>{t(`steps.${step.id}.why`)}</p>
+          <dl className={js.facts}>
+            <div><dt>{t('detail.when')}</dt><dd>{due ? (step.dueBy === 'target' ? t('when.target', { date: day(due), last: day(d.lastDay) }) : t('when.by', { date: day(due) })) : t('when.after')}</dd></div>
+            <div><dt>{t('detail.who')}</dt><dd>{t(`steps.${step.id}.who`)}</dd></div>
+            <div><dt>{t('detail.cost')}</dt><dd>{t(`steps.${step.id}.cost`)}</dd></div>
+          </dl>
+          <h3 className={js.todoTitle}>{t('detail.todo')}</h3>
+          <ul className={js.todo}>{todo.map((x) => <li key={x}>{x}</li>)}</ul>
+          <div className={styles.actions}>
+            <button type="button" className={done.has(step.id) ? styles.btn : styles.btnPrimary} onClick={() => setRenewalStep(step.id, !done.has(step.id))}>
+              <Check size={16} aria-hidden="true" />{done.has(step.id) ? t('detail.undo') : t('detail.mark')}
+            </button>
+            {step.id === 'letters' && <a href={SOURCES.letterForm} target="_blank" rel="noopener noreferrer" className={styles.btn}>{t('detail.letters')}<ExternalLink size={14} aria-hidden="true" /></a>}
+            {step.id === 'pay_fee' && <a href={SOURCES.payhub} target="_blank" rel="noopener noreferrer" className={styles.btn}>payhub.utm.my<ExternalLink size={14} aria-hidden="true" /></a>}
+            {step.id === 'myutm_docs' && <a href={SOURCES.myutm} target="_blank" rel="noopener noreferrer" className={styles.btn}>MyUTM<ExternalLink size={14} aria-hidden="true" /></a>}
+            {step.where && MAPS[step.where] && <a href={MAPS[step.where]} target="_blank" rel="noopener noreferrer" className={styles.btn}><MapPin size={16} aria-hidden="true" />{t('detail.directions')}</a>}
+            {step.id === 'submit' && <Link href="/appointments" className={styles.btn}>{t('detail.book')}</Link>}
+            <button type="button" className={styles.btn} onClick={() => openNhr(null, t('detail.askPrompt', { step: t(`steps.${step.id}.title`) }))}>
+              <MessageCircle size={16} aria-hidden="true" />{t('detail.ask')}
             </button>
           </div>
-        </>
-      )}
-    </Sheet>
+          <p className={styles.source}>{t('detail.source')} <a href={step.source} target="_blank" rel="noopener noreferrer">{new URL(step.source).hostname}</a></p>
+        </aside>
+      </div>
+    </div>
   )
 }

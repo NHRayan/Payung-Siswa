@@ -6,6 +6,7 @@
 import { createHmac, timingSafeEqual, createHash } from 'node:crypto'
 import type { Sql } from './sql'
 import { env } from './env'
+import { renderRoadmapSummary } from './templates/roadmapSummary'
 
 const UNSUBSCRIBE_TTL_MS = 30 * 24 * 3_600_000
 
@@ -34,6 +35,8 @@ export function verifyUnsubscribe(userId: string, scope: string, token: string, 
 // Subjects never contain dates or amounts (A12 rule from the spec).
 
 export type EmailTemplate = 'problem_received' | 'problem_replied' | 'reminder_apply_by' | 'reminder_expiry' | 'reminder_window' | 'owner_digest'
+/** Templates rendered from their outbox payload rather than the fixed strings below. */
+export type PayloadTemplate = 'roadmap_summary'
 
 interface TemplateText { subject: string; text: string; html: string }
 
@@ -125,7 +128,7 @@ interface OutboxRow {
   locale: string
   priority: number
   attempts: number
-  payload?: { body?: string } | null
+  payload?: { body?: string; expiry?: string; name?: string } | null
 }
 
 export interface SendResult {
@@ -152,6 +155,8 @@ export async function sendViaBrevo(to: string, subject: string, text: string, ht
 }
 
 export interface SendAllOptions {
+  /** Send only these outbox rows, for example the one a user just asked for. */
+  onlyIds?: string[]
   fetchImpl?: typeof sendViaBrevo
   nowMs?: number
 }
@@ -159,12 +164,18 @@ export interface SendAllOptions {
 export async function sendOutbox(db: Sql, budget: number, opts: SendAllOptions = {}): Promise<SendResult[]> {
   const send = opts.fetchImpl ?? sendViaBrevo
   const now = new Date(opts.nowMs ?? Date.now())
-  const rows = await db<OutboxRow[]>`
-    select id, user_id, to_email, template, locale, priority, attempts, payload
-    from public.email_outbox
-    where status = 'queued' and attempts < 3 and next_attempt_at <= now()
-    order by priority, next_attempt_at
-    limit ${Math.max(1, budget)}`
+  const rows = opts.onlyIds?.length
+    ? await db<OutboxRow[]>`
+      select id, user_id, to_email, template, locale, priority, attempts, payload
+      from public.email_outbox
+      where status = 'queued' and attempts < 3 and next_attempt_at <= now() and id in ${db(opts.onlyIds)}
+      order by priority, next_attempt_at`
+    : await db<OutboxRow[]>`
+      select id, user_id, to_email, template, locale, priority, attempts, payload
+      from public.email_outbox
+      where status = 'queued' and attempts < 3 and next_attempt_at <= now()
+      order by priority, next_attempt_at
+      limit ${Math.max(1, budget)}`
   const results: SendResult[] = []
   for (const row of rows) {
     const emailHash = sha256Hex(row.to_email)
@@ -181,10 +192,12 @@ export async function sendOutbox(db: Sql, budget: number, opts: SendAllOptions =
       continue
     }
     try {
-      const t = renderTemplate(row.template as EmailTemplate, row.locale)
       // The unsubscribe link is per user; the signed token is only good for this scope and 30 days.
       const unsubToken = row.user_id ? signUnsubscribe(row.user_id, 'email_reminders', now.getTime()) : null
       const unsubUrl = row.user_id ? `${env().SITE_URL}/api/v1/me/unsubscribe?u=${row.user_id}&t=${unsubToken}` : null
+      const t = row.template === 'roadmap_summary' && row.payload?.expiry
+        ? renderRoadmapSummary({ expiry: row.payload.expiry, name: row.payload.name ?? null, locale: row.locale, siteUrl: env().SITE_URL, unsubscribeUrl: unsubUrl })
+        : renderTemplate(row.template as EmailTemplate, row.locale)
       // The owner digest carries its alert lines in the outbox payload.
       const body = row.payload?.body ?? ''
       let text = t.text.replace(/\{unsubscribe\}/g, unsubUrl ?? '')
