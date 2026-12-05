@@ -7,6 +7,14 @@ import { ruleset, offices, tasks, kit, faq, config, knowledgePack } from './seed
 import { buildSearchIndex } from '@payung/engine/search'
 
 export const handlers = [
+  // Local preview of the account flow: any address, code 123456.
+  http.post('/api/v1/me/sign-in', () => HttpResponse.json({ ok: true })),
+  http.post('/api/v1/me/verify', async ({ request }) => {
+    const body = (await request.json()) as { code?: string }
+    return body.code === '123456' ? HttpResponse.json({ ok: true }) : HttpResponse.json({ error: { code: 'invalid_code' } }, { status: 400 })
+  }),
+  http.post('/api/v1/me/roadmap-summary', () => HttpResponse.json({ ok: true, queued: true }, { status: 202 })),
+  http.post('/api/v1/consents', () => HttpResponse.json({ ok: true })),
   http.get('/api/v1/config', () => HttpResponse.json(config)),
 
   http.get('/api/v1/rules/current', () => HttpResponse.json(ruleset)),

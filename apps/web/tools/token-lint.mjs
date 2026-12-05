@@ -22,7 +22,10 @@ const ALLOWED_FILES = new Set([
   'src/app/globals.css', // tokens live here
   'public/manifest.webmanifest', // PWA colours are platform-facing, mirror the tokens
 ])
-const ALLOWED_PATTERN = [/^src\/lib\/qr\.ts$/] // QR needs literal ink/canvas colours for rasterization
+const ALLOWED_PATTERN = [
+  /^src\/lib\/qr\.ts$/, // QR needs literal ink/canvas colours for rasterization
+  /^src\/lib\/server\/templates\//, // email clients ignore stylesheets, so templates carry literal token colours
+]
 const ALLOWED_LINES = [
   /box-shadow: 0 1px 2px rgba\(11, 22, 38, 0.06\)/, // the single allowed card shadow
   /rgba\(11, 22, 38,/, // ink-derived overlays from the design system

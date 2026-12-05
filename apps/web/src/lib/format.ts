@@ -34,3 +34,18 @@ export function obligationDays(dateStr: string, today: string): number {
 
 export type { Locale }
 
+
+/** "Mon 14 Dec", or "Sun 14 Mar 2027" with the year. Dates are calendar days, rendered in UTC so they never shift. */
+export function dayLabel(dateStr: string, locale: string, opts: { year?: boolean } = {}): string {
+  const [y, m, d] = dateStr.split('-').map(Number)
+  return new Intl.DateTimeFormat(intlLocale(locale), {
+    weekday: 'short', day: 'numeric', month: 'short', ...(opts.year ? { year: 'numeric' } : {}), timeZone: 'UTC',
+  }).format(new Date(Date.UTC(y, m - 1, d))).replace(/,/g, '')
+}
+
+/** "Saturday, 5 December" */
+export function longDayLabel(dateStr: string, locale: string): string {
+  const [y, m, d] = dateStr.split('-').map(Number)
+  return new Intl.DateTimeFormat(intlLocale(locale), { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })
+    .format(new Date(Date.UTC(y, m - 1, d)))
+}

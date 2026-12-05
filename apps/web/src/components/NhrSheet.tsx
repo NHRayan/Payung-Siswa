@@ -20,7 +20,8 @@ export interface NhrContext {
 }
 
 interface NhrApi {
-  open: (context: NhrContext | null) => void
+  /** Opens the assistant; a question, if given, is placed in the input for the student to send. */
+  open: (context: NhrContext | null, question?: string) => void
 }
 
 const NhrContextCtx = createContext<NhrApi>({ open: () => {} })
@@ -72,8 +73,9 @@ export function NhrProvider({ children }: { children: ReactNode }) {
     } catch { /* history is best-effort */ }
   }, [])
 
-  const openSheet = useCallback((context: NhrContext | null) => {
+  const openSheet = useCallback((context: NhrContext | null, question?: string) => {
     setCtx(context)
+    if (question) setInput(question)
     setOpen(true)
   }, [])
 

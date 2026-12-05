@@ -31,6 +31,8 @@ function cspFor(dev: boolean): string {
     "img-src 'self' blob: data:",
     "font-src 'self'",
     "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.ingest.sentry.io",
+    // The on-device scanner runs in a same-origin worker (public/ocr), never a third-party host.
+    "worker-src 'self'",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
@@ -52,7 +54,7 @@ function security(request: NextRequest) {
 export const config = {
   matcher: [{
     // Root-level PWA assets (sw.js, manifest, icons) must never be locale-prefixed.
-    source: '/((?!_next/static|_next/image|favicon.ico|sw.js|manifest.webmanifest|icons/).*)',
+    source: '/((?!_next/static|_next/image|favicon.ico|sw.js|manifest.webmanifest|icons/|ocr/).*)',
     missing: [{ type: 'header', key: 'next-router-prefetch' }, { type: 'header', key: 'purpose', value: 'prefetch' }],
   }],
 }

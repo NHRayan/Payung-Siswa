@@ -72,3 +72,25 @@ export function downloadIcs(content: string, filename: string) {
   a.click()
   URL.revokeObjectURL(url)
 }
+
+const icsText = (s: string) => s.replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\n/g, '\\n')
+
+/** Several all-day events in one file, each with a reminder the day before. */
+export function buildEventsIcs(events: { date: string; title: string; key: string }[], description: string): string {
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Payung Siswa//EN', 'CALSCALE:GREGORIAN']
+  for (const e of events) {
+    lines.push(
+      'BEGIN:VEVENT',
+      `UID:${stableUid(e.key, e.date)}`,
+      `DTSTAMP:${nextDay(e.date, -400)}T000000Z`,
+      `DTSTART;VALUE=DATE:${e.date.replace(/-/g, '')}`,
+      `DTEND;VALUE=DATE:${nextDay(e.date, 1)}`,
+      `SUMMARY:${icsText(e.title)}`,
+      `DESCRIPTION:${icsText(description)}`,
+      'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', `DESCRIPTION:${icsText(e.title)}`, 'END:VALARM',
+      'END:VEVENT',
+    )
+  }
+  lines.push('END:VCALENDAR')
+  return lines.join('\r\n')
+}

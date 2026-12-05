@@ -1,2 +1,2 @@
 // Author: Nahid Hasan Rayan (NHR)
-export const CONTRACT_VERSION = '2.7.0'
+export const CONTRACT_VERSION = '2.8.0'

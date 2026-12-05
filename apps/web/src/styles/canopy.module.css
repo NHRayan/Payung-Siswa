@@ -1,0 +1,71 @@
+/* Author: Nahid Hasan Rayan (NHR) */
+.mark { flex: none; display: block; }
+
+.wordmark { display: inline-flex; align-items: center; gap: 10px; color: var(--txt-primary); }
+.wordmark.onNight { color: var(--on-night); }
+.wordmarkText { display: flex; flex-direction: column; line-height: 1.15; }
+.wordmarkName { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.wordmarkSub { font-size: 12px; color: var(--txt-muted); }
+.onNight .wordmarkSub { color: var(--on-night-soft); }
+
+/* Rain and canopy */
+.rain { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.rainSheet { animation: rain-drift 3.2s linear infinite; }
+@keyframes rain-drift {
+  from { transform: translate(0, 0); }
+  to { transform: translate(-8.65px, 26.63px); }
+}
+[dir='rtl'] .rain { transform: scaleX(-1); }
+@media (prefers-reduced-motion: reduce) { .rainSheet { animation: none; } }
+
+/* Gauge */
+.gauge { position: relative; flex: none; }
+.gauge_sm { width: 150px; height: 93px; }
+.gauge_md { width: 200px; height: 124px; }
+.gauge_lg { width: 260px; height: 161px; }
+.gaugeSvg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+[dir='rtl'] .gaugeSvg { transform: scaleX(-1); }
+.gaugeFill { stroke-dasharray: 1; stroke-dashoffset: 0; animation: gauge-fill 600ms cubic-bezier(0.2, 0, 0, 1) both; }
+@keyframes gauge-fill { from { stroke-dashoffset: 1; } }
+.tickSun { stroke: var(--sun); }
+.tickEmber { stroke: var(--ember-soft); }
+.gaugeReadout {
+  position: absolute; inset-inline: 0; bottom: 0;
+  display: flex; flex-direction: column; align-items: center;
+}
+.gaugeValue {
+  font-family: var(--font-display); font-weight: 400; line-height: 1;
+  color: var(--on-night); font-variant-numeric: tabular-nums;
+}
+.gauge_sm .gaugeValue { font-size: 40px; }
+.gauge_md .gaugeValue { font-size: 52px; }
+.gauge_lg .gaugeValue { font-size: 68px; }
+.gaugeUnit { font-size: 12px; color: var(--on-night-soft); margin-top: 2px; white-space: nowrap; }
+.gauge_lg .gaugeUnit { font-size: 13px; }
+
+/* Status chip: colour plus a word, never colour alone. */
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; line-height: 16px; font-weight: 600;
+  border-radius: 999px; padding: 3px 10px; white-space: nowrap;
+}
+.chip::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentcolor; }
+.chip_ok { background: var(--ok-bg); color: var(--ok-fg); }
+.chip_soon { background: var(--warn-bg); color: var(--warn-fg); }
+.chip_late { background: var(--bad-bg); color: var(--bad-fg); }
+.chip_neutral { background: var(--bg-sunken); color: var(--txt-secondary); }
+.chip_info { background: var(--mist); color: var(--canopy); }
+
+/* Date rail */
+.rail { display: flex; flex-direction: column; gap: 14px; }
+.railSvg { width: 100%; display: block; overflow: visible; }
+[dir='rtl'] .railSvg { transform: scaleX(-1); }
+.railLabels { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 12px; }
+.railLabels li { display: grid; grid-template-columns: 10px 1fr; column-gap: 8px; align-items: baseline; }
+.railDot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.railDate { font-family: var(--font-display); font-size: 22px; line-height: 1.1; }
+.railLabel { grid-column: 2; font-size: 13px; color: var(--txt-muted); }
+.dot_jade { fill: var(--jade); background: var(--jade); }
+.dot_sun { fill: var(--sun); background: var(--sun); }
+.dot_ember { fill: var(--ember); background: var(--ember); }
+.dot_ink { fill: var(--txt-primary); background: var(--txt-primary); }

@@ -3,11 +3,11 @@
 
 import { useEffect, type ReactNode } from 'react'
 import { usePathname } from '@/i18n/navigation'
-import { AppHeader } from '@/components/AppHeader'
-import { Sidebar, TabBar } from '@/components/TabBar'
+import { AppShell } from '@/components/shell/AppShell'
 import { Providers } from '@/components/Providers'
 import { ConsentSheet } from '@/components/ConsentSheet'
 import { PwaRuntime } from '@/components/pwa'
+import { PRIVACY_VERSION } from '@/lib/repo'
 import styles from '@/styles/locale-chrome.module.css'
 
 type LocaleChromeProps = {
@@ -17,10 +17,13 @@ type LocaleChromeProps = {
   skipLabel: string
 }
 
-/** Keeps the public homepage independent from student-app runtime providers. */
+/** Full-screen steps: account creation, onboarding and the scanner carry their own layout. */
+const FOCUS_ROUTES = [/^\/sign-in$/, /^\/me\/sign-in$/, /^\/welcome\/about$/, /^\/documents\/scan$/]
+
 export function LocaleChrome({ children, locale, staging, skipLabel }: LocaleChromeProps) {
   const pathname = usePathname()
   const isMarketingLanding = pathname === '/'
+  const isFocus = FOCUS_ROUTES.some((r) => r.test(pathname))
 
   useEffect(() => {
     // The root layout owns the document element; apply the validated route locale after hydration.
@@ -39,23 +42,28 @@ export function LocaleChrome({ children, locale, staging, skipLabel }: LocaleChr
     )
   }
 
-  // App providers, local-store subscriptions, consent UI and PWA runtime are
-  // intentionally mounted only on student-workspace routes, not on marketing.
+  if (isFocus) {
+    return (
+      <Providers>
+        <>
+          <a href="#main" className="skip-link">{skipLabel}</a>
+          <main id="main" className={styles.focusMain} tabIndex={-1}>
+            {children}
+          </main>
+        </>
+      </Providers>
+    )
+  }
+
+  // App providers, local-store subscriptions, consent UI and PWA runtime mount only in the workspace.
   return (
     <Providers>
       <>
         <a href="#main" className="skip-link">{skipLabel}</a>
-        <div className="app-shell">
-          <Sidebar />
-          <div>
-            <AppHeader locale={locale} staging={staging} />
-            <main id="main" className="main" tabIndex={-1}>
-              {children}
-            </main>
-          </div>
-        </div>
-        <TabBar />
-        <ConsentSheet privacyVersion="2026-12-01" remindersEnabled={false} />
+        <AppShell locale={locale} staging={staging}>
+          {children}
+        </AppShell>
+        <ConsentSheet privacyVersion={PRIVACY_VERSION} remindersEnabled={false} />
         <PwaRuntime />
       </>
     </Providers>

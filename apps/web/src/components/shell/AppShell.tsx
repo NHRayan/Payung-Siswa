@@ -1,0 +1,148 @@
+// Author: Nahid Hasan Rayan (NHR)
+'use client'
+// Student workspace shell: Night sidebar on desktop, a light top bar, and five bottom tabs on phones.
+import { useState, type ReactNode } from 'react'
+import { useTranslations } from 'next-intl'
+import {
+  Home, Route, Inbox, FileText, Building2, MessageCircle, Plus, Globe, Menu, Search, WifiOff,
+} from 'lucide-react'
+import { Link, usePathname } from '@/i18n/navigation'
+import { Sheet } from '@/components/Sheet'
+import { useOffline } from '@/components/Offline'
+import { useNhr } from '@/components/NhrSheet'
+import { PayungMark, Wordmark } from '@/components/canopy/Canopy'
+import { useStore } from '@/lib/useStore'
+import styles from '@/styles/shell.module.css'
+
+export const LOCALE_NAMES: Record<string, string> = { en: 'English', ms: 'Bahasa Melayu', 'zh-Hans': '中文', ar: 'العربية' }
+
+type Item = { href: string; key: string; Icon: typeof Home; match: (p: string) => boolean }
+
+const ITEMS: Item[] = [
+  { href: '/home', key: 'home', Icon: Home, match: (p) => p === '/home' },
+  { href: '/plan', key: 'journey', Icon: Route, match: (p) => p.startsWith('/plan') || p.startsWith('/roadmap') },
+  { href: '/appointments', key: 'requests', Icon: Inbox, match: (p) => p.startsWith('/appointments') },
+  { href: '/documents', key: 'documents', Icon: FileText, match: (p) => p.startsWith('/documents') },
+  { href: '/offices', key: 'offices', Icon: Building2, match: (p) => p.startsWith('/offices') },
+  { href: '/help', key: 'askNhr', Icon: MessageCircle, match: (p) => p.startsWith('/help') },
+]
+
+const TABS: Item[] = [
+  ITEMS[0]!,
+  ITEMS[1]!,
+  ITEMS[5]!,
+  ITEMS[2]!,
+  { href: '/me', key: 'more', Icon: Menu, match: (p) => p.startsWith('/me') || p.startsWith('/documents') || p.startsWith('/offices') },
+]
+
+function initials(name: string): string {
+  return name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join('') || 'P'
+}
+
+export function AppShell({ children, locale, staging }: { children: ReactNode; locale: string; staging: boolean }) {
+  const t = useTranslations('shell')
+  const pathname = usePathname()
+  const store = useStore()
+  const profile = store.profile
+  const [localeOpen, setLocaleOpen] = useState(false)
+  const { offline } = useOffline()
+  const { open: openNhr } = useNhr()
+
+  return (
+    <div className={styles.shell}>
+      <nav className={styles.sidebar} aria-label={t('primary')}>
+        <Link href="/home" className={styles.brand}>
+          <Wordmark onNight sub="UTM Kuala Lumpur" />
+        </Link>
+        <Link href="/appointments" className={styles.newRequest}>
+          <Plus size={18} strokeWidth={2} aria-hidden="true" />
+          {t('newRequest')}
+        </Link>
+        <ul className={styles.navList}>
+          {ITEMS.map(({ href, key, Icon, match }) => (
+            <li key={key}>
+              <Link href={href} className={styles.navItem} aria-current={match(pathname) ? 'page' : undefined}>
+                <Icon size={18} strokeWidth={1.75} aria-hidden="true" />
+                {t(`nav.${key}`)}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className={styles.sidebarFoot}>
+          <Link href="/me/settings" className={styles.profileRow}>
+            <span className={styles.avatar} aria-hidden="true">{initials(profile?.displayName ?? '')}</span>
+            <span className={styles.profileText}>
+              <span className={styles.profileName}>{profile?.displayName ?? t('yourProfile')}</span>
+              <span className={styles.profileMeta}>{profile ? `${profile.programme} · ${t(`stage.${profile.stage}`)}` : t('finishSetup')}</span>
+            </span>
+          </Link>
+        </div>
+      </nav>
+
+      <div className={styles.main}>
+        <header className={styles.topbar}>
+          <Link href="/home" className={styles.topBrand} aria-label="Payung Siswa">
+            <PayungMark size={32} />
+          </Link>
+          {staging && <span className="env-badge">{t('staging')}</span>}
+          {offline && (
+            <span className={styles.offline} role="status">
+              <WifiOff size={16} aria-hidden="true" />
+              {t('offline')}
+            </span>
+          )}
+          <span className={styles.spacer} />
+          <Link href="/help" className={styles.search}>
+            <Search size={16} strokeWidth={1.75} aria-hidden="true" />
+            <span>{t('search')}</span>
+          </Link>
+          <button type="button" className={styles.topButton} onClick={() => openNhr(null)}>
+            <MessageCircle size={18} strokeWidth={1.75} aria-hidden="true" />
+            <span className={styles.hideSm}>{t('nav.askNhr')}</span>
+          </button>
+          <button
+            type="button"
+            className={styles.topButton}
+            aria-haspopup="dialog"
+            aria-expanded={localeOpen}
+            onClick={() => setLocaleOpen(true)}
+          >
+            <Globe size={18} strokeWidth={1.75} aria-hidden="true" />
+            <span className={styles.hideSm}>{LOCALE_NAMES[locale]}</span>
+            <span className="sr-only">{t('language')}</span>
+          </button>
+        </header>
+
+        <main id="main" className={styles.content} tabIndex={-1}>
+          {children}
+        </main>
+      </div>
+
+      <nav className={styles.tabs} aria-label={t('primary')}>
+        {TABS.map(({ href, key, Icon, match }) => (
+          <Link key={key} href={href} className={styles.tab} aria-current={match(pathname) ? 'page' : undefined}>
+            <Icon size={21} strokeWidth={1.75} aria-hidden="true" />
+            <span>{t(`tabs.${key}`)}</span>
+          </Link>
+        ))}
+      </nav>
+
+      <Sheet open={localeOpen} onClose={() => setLocaleOpen(false)} title={t('language')}>
+        <div className={styles.localeList}>
+          {Object.entries(LOCALE_NAMES).map(([code, name]) => (
+            <a
+              key={code}
+              href={`/${code}${pathname}`}
+              className={styles.localeOption}
+              aria-current={code === locale ? 'true' : undefined}
+              lang={code}
+              dir={code === 'ar' ? 'rtl' : 'ltr'}
+            >
+              {name}
+            </a>
+          ))}
+        </div>
+      </Sheet>
+    </div>
+  )
+}
