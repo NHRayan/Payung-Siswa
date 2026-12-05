@@ -11,12 +11,12 @@ const redirectTo = (path: string): Response =>
 export const GET = route({ name: 'me.confirm', auth: 'none', rate: { scope: 'me.confirm', max: 20, windowSec: 600 } }, async ({ url }) => {
   const tokenHash = url.searchParams.get('token_hash')
   const type = url.searchParams.get('type')
-  if (!tokenHash || tokenHash.length > 256 || !isConfirmType(type)) return redirectTo('/me/sign-in?error=link')
+  if (!tokenHash || tokenHash.length > 256 || !isConfirmType(type)) return redirectTo('/sign-in?mode=signin&error=link')
   try {
     await confirmLink(tokenHash, type)
   } catch (e) {
-    if (e instanceof ApiError) return redirectTo('/me/sign-in?error=link')
+    if (e instanceof ApiError) return redirectTo('/sign-in?mode=signin&error=link')
     throw e
   }
-  return redirectTo(safeNextPath(url.searchParams.get('next')))
+  return redirectTo(safeNextPath(url.searchParams.get('next'), '/home'))
 })

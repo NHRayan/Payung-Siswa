@@ -16,18 +16,18 @@ export function Providers({ children }: { children: ReactNode }) {
         },
       }),
   )
-  const [ready, setReady] = useState(false)
-
   useEffect(() => {
-    // Mock-first: MSW intercepts the API when ?mock is present (no database needed).
-    enableMocks().finally(() => setReady(true))
-  }, [])
+    // Mock-first preview: MSW intercepts the API when ?mock is present (no database needed).
+    // Children render on the first pass so server and client markup match; any request that
+    // raced the worker is simply fetched again once the mocks are listening.
+    void enableMocks().then((on) => { if (on) void client.resetQueries() })
+  }, [client])
 
   return (
     <QueryClientProvider client={client}>
       <OfflineProvider>
         <ToastProvider>
-          <NhrProvider>{ready || typeof window === 'undefined' ? children : null}</NhrProvider>
+          <NhrProvider>{children}</NhrProvider>
         </ToastProvider>
       </OfflineProvider>
     </QueryClientProvider>

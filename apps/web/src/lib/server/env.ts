@@ -7,7 +7,8 @@ const Schema = z.object({
   SUPABASE_URL: z.string().url(),
   SUPABASE_ANON_KEY: z.string().min(1),
   SUPABASE_SERVICE_ROLE_KEY: z.string().min(1),
-  SITE_URL: z.string().url(),
+  // Trimmed: a pasted value with a trailing newline broke the email callback URL.
+  SITE_URL: z.string().trim().url(),
   ALLOWED_ORIGINS: z.string().default(''),
   CRON_SECRET: z.string().min(16),
   RATE_LIMIT_SALT: z.string().min(16),

@@ -13,6 +13,7 @@ import { docHealth, STEPS, SOURCES, type StepId } from '@/lib/renewal'
 import { setRenewalStep, snoozeNextStep } from '@/lib/repo'
 import { OFFICE_HOURS, openState, shortTime } from '@/lib/officeHours'
 import { dayLabel, longDayLabel } from '@/lib/format'
+import { useCases, useAppointments, kindOf, shownStatus, STATUS_TONE } from '@/lib/requests'
 import styles from '@/styles/workspace.module.css'
 
 const PROMPTS = ['p1', 'p2', 'p3'] as const
@@ -57,7 +58,7 @@ export function HomeScreen() {
         </div>
         <div className={styles.actions}>
           <Link href="/welcome/documents" className={styles.btn}><ScanLine size={16} strokeWidth={2} aria-hidden="true" />{t('addDocument')}</Link>
-          <Link href="/appointments" className={styles.btnPrimary}><Plus size={16} strokeWidth={2} aria-hidden="true" />{t('newRequest')}</Link>
+          <Link href="/requests/new" className={styles.btnPrimary}><Plus size={16} strokeWidth={2} aria-hidden="true" />{t('newRequest')}</Link>
         </div>
       </header>
 
@@ -125,14 +126,7 @@ export function HomeScreen() {
           <p className={styles.cardSub}>{t('ask.care')} <Link href="/offices" className={styles.linkBtn}>{t('ask.careLink')}</Link></p>
         </section>
 
-        <section className={styles.card} aria-labelledby="requests">
-          <div className={styles.cardHead}>
-            <h2 id="requests" className={styles.cardTitle}>{t('requests.title')}</h2>
-            <Link href="/appointments" className={styles.linkBtn}>{t('requests.all')}</Link>
-          </div>
-          <p className={styles.cardSub}>{t('requests.empty')}</p>
-          <Link href="/appointments" className={styles.btn}><Plus size={16} aria-hidden="true" />{t('requests.new')}</Link>
-        </section>
+        <RecentRequests />
 
         <OpenNow />
       </div>
@@ -230,7 +224,7 @@ function OpenNow() {
         <Link href="/offices" className={styles.linkBtn}>{t('open.all')}</Link>
       </div>
       <ul className={styles.rows}>
-        {OFFICE_HOURS.map((o) => {
+        {OFFICE_HOURS.filter((o) => o.home).map((o) => {
           const s = now === null ? null : openState(o, now)
           return (
             <li key={o.id} className={styles.row}>
@@ -250,6 +244,43 @@ function OpenNow() {
         })}
       </ul>
       <p className={styles.source}>{t('open.holidays')}</p>
+    </section>
+  )
+}
+
+function RecentRequests() {
+  const t = useTranslations('home2')
+  const tr = useTranslations('requests')
+  const cases = useCases()
+  const appts = useAppointments()
+  const items = (cases.data ?? []).slice(0, 3)
+  return (
+    <section className={styles.card} aria-labelledby="requests">
+      <div className={styles.cardHead}>
+        <h2 id="requests" className={styles.cardTitle}>{t('requests.title')}</h2>
+        <Link href="/requests" className={styles.linkBtn}>{t('requests.all')}</Link>
+      </div>
+      {items.length === 0 ? (
+        <p className={styles.cardSub}>{t('requests.empty')}</p>
+      ) : (
+        <ul className={styles.rows}>
+          {items.map((c) => {
+            const st = shownStatus(c.status, (appts.data ?? []).find((a) => a.ref === c.ref))
+            return (
+              <li key={c.id}>
+                <Link href={`/requests/${c.id}`} className={styles.row}>
+                  <span className={styles.rowText}>
+                    <span className={styles.rowTitle}>{c.subject}</span>
+                    <span className={styles.rowMeta}>{tr(`kind.${kindOf(c)}`)} · {tr(`expect.${st}`)}</span>
+                  </span>
+                  <StatusChip tone={STATUS_TONE[st]}>{tr(`status.${st}`)}</StatusChip>
+                </Link>
+              </li>
+            )
+          })}
+        </ul>
+      )}
+      <Link href="/requests/new" className={styles.btn}><Plus size={16} aria-hidden="true" />{t('requests.new')}</Link>
     </section>
   )
 }

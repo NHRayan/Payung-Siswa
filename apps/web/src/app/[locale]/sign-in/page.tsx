@@ -9,10 +9,10 @@ export default async function SignInPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>
-  searchParams: Promise<{ mode?: string }>
+  searchParams: Promise<{ mode?: string; error?: string }>
 }) {
   const { locale } = await params
-  const { mode } = await searchParams
+  const { mode, error } = await searchParams
   setRequestLocale(locale)
-  return <AccountScreen locale={locale} mode={mode === 'signin' ? 'signin' : 'create'} />
+  return <AccountScreen locale={locale} mode={mode === 'signin' ? 'signin' : 'create'} linkError={error === 'link'} />
 }

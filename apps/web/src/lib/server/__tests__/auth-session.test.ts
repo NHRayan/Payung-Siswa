@@ -170,17 +170,17 @@ describe('GET /api/v1/me/confirm', () => {
   })
   it('ignores an open-redirect next parameter', async () => {
     const res = await confirmGET(get('token_hash=abc123&type=email&next=//evil.example'))
-    expect(res.headers.get('location')).toBe('https://payung.example/me')
+    expect(res.headers.get('location')).toBe('https://payung.example/home')
   })
   it('sends failures back to sign-in without a session', async () => {
     state.verifyError = { message: 'expired' }
     const bad = await confirmGET(get('token_hash=abc123&type=email'))
-    expect(bad.headers.get('location')).toBe('https://payung.example/me/sign-in?error=link')
+    expect(bad.headers.get('location')).toBe('https://payung.example/sign-in?mode=signin&error=link')
     expect(state.jar.size).toBe(0)
     const wrongType = await confirmGET(get('token_hash=abc123&type=recovery'))
-    expect(wrongType.headers.get('location')).toBe('https://payung.example/me/sign-in?error=link')
+    expect(wrongType.headers.get('location')).toBe('https://payung.example/sign-in?mode=signin&error=link')
     const missing = await confirmGET(get('type=email'))
-    expect(missing.headers.get('location')).toBe('https://payung.example/me/sign-in?error=link')
+    expect(missing.headers.get('location')).toBe('https://payung.example/sign-in?mode=signin&error=link')
   })
 })
 

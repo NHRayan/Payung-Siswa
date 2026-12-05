@@ -10,7 +10,8 @@ import { setDemoClock } from '@/lib/useToday'
 import { Sheet } from '@/components/Sheet'
 import { useToast } from '@/components/Toast'
 import { useStore } from '@/lib/useStore'
-import { setCatOn } from '@/lib/repo'
+import { setCatOn, setProfile, PROGRAMME_CODES, STUDY_STAGES, type Profile } from '@/lib/repo'
+import { useRouter } from '@/i18n/navigation'
 import ws from '@/styles/workspace.module.css'
 
 const LOCALE_NAMES: Record<string, string> = { en: 'English', ms: 'Bahasa Melayu', 'zh-Hans': '中文', ar: 'العربية' }
@@ -44,7 +45,9 @@ export function SettingsScreen({ locale }: { locale: string }) {
         ))}
       </div>
 
+      <ProfileSettings />
       <CatSetting />
+      <AccountActions />
 
       {demoMode && (
         <>
@@ -140,5 +143,68 @@ function CatSetting() {
         <span className={ws.knob} aria-hidden="true" />
       </button>
     </div>
+  )
+}
+
+function ProfileSettings() {
+  const t = useTranslations('settings')
+  const tp = useTranslations('onboard.programmes')
+  const ts = useTranslations('onboard.about.stages')
+  const { profile } = useStore()
+  // The store is empty during server render, so the draft starts from the profile once it exists.
+  const [edit, setDraft] = useState<Profile | null>(null)
+  const [saved, setSaved] = useState(false)
+  const draft = edit ?? profile
+  if (!profile || !draft) return null
+  const valid = draft.displayName.trim().length > 0 && /^[A-Z0-9]{6,12}$/.test(draft.matricNo)
+  return (
+    <section className={ws.card} aria-labelledby="profile-h">
+      <h2 id="profile-h" className={ws.cardTitle}>{t('profile')}</h2>
+      <label className={ws.fieldLabel}>{t('name')}
+        <input className={ws.input} value={draft.displayName} maxLength={60} onChange={(e) => { setDraft({ ...draft, displayName: e.target.value }); setSaved(false) }} />
+      </label>
+      <label className={ws.fieldLabel}>{t('email')}
+        <input className={ws.input} value={profile.email ?? ''} readOnly aria-readonly="true" dir="ltr" />
+      </label>
+      <label className={ws.fieldLabel}>{t('matric')}
+        <input className={ws.input} value={draft.matricNo} maxLength={12} dir="ltr" onChange={(e) => { setDraft({ ...draft, matricNo: e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '') }); setSaved(false) }} />
+      </label>
+      <label className={ws.fieldLabel}>{t('programme')}
+        <select className={ws.input} value={draft.programme} onChange={(e) => { setDraft({ ...draft, programme: e.target.value as Profile['programme'] }); setSaved(false) }}>
+          {PROGRAMME_CODES.map((c) => <option key={c} value={c}>{c} · {tp(c)}</option>)}
+        </select>
+      </label>
+      <label className={ws.fieldLabel}>{t('stage')}
+        <select className={ws.input} value={draft.stage} onChange={(e) => { setDraft({ ...draft, stage: e.target.value as Profile['stage'] }); setSaved(false) }}>
+          {STUDY_STAGES.map((c) => <option key={c} value={c}>{ts(c)}</option>)}
+        </select>
+      </label>
+      <button type="button" className={ws.btnPrimary} disabled={!valid} onClick={() => { setProfile({ ...draft, displayName: draft.displayName.trim() }); setSaved(true) }}>
+        {saved ? t('saved') : t('save')}
+      </button>
+    </section>
+  )
+}
+
+function AccountActions() {
+  const t = useTranslations('settings')
+  const router = useRouter()
+  const [busy, setBusy] = useState(false)
+  const signOut = async () => {
+    setBusy(true)
+    try { await fetch('/api/v1/me/sign-out', { method: 'POST' }) } catch { /* offline: still leave */ }
+    router.replace('/')
+    router.refresh()
+  }
+  return (
+    <section className={ws.card} aria-labelledby="data-h">
+      <h2 id="data-h" className={ws.cardTitle}>{t('yourData')}</h2>
+      <div className={ws.actions}>
+        <a href="/api/v1/me/export" className={ws.btn} download>{t('download')}</a>
+        <Link href="/feedback" className={ws.btn}>{t('feedback')}</Link>
+        <Link href="/terms" className={ws.btn}>{t('terms')}</Link>
+        <button type="button" className={ws.btnPrimary} onClick={() => void signOut()} disabled={busy} aria-busy={busy}>{t('signOut')}</button>
+      </div>
+    </section>
   )
 }

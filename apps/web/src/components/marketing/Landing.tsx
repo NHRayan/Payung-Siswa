@@ -6,7 +6,6 @@ import { Link } from '@/i18n/navigation'
 import { ShaderAnimation } from '@/components/ui/shader-lines'
 import { RainCanopy, CanopyGauge, PayungMark, StatusChip, ARCS } from '@/components/canopy/Canopy'
 import { dayLabel } from '@/lib/format'
-import { WalkingCat } from '@/components/pets/WalkingCat'
 import styles from '@/styles/landing.module.css'
 
 const LOCALES: [string, string][] = [['en', 'English'], ['ms', 'Bahasa Melayu'], ['zh-Hans', '中文'], ['ar', 'العربية']]
@@ -214,7 +213,6 @@ export default async function Landing({ locale }: { locale: string }) {
           <Link href="/sign-in?mode=signin">{t('nav.signIn')}</Link>
         </nav>
       </footer>
-      <WalkingCat />
     </div>
   )
 }

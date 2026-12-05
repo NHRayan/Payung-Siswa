@@ -364,7 +364,20 @@
     "releaseSha": "Release",
     "copySha": "Copy",
     "cat": "Mochi the cat",
-    "catBody": "A small cat that walks along the edges of the screen. Click it for a heart."
+    "catBody": "A small cat that walks along the edges of the screen on every page. Turn it off here.",
+    "profile": "Profile",
+    "name": "Preferred name",
+    "email": "Email",
+    "matric": "Matric number",
+    "programme": "Programme",
+    "stage": "Study stage",
+    "save": "Save profile",
+    "saved": "Saved",
+    "yourData": "Your data",
+    "download": "Download my data",
+    "feedback": "Send feedback",
+    "terms": "Terms and privacy",
+    "signOut": "Sign out"
   },
   "offline": {
     "banner": "Offline — results from your phone",
@@ -398,7 +411,7 @@
     "alarm1": "1 day before"
   },
   "pwa": {
-    "updateReady": "A new version is ready — Reload",
+    "updateReady": "A new version of Payung is ready.",
     "reload": "Reload",
     "installHint": "Install Payung on this phone for offline use.",
     "dismiss": "Not now"
@@ -743,7 +756,8 @@
       "tooMany": "Too many tries. Wait a minute, then try again.",
       "retry": "Something went wrong. Please try again.",
       "offline": "You are offline. Connect to the internet and try again.",
-      "codeInvalid": "That code did not work. Check the newest email, or send a new code."
+      "codeInvalid": "That code did not work. Check the newest email, or send a new code.",
+      "link": "That sign-in link has expired or was already used. Enter your email for a new code."
     }
   },
   "shell": {
@@ -766,7 +780,9 @@
       "requests": "Requests",
       "documents": "Documents",
       "offices": "Offices",
-      "askNhr": "Ask NHR"
+      "askNhr": "Ask NHR",
+      "academic": "Academic",
+      "medical": "Medical"
     },
     "tabs": {
       "home": "Home",
@@ -774,7 +790,8 @@
       "askNhr": "Ask NHR",
       "requests": "Requests",
       "more": "More"
-    }
+    },
+    "feedback": "Send feedback"
   },
   "site": {
     "cta": "Create my plan",
@@ -1343,6 +1360,738 @@
       "lead": "Ask NHR what to do, or ask a person at UTM International.",
       "ask": "Ask NHR",
       "prompt": "I am missing a document for my student pass renewal. What should I do?"
+    }
+  },
+  "requests": {
+    "title": "Requests",
+    "lead": "Visits, questions and letters in one place. Every status is from the office itself.",
+    "new": "New request",
+    "filterLabel": "Show",
+    "filter": {
+      "all": "All",
+      "appointment": "Visits",
+      "question": "Questions",
+      "letter": "Letters"
+    },
+    "loading": "Loading your requests…",
+    "empty": "No requests yet. Book a visit, ask a question or request a letter, and follow it here.",
+    "emptyFilter": "Nothing here yet.",
+    "signIn": "Sign in",
+    "kind": {
+      "appointment": "Visit",
+      "question": "Question",
+      "letter": "Letter"
+    },
+    "status": {
+      "requested": "Requested",
+      "confirmed": "Confirmed",
+      "waiting": "Your reply needed",
+      "inProgress": "In progress",
+      "done": "Done",
+      "declined": "Declined",
+      "cancelled": "Cancelled"
+    },
+    "expect": {
+      "requested": "Usually answered within 1 working day",
+      "confirmed": "See you there",
+      "waiting": "The office asked you something",
+      "inProgress": "The office is working on it",
+      "done": "Closed",
+      "declined": "See the office reply",
+      "cancelled": "Cancelled"
+    },
+    "back": "All requests",
+    "messages": "Messages",
+    "noMessages": "No messages yet. The office replies here, and you get an email.",
+    "you": "You",
+    "office": "Office",
+    "replyLabel": "Your reply",
+    "replyPlaceholder": "Write to the office…",
+    "send": "Send",
+    "visit": "Your visit",
+    "timeToConfirm": "The office will confirm a time.",
+    "addCalendar": "Add to calendar",
+    "calendarNote": "Payung Siswa request. Bring your passport and student card.",
+    "cancel": "Cancel visit",
+    "cancelConfirm": "Cancel this visit request?",
+    "timeline": "Timeline",
+    "event": {
+      "opened": "Request sent",
+      "status": "Status changed to {status}"
+    },
+    "caseStatus": {
+      "open": "Requested",
+      "triage": "Being reviewed",
+      "awaiting_student": "Waiting for you",
+      "in_progress": "In progress",
+      "resolved": "Resolved",
+      "closed": "Closed"
+    },
+    "next": {
+      "appointment": {
+        "requested": "Requested is not booked yet. The office confirms or offers another time, usually within 1 working day.",
+        "confirmed": "Confirmed. Arrive a few minutes early and bring your passport.",
+        "waiting": "The office needs something from you. Reply below.",
+        "inProgress": "The office is working on it.",
+        "done": "This visit is closed.",
+        "declined": "The office could not take this time. Read their reply, then send a new request.",
+        "cancelled": "You cancelled this visit."
+      },
+      "question": {
+        "requested": "Sent. Replies usually come within 1 to 2 working days, here and by email.",
+        "confirmed": "Answered.",
+        "waiting": "The office asked you something. Reply below.",
+        "inProgress": "The office is looking into it.",
+        "done": "This question is closed. Ask again any time.",
+        "declined": "Closed by the office. See their reply.",
+        "cancelled": "Cancelled."
+      },
+      "letter": {
+        "requested": "The MJIIT Academic Office prepares letters in 3 working days. Collect them at the MJIIT Building, Level 2.",
+        "confirmed": "Ready.",
+        "waiting": "The office needs something from you. Reply below.",
+        "inProgress": "Being prepared. Usually ready in 3 working days.",
+        "done": "Collected or closed.",
+        "declined": "See the office reply.",
+        "cancelled": "Cancelled."
+      }
+    },
+    "errors": {
+      "signin": "Sign in again to see your requests.",
+      "offline": "You are offline. Connect and try again.",
+      "tooMany": "Too many requests in a short time. Try again in a while.",
+      "generic": "Something went wrong. Please try again."
+    }
+  },
+  "newRequest": {
+    "back": "Back",
+    "toRequests": "Requests",
+    "stepOf": "Step {n} of {total}",
+    "next": "Continue",
+    "loading": "Loading times…",
+    "titles": {
+      "what": "What do you need?",
+      "details": "Tell us a little more",
+      "time": "Pick a time",
+      "send": "Check and send"
+    },
+    "kinds": {
+      "visit": {
+        "title": "Visit UTM International",
+        "sub": "Student pass, passport collection, insurance, bank letters. 15 minutes, in person."
+      },
+      "society": {
+        "title": "Talk to an International Student Society representative",
+        "sub": "Settling in, accommodation, campus life. 20 minutes, online or on campus."
+      },
+      "question": {
+        "title": "Ask a question in writing",
+        "sub": "Get a reply in 1 to 2 working days."
+      },
+      "letter": {
+        "title": "Request a verification letter",
+        "sub": "Student status or attendance, from the MJIIT Academic Office."
+      }
+    },
+    "topicLabel": "Topic",
+    "topics": {
+      "visit": {
+        "renewal": "Student pass renewal",
+        "passportCollect": "Passport collection",
+        "insurance": "Insurance",
+        "bankLetter": "Bank account letter",
+        "otherVisa": "Other visa question"
+      },
+      "society": {
+        "settling": "Settling in",
+        "accommodation": "Accommodation",
+        "campusLife": "Campus life",
+        "other": "Something else"
+      },
+      "question": {
+        "visa": "Visa or student pass",
+        "academic": "Academic (MJIIT)",
+        "accommodation": "Accommodation",
+        "other": "Something else"
+      }
+    },
+    "langLabel": "Preferred language",
+    "langs": {
+      "any": "Any",
+      "en": "English",
+      "ms": "Bahasa Melayu",
+      "ar": "Arabic",
+      "zh": "Mandarin",
+      "bn": "Bengali",
+      "ur": "Urdu",
+      "id": "Indonesian"
+    },
+    "modeLabel": "How",
+    "modes": {
+      "online": "Online",
+      "campus": "On campus"
+    },
+    "messageLabel": "Anything the office should know? (optional)",
+    "questionLabel": "Your question",
+    "questionHelp": "Please do not include passport numbers or card details.",
+    "placeholders": {
+      "visit": "For example: my pass expires on 14 March and I have my letters ready.",
+      "society": "What would you like to talk about?",
+      "question": "Write your question in a few sentences."
+    },
+    "time": {
+      "visitLength": "15 minutes at the UTMKL Services counter, Menara Razak, Level 2.",
+      "chatLength": "20 minutes with a representative.",
+      "day": "Day",
+      "slot": "Time",
+      "none": "No open times have been published yet. Send your request and the office will offer you a time.",
+      "prefer": "When suits you?"
+    },
+    "windows": {
+      "morning": "Morning",
+      "afternoon": "Afternoon",
+      "any": "Any time"
+    },
+    "summary": {
+      "topic": "Topic",
+      "language": "Language",
+      "mode": "How",
+      "time": "Time",
+      "message": "Message"
+    },
+    "subjectPrefix": {
+      "visit": "Visit",
+      "society": "Society chat",
+      "question": "Question"
+    },
+    "send": {
+      "toUtmi": "This goes to the UTM International team. Here is exactly what they will see:",
+      "toSociety": "This goes to International Student Society representatives. Here is exactly what they will see:",
+      "only": "Nothing else from your account or documents is shared.",
+      "noProfile": "Finish About you first so the office can find your record.",
+      "cta": "Send request"
+    },
+    "receipt": {
+      "title": "Request sent",
+      "requested": "Requested",
+      "next": {
+        "visit": "Requested is not booked. You will see Confirmed here when the office confirms, usually within 1 working day.",
+        "society": "A representative will confirm a time, usually within 1 working day.",
+        "question": "Replies usually come within 1 to 2 working days."
+      },
+      "all": "See my requests",
+      "home": "Home"
+    },
+    "errors": {
+      "signin": "Your session ended. Sign in again, then send.",
+      "offline": "You are offline. Your request was not sent.",
+      "tooMany": "Too many requests in an hour. Try again later.",
+      "generic": "Not sent. Please try again."
+    }
+  },
+  "letter": {
+    "back": "Back",
+    "next": "Continue",
+    "stepOf": "Step {n} of {total}",
+    "titles": {
+      "letter": "Verification letters",
+      "recipient": "Who is it for?",
+      "details": "Your details",
+      "form": "Submit the MJIIT form"
+    },
+    "leads": {
+      "letter": "The MJIIT Academic Office prepares these in 3 working days.",
+      "recipient": "The organisation that asked for the letter, not your own address.",
+      "details": "Taken from your profile. Add a phone number the office can call.",
+      "form": "Open the official form and copy each answer across. Then come back and tell us you sent it."
+    },
+    "whichLetters": "Which letters?",
+    "letters": {
+      "status": "Student status",
+      "attendance": "Attendance"
+    },
+    "purposeLabel": "What is it for?",
+    "purposes": {
+      "bank": "Bank account",
+      "visa": "Visa or embassy",
+      "scholarship": "Scholarship",
+      "job": "Internship or job",
+      "other": "Other"
+    },
+    "orgPlaceholder": "For example: Maybank, Jalan Tun Razak branch",
+    "addressHelp": "Street, city and postcode, as it should appear on the letter.",
+    "fields": {
+      "name": "Name",
+      "matric": "Matric number",
+      "programme": "Programme",
+      "email": "Email",
+      "phone": "Phone",
+      "letters": "Letters",
+      "purpose": "Purpose",
+      "org": "Organisation",
+      "address": "Organisation address"
+    },
+    "noProfile": "Your profile is missing.",
+    "finish": "Finish About you",
+    "passportNote": "The MJIIT form asks for your passport number. Type it into their form only. Payung never asks for it or stores it.",
+    "openForm": "Open the MJIIT form",
+    "copyHelp": "Tap copy next to each answer, then paste it into the matching question.",
+    "copy": "Copy {field}",
+    "submitted": "I have submitted the form",
+    "openFirst": "Open the form first.",
+    "subject": "Verification letters: {letters}",
+    "submittedNote": "Submitted through the MJIIT Google Form.",
+    "reminderNote": "Collect letters at MJIIT Academic Office, Level 2",
+    "done": {
+      "title": "Letters requested",
+      "chip": "Being prepared",
+      "ready": "Usually ready by {date}. Collect them at the MJIIT Academic Office, MJIIT Building, Level 2.",
+      "remind": "Remind me that morning",
+      "reminded": "Reminder added",
+      "all": "See my requests",
+      "holidays": "Working days skip weekends. Public holidays can add a day."
+    },
+    "errors": {
+      "signin": "Your session ended. Sign in again, then tap I have submitted it.",
+      "offline": "You are offline. Try again when connected.",
+      "tooMany": "Too many requests in an hour. Try again later.",
+      "generic": "Could not save. Please try again."
+    }
+  },
+  "academic": {
+    "kicker": "MJIIT undergraduate",
+    "title": "Academic",
+    "search": "What do you need to do?",
+    "opensNew": "(opens in a new tab)",
+    "older": "Show older handbooks",
+    "handbookYear": "Undergraduate handbook {year}",
+    "sections": {
+      "semester": "This semester",
+      "getDone": "Get something done",
+      "guides": "Guides and rules",
+      "people": "People"
+    },
+    "links": {
+      "calendar": {
+        "title": "Academic calendar",
+        "sub": "Semester, exam and break dates"
+      },
+      "timetable": {
+        "title": "My timetable",
+        "sub": "MJIIT timetable checker"
+      },
+      "courses": {
+        "title": "Courses offered",
+        "sub": "This semester's list (PDF)"
+      },
+      "classLinks": {
+        "title": "Class links",
+        "sub": "Online class links sheet"
+      },
+      "letter": {
+        "title": "Verification letter",
+        "sub": "Student status or attendance, tracked in Payung"
+      },
+      "register": {
+        "title": "Register for courses",
+        "sub": "MyUTM"
+      },
+      "late": {
+        "title": "Late course registration",
+        "sub": "Form (PDF)"
+      },
+      "withdraw": {
+        "title": "Withdraw from a course",
+        "sub": "Form (PDF)"
+      },
+      "credit": {
+        "title": "Transfer credits",
+        "sub": "Form (PDF)"
+      },
+      "changeProgramme": {
+        "title": "Change programme",
+        "sub": "Form (PDF)"
+      },
+      "changeDetails": {
+        "title": "Change student details",
+        "sub": "Form (PDF)"
+      },
+      "gradVerify": {
+        "title": "Graduate verification",
+        "sub": "MyUTM"
+      },
+      "handbook": {
+        "title": "Undergraduate handbook 2026/2027",
+        "sub": "MJIIT (PDF)"
+      },
+      "howRegister": {
+        "title": "How to register for courses",
+        "sub": "Guide (PDF)"
+      },
+      "howCredit": {
+        "title": "How credit transfer works",
+        "sub": "Guide (PDF)"
+      },
+      "howGrad": {
+        "title": "How graduate verification works",
+        "sub": "Infographic"
+      },
+      "regulations": {
+        "title": "Academic regulations 2025",
+        "sub": "In Malay (PDF)"
+      },
+      "allForms": {
+        "title": "All undergraduate forms",
+        "sub": "UTM Academic Management"
+      },
+      "newStudent": {
+        "title": "New student registration guide",
+        "sub": "For your first semester"
+      },
+      "coordinators": {
+        "title": "Programme coordinators",
+        "sub": "Who to ask about your programme (PDF)"
+      },
+      "workSchedule": {
+        "title": "Work schedule",
+        "sub": "Academic office schedule"
+      }
+    },
+    "software": {
+      "title": "Free software with your UTM email",
+      "apply": "Apply",
+      "lead": "Sign in at digital.utm.my with your UTM email to get these at no cost.",
+      "items": {
+        "m365": {
+          "name": "Microsoft 365",
+          "note": "Word, Excel, Teams"
+        },
+        "adobe": {
+          "name": "Adobe Express",
+          "note": "Students"
+        },
+        "matlab": {
+          "name": "MATLAB",
+          "note": "Campus-wide"
+        },
+        "spss": {
+          "name": "SPSS",
+          "note": "Statistics"
+        },
+        "nvivo": {
+          "name": "NVivo",
+          "note": "Research analysis"
+        },
+        "endnote": {
+          "name": "EndNote",
+          "note": "References"
+        },
+        "abaqus": {
+          "name": "Simulia Abaqus",
+          "note": "Engineering simulation"
+        }
+      }
+    }
+  },
+  "offices2": {
+    "title": "Offices",
+    "lead": "Who handles what, when they are open, and how to reach them.",
+    "names": {
+      "utm-international": "UTM International (UTMKL Services counter)",
+      "mjiit-office": "MJIIT Academic Office",
+      "pku": "University Health Centre (PKU)",
+      "utmdigital-kl": "UTMDigital Kuala Lumpur",
+      "iss": "International Student Society",
+      "utmkl-library": "UTM KL Library",
+      "menara-razak-library": "Menara Razak Library"
+    },
+    "services": {
+      "visa": "Visa",
+      "pass": "Student pass",
+      "passport": "Passport collection",
+      "insurance": "Medical insurance",
+      "bank": "Bank account letters",
+      "ikad": "i-Kad",
+      "letters": "Status and attendance letters",
+      "courses": "Course registration",
+      "forms": "Academic forms",
+      "doctor": "Doctor",
+      "pharmacy": "Pharmacy",
+      "lab": "Lab",
+      "ambulance": "Ambulance",
+      "wifi": "Wi-Fi",
+      "accounts": "UTM accounts and passwords",
+      "software": "Free software",
+      "settling": "Settling in",
+      "accommodation": "Accommodation",
+      "campusLife": "Campus life",
+      "study": "Study space",
+      "quiet": "Quiet study"
+    },
+    "days": {
+      "monThu": "Mon to Thu",
+      "fri": "Friday",
+      "weekend": "Sat, Sun",
+      "monFri": "Mon to Fri",
+      "emergency": "Emergency",
+      "any": "Times",
+      "satSun": "Sat, Sun",
+      "holidays": "Holidays",
+      "monSat": "Mon to Sat",
+      "sunHol": "Sun, holidays"
+    },
+    "closed": "Closed",
+    "emergency24": "24 hours, selected cases",
+    "byRep": "Set by each representative",
+    "actions": {
+      "book": "Book a visit",
+      "letter": "Request a letter",
+      "care": "Medical help",
+      "software": "Free software",
+      "society": "Talk to a representative"
+    },
+    "email": "Email",
+    "directions": "Directions",
+    "website": "Website",
+    "note": "Hours shown in Kuala Lumpur time. Public holidays may differ. Student services are at the Level 2 counter in Menara Razak."
+  },
+  "medical": {
+    "title": "Medical",
+    "sos": {
+      "label": "Emergency",
+      "title": "Emergency? Call 999.",
+      "body": "On campus, the Health Centre (PKU) handles selected emergencies 24 hours: {phone}.",
+      "careNow": "I need care now",
+      "call999": "Call 999",
+      "callPku": "Call PKU"
+    },
+    "directions": "Directions",
+    "pku": {
+      "title": "University Health Centre (PKU)",
+      "free": "For students",
+      "where": "41 Jalan Maktab, Kampung Datuk Keramat, 54000 Kuala Lumpur",
+      "monFri": "Mon to Fri",
+      "weekend": "Weekend, holidays",
+      "closed": "Closed",
+      "emergency": "Emergency",
+      "emergency24": "24 hours, selected cases",
+      "services": "Doctor visits, pharmacy, lab, chronic care, ambulance.",
+      "form": "Medical protection form"
+    },
+    "bring": {
+      "title": "Going to a panel hospital",
+      "items": [
+        "Your passport",
+        "Your i-Kad or student pass",
+        "Your insurance card",
+        "Tell the counter you have international student insurance"
+      ],
+      "claim": "A deposit may be asked for items the insurance does not cover. Keep every receipt. If a claim is refused, ask UTM International."
+    },
+    "panel": {
+      "title": "Panel hospitals in Kuala Lumpur",
+      "lead": "Your insurer is named on your EMGS insurance letter. Insurance is arranged with your visa and renewed every year through EMGS.",
+      "insurer": "Insurer",
+      "notLoaded": "This insurer's panel list is not in Payung yet. Check the list on your insurance letter, or ask UTM International.",
+      "gov": "Government option: {name}, 24-hour emergency department.",
+      "source": "Source:",
+      "check": "Call before you go: lists and deposits change."
+    },
+    "insurers": {
+      "etiqa": "Etiqa Family Takaful",
+      "greatEastern": "Great Eastern Takaful",
+      "pacific": "The Pacific Insurance"
+    },
+    "groups": {
+      "near": "Near campus",
+      "general": "General hospitals",
+      "specialist": "Specialists"
+    },
+    "notes": {
+      "heart": "heart",
+      "bones": "bones",
+      "eyes": "eyes",
+      "sports": "sports injuries"
+    },
+    "deposit": "Deposit {amount}",
+    "noDeposit": "No deposit listed"
+  },
+  "careNow": {
+    "back": "Medical",
+    "startOver": "Start over",
+    "q1": "Is anyone in danger right now?",
+    "signs": [
+      "Chest pain",
+      "Trouble breathing",
+      "Heavy bleeding",
+      "Fainting",
+      "Serious injury",
+      "Thoughts of hurting yourself"
+    ],
+    "yes": "Yes",
+    "no": "No",
+    "copy": "Copy address",
+    "directions": "Directions",
+    "emergency": {
+      "title": "Call 999 now.",
+      "readOut": "Read this address to them",
+      "pku": "PKU {phone}",
+      "hkl": "Hospital Kuala Lumpur (24h)"
+    },
+    "pkuOpen": {
+      "title": "The Health Centre is open. Go to PKU now.",
+      "lead": "41 Jalan Maktab. Bring your student card."
+    },
+    "canWait": {
+      "title": "The Health Centre is closed. Can it wait until it opens?",
+      "lead": "PKU opens Monday to Friday at 8:00.",
+      "yes": "Yes, it can wait",
+      "no": "No, I need care tonight"
+    },
+    "waitOk": {
+      "title": "Go to PKU when it opens at 8:00.",
+      "lead": "Rest, drink water, and ask a friend to check on you.",
+      "remind": "Remind me at 7:30",
+      "saved": "Reminder added",
+      "note": "Go to the Health Centre (PKU) at 8:00",
+      "worse": "If it gets worse, call 999."
+    },
+    "hospital": {
+      "title": "Nearest panel hospitals",
+      "deposit": "deposit {amount}",
+      "noDeposit": "no deposit listed",
+      "bring": "Bring",
+      "etiqaOnly": "These are Etiqa panel hospitals. If your insurer is different, check your insurance letter."
+    },
+    "bring": [
+      "Passport",
+      "i-Kad or student pass",
+      "Insurance card",
+      "Phone and charger"
+    ],
+    "footer": "Payung guides you to care. It does not give medical advice."
+  },
+  "feedback": {
+    "title": "Send feedback",
+    "lead": "Tell the team what works and what does not. Feedback is not anonymous, so we can reply.",
+    "typeLabel": "What is it about?",
+    "types": {
+      "wrong": "Something is wrong",
+      "idea": "An idea",
+      "liked": "Something I liked"
+    },
+    "easeLabel": "How easy is Payung to use?",
+    "easeN": "{n} out of 5",
+    "hard": "Hard",
+    "easy": "Easy",
+    "messageLabel": "Message",
+    "placeholder": "What happened, or what would help?",
+    "sentAs": "Sent as {name} · {matric}. The team may reply by email.",
+    "sentAsAccount": "Sent with your account. The team may reply by email.",
+    "send": "Send feedback",
+    "error": "Not sent. Please try again.",
+    "thanks": "Thank you",
+    "thanksLead": "Your feedback reached the team.",
+    "home": "Back to Home"
+  },
+  "more": {
+    "title": "More",
+    "items": {
+      "academic": {
+        "title": "Academic",
+        "sub": "Calendar, timetable, forms"
+      },
+      "documents": {
+        "title": "Documents",
+        "sub": "Expiry dates and scans"
+      },
+      "offices": {
+        "title": "Offices",
+        "sub": "Hours, call, directions"
+      },
+      "medical": {
+        "title": "Medical",
+        "sub": "PKU and panel hospitals"
+      },
+      "ready": {
+        "title": "Ready to submit",
+        "sub": "Counter checklist"
+      },
+      "settings": {
+        "title": "Settings",
+        "sub": "Profile, language, the cat"
+      },
+      "feedback": {
+        "title": "Send feedback",
+        "sub": "Tell the team"
+      },
+      "terms": {
+        "title": "Terms and privacy",
+        "sub": "What we keep and why"
+      }
+    }
+  },
+  "terms2": {
+    "back": "Back",
+    "title": "Terms and privacy",
+    "effective": "Effective 5 December 2026",
+    "pending": "Pending review by the UTM data-protection officer.",
+    "shortTitle": "In short",
+    "short": [
+      "Your document photos never leave your phone.",
+      "Anonymous usage data helps improve Payung, never your personal details.",
+      "Offices see your details only when you send them a request."
+    ],
+    "s": {
+      "what": {
+        "title": "What Payung is",
+        "body": [
+          "Payung Siswa is a planning aid for international students at UTM Kuala Lumpur. It is not an official service of UTM, EMGS or the Immigration Department. Always follow instructions from UTM International."
+        ]
+      },
+      "ask": {
+        "title": "What we ask for and why",
+        "body": [
+          "Your email, to sign you in and send your summary and reminders.",
+          "Your name, matric number and programme, so an office can find your record when you send a request. Your matric number is required."
+        ]
+      },
+      "phone": {
+        "title": "What stays on your phone",
+        "body": [
+          "Scanned photos and the text read from them stay on your phone and are deleted after reading. Payung keeps only the document type, expiry date and blank passport pages."
+        ]
+      },
+      "usage": {
+        "title": "How we use usage data",
+        "body": [
+          "We count pages opened, steps completed and whether answers helped. This is never linked to your name, email, matric number or documents, and it is never sold."
+        ]
+      },
+      "ai": {
+        "title": "Ask NHR",
+        "body": [
+          "Before a question reaches an AI provider, your name, matric number, email and exact dates are removed. Dates always come from Payung's own rules, never from the AI."
+        ]
+      },
+      "share": {
+        "title": "When we share",
+        "body": [
+          "Only when you send a request, and only the details you see in the preview before sending."
+        ]
+      },
+      "choices": {
+        "title": "Your choices",
+        "body": [
+          "Download your data, change your details or delete your account from Settings. You can turn off email reminders and AI answers at any time."
+        ]
+      },
+      "contact": {
+        "title": "Contact",
+        "body": [
+          "Use Send feedback in the app. Feedback is named so the team can reply."
+        ]
+      }
     }
   }
 }

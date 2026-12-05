@@ -1,11 +1,11 @@
 // Author: Nahid Hasan Rayan (NHR)
 import { setRequestLocale } from 'next-intl/server'
-import { PortalLegal } from '@/components/PortalLegal'
+import { TermsPrivacy } from '@/components/legal/TermsPrivacy'
 
-export const metadata = { title: 'Privacy summary — Payung' }
+export const metadata = { title: 'Terms and privacy · Payung Siswa' }
 
-export default async function PublicPrivacyPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   setRequestLocale(locale)
-  return <PortalLegal kind="privacy" locale={locale} />
+  return <TermsPrivacy locale={locale} />
 }

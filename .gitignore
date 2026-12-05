@@ -12,3 +12,5 @@ supabase/.branches/
 supabase/.temp/
 .vercel
 .env*.local
+apps/web/public/mockServiceWorker.js
+apps/web/AGENTS.md

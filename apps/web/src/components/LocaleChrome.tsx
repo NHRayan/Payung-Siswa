@@ -7,6 +7,7 @@ import { AppShell } from '@/components/shell/AppShell'
 import { Providers } from '@/components/Providers'
 import { ConsentSheet } from '@/components/ConsentSheet'
 import { PwaRuntime } from '@/components/pwa'
+import { CatHost } from '@/components/pets/WalkingCat'
 import { PRIVACY_VERSION } from '@/lib/repo'
 import styles from '@/styles/locale-chrome.module.css'
 
@@ -18,7 +19,7 @@ type LocaleChromeProps = {
 }
 
 /** Full-screen steps: account creation, onboarding and the scanner carry their own layout. */
-const FOCUS_ROUTES = [/^\/sign-in$/, /^\/me\/sign-in$/, /^\/welcome\/about$/, /^\/documents\/scan$/]
+const FOCUS_ROUTES = [/^\/sign-in$/, /^\/me\/sign-in$/, /^\/welcome\/about$/, /^\/documents\/scan$/, /^\/terms$/, /^\/privacy$/]
 
 export function LocaleChrome({ children, locale, staging, skipLabel }: LocaleChromeProps) {
   const pathname = usePathname()
@@ -38,6 +39,7 @@ export function LocaleChrome({ children, locale, staging, skipLabel }: LocaleChr
         <main id="main" className={styles.marketingMain} tabIndex={-1}>
           {children}
         </main>
+        <CatHost />
       </>
     )
   }
@@ -50,6 +52,7 @@ export function LocaleChrome({ children, locale, staging, skipLabel }: LocaleChr
           <main id="main" className={styles.focusMain} tabIndex={-1}>
             {children}
           </main>
+          <CatHost />
         </>
       </Providers>
     )
@@ -65,6 +68,7 @@ export function LocaleChrome({ children, locale, staging, skipLabel }: LocaleChr
         </AppShell>
         <ConsentSheet privacyVersion={PRIVACY_VERSION} remindersEnabled={false} />
         <PwaRuntime />
+        <CatHost />
       </>
     </Providers>
   )
