@@ -43,6 +43,10 @@ describe('origin check', () => {
   const allowed = new Set(['https://payung.example'])
   it('accepts listed origins', () => expect(originAllowed('https://payung.example', false, allowed)).toBe(true))
   it('rejects others', () => expect(originAllowed('https://evil.example', true, allowed)).toBe(false))
+  it('accepts the same origin the request was sent to, and only that', () => {
+    expect(originAllowed('https://payung-siswa-nhr-ayan.vercel.app', false, allowed, 'https://payung-siswa-nhr-ayan.vercel.app')).toBe(true)
+    expect(originAllowed('https://evil.example', false, allowed, 'https://payung-siswa-nhr-ayan.vercel.app')).toBe(false)
+  })
   it('needs a bearer token when there is no origin', () => {
     expect(originAllowed(null, false, allowed)).toBe(false)
     expect(originAllowed(null, true, allowed)).toBe(true)

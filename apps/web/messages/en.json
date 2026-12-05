@@ -347,7 +347,8 @@
       "tooMany": "Too many tries. Wait a few minutes, then try again.",
       "offline": "You are offline. Connect to the internet and try again.",
       "generic": "Something went wrong. Please try again.",
-      "link": "That link has expired or was already used. Sign in with your password, or reset it."
+      "link": "That link has expired or was already used. Sign in with your password, or reset it.",
+      "exists": "This email already has an account. Sign in with your password, or reset it if you do not remember it."
     }
   },
   "consent": {

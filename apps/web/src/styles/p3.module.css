@@ -181,3 +181,7 @@ details.older summary { cursor: pointer; min-height: 44px; display: flex; align-
 .legalFoot { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--otl-subtle); }
 .thread { list-style: none; margin: 0; padding: 0; }
 .bubble p { margin: 4px 0 0; }
+.sheetProse { max-height: min(64vh, 640px); overflow-y: auto; overscroll-behavior: contain; padding-inline-end: 4px; font-size: 14px; line-height: 1.6; color: var(--txt-secondary); }
+.sheetProse h3 { margin: 18px 0 6px; font-size: 15px; color: var(--txt-primary); }
+.sheetProse p { margin: 0 0 10px; }
+.sheetDate { color: var(--txt-muted); font-size: 13px; }

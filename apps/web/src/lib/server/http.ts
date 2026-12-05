@@ -26,13 +26,22 @@ export const clientIp = (req: Request) => req.headers.get('x-forwarded-for')?.sp
 export function allowedOrigins(): Set<string> {
   const e = env()
   // This deployment's own Vercel hostnames are always allowed, so preview builds can submit forms.
-  const own = [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL].filter(Boolean).map((h) => `https://${h}`)
+  const own = [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL, process.env.VERCEL_PROJECT_PRODUCTION_URL].filter(Boolean).map((h) => `https://${h}`)
   const list = [e.SITE_URL, ...e.ALLOWED_ORIGINS.split(','), ...own].map((s) => s.trim()).filter(Boolean)
   return new Set(list.map((u) => { try { return new URL(u).origin } catch { return u } }))
 }
 /** A browser write must come from an allowed origin. Non-browser callers must present a Bearer token. */
-export function originAllowed(origin: string | null, hasBearer: boolean, allowed: Set<string>): boolean {
-  return origin ? allowed.has(origin) : hasBearer
+export function originAllowed(origin: string | null, hasBearer: boolean, allowed: Set<string>, selfOrigin?: string | null): boolean {
+  if (!origin) return hasBearer
+  return allowed.has(origin) || (Boolean(selfOrigin) && origin === selfOrigin)
+}
+
+/** The origin this request was sent to (any Vercel alias or custom domain of this deployment). Same-origin writes are always allowed. */
+export function requestOrigin(req: Request): string | null {
+  const host = req.headers.get('x-forwarded-host') ?? req.headers.get('host')
+  if (!host || !/^[a-z0-9.-]+(:\d+)?$/i.test(host)) return null
+  const proto = req.headers.get('x-forwarded-proto') ?? (host.startsWith('localhost') ? 'http' : 'https')
+  return `${proto.split(',')[0]!.trim()}://${host}`
 }
 
 export function json(data: unknown, status = 200, headers: Record<string, string> = {}): Response {
@@ -74,7 +83,7 @@ export function route<B = undefined>(opts: RouteOpts, handler: Handler<B>) {
     let status = 500
     try {
       const hasBearer = /^Bearer\s+\S+/i.test(req.headers.get('authorization') ?? '')
-      if (opts.stateChanging && !originAllowed(req.headers.get('origin'), hasBearer, allowedOrigins())) throw new ApiError('BAD_ORIGIN', 'Origin not allowed.')
+      if (opts.stateChanging && !originAllowed(req.headers.get('origin'), hasBearer, allowedOrigins(), requestOrigin(req))) throw new ApiError('BAD_ORIGIN', 'Origin not allowed.')
       const ipHash = hashIp(clientIp(req))
       await limit(`${opts.rate.scope}:${ipHash}`, opts.rate.max, opts.rate.windowSec)
       const user = opts.auth && opts.auth !== 'none' ? await getUser(req) : null
