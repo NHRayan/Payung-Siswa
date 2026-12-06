@@ -15,7 +15,7 @@ import styles from '@/styles/documents.module.css'
 
 const ICONS: Record<DocKey, typeof IdCard> = { student_pass: IdCard, passport: BookOpen, insurance: ShieldPlus, ikad: CreditCard }
 
-export function AddDocumentsScreen({ openType }: { openType: string | null }) {
+export function AddDocumentsScreen({ openType, manage = false }: { openType: string | null; manage?: boolean }) {
   const t = useTranslations('documents2')
   const locale = useLocale()
   const router = useRouter()
@@ -32,9 +32,9 @@ export function AddDocumentsScreen({ openType }: { openType: string | null }) {
   return (
     <div className={styles.page}>
       <header className={styles.intro}>
-        <span className={styles.kicker}>{t('kicker')}</span>
-        <h1 className={styles.title}>{name ? t('titleNamed', { name }) : t('title')}</h1>
-        <p className={styles.lead}>{t('lead')}</p>
+        <span className={styles.kicker}>{manage ? t('manage.kicker') : t('kicker')}</span>
+        <h1 className={styles.title}>{manage ? t('manage.title') : name ? t('titleNamed', { name }) : t('title')}</h1>
+        <p className={styles.lead}>{manage ? t('manage.lead') : t('lead')}</p>
       </header>
 
       <section className={styles.card} aria-labelledby="docs-title">
@@ -80,7 +80,7 @@ export function AddDocumentsScreen({ openType }: { openType: string | null }) {
                       </>
                     ) : (
                       <>
-                        <Link href={`/documents/scan?type=${key}&from=/welcome/documents`} className={styles.scanBtn}>
+                        <Link href={`/documents/scan?type=${key}&from=${manage ? '/documents' : '/welcome/documents'}`} className={styles.scanBtn}>
                           <ScanLine size={16} strokeWidth={2} aria-hidden="true" />
                           {t('scan')}
                         </Link>
@@ -105,8 +105,8 @@ export function AddDocumentsScreen({ openType }: { openType: string | null }) {
       </section>
 
       <div className={styles.footer}>
-        <button type="button" className={styles.build} disabled={!ready} onClick={() => router.push('/roadmap')}>
-          {t('build')}
+        <button type="button" className={styles.build} disabled={!ready} onClick={() => router.push(manage ? '/plan' : '/roadmap')}>
+          {manage ? t('manage.open') : t('build')}
           <ArrowRight size={18} strokeWidth={2} aria-hidden="true" className={styles.flip} />
         </button>
         <span className={styles.footNote} role="status">

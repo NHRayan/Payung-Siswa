@@ -38,3 +38,13 @@ describe('pickSky', () => {
     expect(hourLabel(sky.from!)).toBe('3 pm')
   })
 })
+
+describe('forecast details for the weather card', () => {
+  it('returns the next six hours, feels-like, wind and the highest rain chance', () => {
+    const sky = pickSky({ current: sunnyNow, hourly: { ...hours([1, 1, 2, 95, 95, 61], [0, 10, 20, 80, 90, 60]), temperature_2m: [31, 32, 32, 29, 28, 28] } })
+    expect(sky.hours).toHaveLength(6)
+    expect(sky.hours![0]).toMatchObject({ time: '13:00', temp: 31, rain: 0 })
+    expect(sky.hours![4]).toMatchObject({ scene: 'thunder', rain: 90 })
+    expect(sky).toMatchObject({ feels: 35, wind: 9, rainChance: 90 })
+  })
+})

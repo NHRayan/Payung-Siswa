@@ -349,7 +349,33 @@
     "resetStep3": "Sign in with it, then choose your own password in Settings.",
     "resetAsk": "Email the admin",
     "resetSubject": "Payung Siswa password reset",
-    "resetBody": "Hello,\n\nPlease reset the password for my Payung Siswa account: {email}\n\nThank you."
+    "resetBody": "Hello,\n\nPlease reset the password for my Payung Siswa account: {email}\n\nThank you.",
+    "staff": {
+      "title": "Confirm it's you",
+      "lead": "Your account has workspace access, so it needs a second step with an authenticator app.",
+      "note": "Staff, International Student Society representatives and admins sign in here too. After your password you'll be asked for a code from your authenticator app.",
+      "recognised": "Signed in · {role} account",
+      "verified": "Verified · {role} account",
+      "role": {
+        "admin": "Admin",
+        "iss": "Society representative",
+        "staff": "UTM International staff"
+      },
+      "loading": "Preparing your authenticator…",
+      "retry": "Try again",
+      "enroll1": "Install Google Authenticator or Microsoft Authenticator on your phone.",
+      "enroll2": "In the app, tap + then Scan a QR code, and scan the code below.",
+      "enroll3": "Type the 6-digit code the app shows for Payung.",
+      "qrAlt": "QR code to add Payung to your authenticator app",
+      "cantScan": "Cannot scan? Enter this key in the app instead:",
+      "codeLead": "Open your authenticator app and enter the 6-digit code for Payung.",
+      "reauth": "For this action, enter a fresh code from your authenticator app.",
+      "codeLabel": "6-digit code",
+      "verify": "Verify",
+      "later": "Skip for now, open my student dashboard",
+      "openWorkspace": "Open the staff workspace",
+      "openStudent": "Open my student dashboard"
+    }
   },
   "consent": {
     "title": "Choices for this phone",
@@ -387,7 +413,7 @@
     "contractVersion": "Contract version",
     "releaseSha": "Release",
     "copySha": "Copy",
-    "cat": "Mochi the cat",
+    "cat": "Amber the cat",
     "catBody": "A small cat that walks along the edges of the screen on every page. Turn it off here.",
     "profile": "Profile",
     "name": "Preferred name",
@@ -682,6 +708,12 @@
         "name": "i-Kad",
         "sub": "Renews with your pass"
       }
+    },
+    "manage": {
+      "kicker": "My documents",
+      "title": "Your documents",
+      "lead": "Add, scan or update a date. Your roadmap, home page and reminders update at once.",
+      "open": "Open my journey"
     }
   },
   "scan": {
@@ -853,7 +885,12 @@
       "more": "More"
     },
     "feedback": "Send feedback",
-    "madeBy": "Designed and developed by Nahid Hasan Rayan"
+    "madeBy": "Designed and developed by Nahid Hasan Rayan",
+    "workspace": {
+      "admin": "Admin workspace",
+      "iss": "Society workspace",
+      "staff": "Staff workspace"
+    }
   },
   "site": {
     "cta": "Create my plan",
@@ -1112,7 +1149,8 @@
       "ikad": "Renews with your pass",
       "renewFrom": "Renew from {date}",
       "submitBy": "Submit by {date}",
-      "expires": "Expires {date}"
+      "expires": "Expires {date}",
+      "passportNoPages": "{months} months left · add blank pages"
     },
     "hero": {
       "kicker": "Your next step",
@@ -1201,6 +1239,10 @@
       "submit": "You are in the renewal window. Aim to submit by {date}, in {n} days.",
       "last": "Only {n} days left before {date}, the last day without the RM154 charge. Submit now.",
       "progress": "{done} of {total} renewal steps done."
+    },
+    "quote": {
+      "title": "Words to keep going",
+      "another": "Another"
     }
   },
   "journey": {
@@ -2272,7 +2314,7 @@
       {
         "h": "Intellectual property",
         "p": [
-          "The concept, idea, design, user experience, visual identity, workflows, written content, source code, the name \"Payung Siswa\", the NHR assistant, the Mochi character and the logo are the original work and intellectual property of Nahid Hasan Rayan. Copyright © 2026 Nahid Hasan Rayan. All rights reserved.",
+          "The concept, idea, design, user experience, visual identity, workflows, written content, source code, the name \"Payung Siswa\", the NHR assistant, the Amber character and the logo are the original work and intellectual property of Nahid Hasan Rayan. Copyright © 2026 Nahid Hasan Rayan. All rights reserved.",
           "No part of Payung may be copied, reproduced, imitated, adapted, translated, republished, sold or presented as someone else's work, in whole or in part, without Nahid Hasan Rayan's prior written permission. This includes building a substantially similar product from its concept, structure or design.",
           "Unauthorised copying or use is prohibited and may result in legal action, including claims for an injunction, damages and costs under the Copyright Act 1987, the Trademarks Act 2019 and other applicable laws of Malaysia and other countries.",
           "You may use Payung for your own personal, non-commercial purposes. Official documents and the names of UTM, EMGS, insurers and other organisations belong to their owners. To ask for permission, write to nhrayan@gmail.com."
@@ -2617,7 +2659,30 @@
         "sun": "Sunny",
         "cloud": "Cloudy",
         "night": "Clear night"
+      },
+      "title": "Kuala Lumpur weather",
+      "liveLabel": "KL weather · live",
+      "offlineLabel": "KL · monsoon season",
+      "comingShort": "{scene} from {time}",
+      "feels": "Feels {n}°",
+      "wind": "{n} km/h",
+      "rain": "{n}% rain",
+      "next6": "Next six hours",
+      "tip": {
+        "thunder": "Thunder on the way. Plan indoor routes between Menara Razak and MJIIT, and wait it out under cover.",
+        "rain": "Rain is coming. Pack an umbrella and keep documents in a plastic sleeve on the way to the counter.",
+        "drizzle": "Light rain likely. A small umbrella is enough for the walk across campus.",
+        "wind": "Windy today. Hold on to loose papers when you queue outside.",
+        "hot": "Hot and bright. Carry water and a hat; the walk to Menara Razak is longer than it looks.",
+        "sun": "Clear and sunny. A good day to sort the errands that need walking.",
+        "cloud": "Cloudy and mild. Comfortable for getting around campus.",
+        "night": "Clear night. Offices are closed; plan tomorrow's visit with Payung.",
+        "offline": "The live forecast is not available right now. KL's monsoon often brings afternoon storms, so an umbrella is a safe bet."
       }
+    },
+    "staff": {
+      "lead": "Staff, Society representatives and admins:",
+      "link": "sign in here"
     }
   },
   "palette": {

@@ -2,12 +2,15 @@
 'use client'
 // Create an account (name, email, matric number, password, terms) or sign in with email and password.
 // Payung sends no email: accounts are ready at once, and an admin resets a forgotten password.
-import { useState, type FormEvent } from 'react'
+// This is the one sign-in page for everyone. Staff, Society representatives and admins sign in
+// here too; after the password they get an authenticator step, then choose workspace or student app.
+import { useEffect, useState, type FormEvent } from 'react'
 import { useTranslations } from 'next-intl'
 import { ArrowRight, Eye, EyeOff, Info, KeyRound, Mail } from 'lucide-react'
 import { Link, useRouter } from '@/i18n/navigation'
 import { OnboardingFrame } from '@/components/onboarding/OnboardingFrame'
 import { LegalSheet } from '@/components/legal/LegalSheet'
+import { StaffStep, type StaffStatus } from '@/components/onboarding/StaffStep'
 import { readStore } from '@/lib/repo'
 import styles from '@/styles/onboarding.module.css'
 
@@ -19,7 +22,7 @@ const ADMIN_EMAIL = 'nhrayan@gmail.com'
 const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
 const strongEnough = (v: string) => v.length >= 8 && /[A-Za-z]/.test(v) && /\d/.test(v)
 
-export function AccountScreen({ locale, mode: initial, linkError = false }: { locale: string; mode: 'create' | 'signin'; linkError?: boolean }) {
+export function AccountScreen({ locale, mode: initial, linkError = false, staff: staffHint = false, reauth = false }: { locale: string; mode: 'create' | 'signin'; linkError?: boolean; staff?: boolean; reauth?: boolean }) {
   const t = useTranslations('account')
   const router = useRouter()
   const [mode, setMode] = useState<Mode>(initial)
@@ -34,6 +37,21 @@ export function AccountScreen({ locale, mode: initial, linkError = false }: { lo
   const [message, setMessage] = useState<string | null>(linkError ? t('errors.link') : null)
   const [legal, setLegal] = useState<'terms' | 'privacy' | null>(null)
   const [exists, setExists] = useState(false)
+  const [staff, setStaff] = useState<StaffStatus | null>(null)
+
+  /** Staff, Society representatives and admins get the authenticator step; everyone else goes in. */
+  async function staffStatus(): Promise<StaffStatus | null> {
+    try {
+      const res = await fetch('/api/v1/staff/mfa/status', { headers: { accept: 'application/json' } })
+      return res.ok ? ((await res.json()) as StaffStatus) : null
+    } catch { return null }
+  }
+
+  // Coming from the staff workspace while already signed in: skip the password, go to the code.
+  useEffect(() => {
+    if (!staffHint) return
+    void staffStatus().then((s) => { if (s) setStaff(s) })
+  }, [staffHint])
 
   const addr = email.trim().toLowerCase()
   const errs = {
@@ -57,6 +75,7 @@ export function AccountScreen({ locale, mode: initial, linkError = false }: { lo
   }
 
   function enter() {
+    try { sessionStorage.removeItem('payung-staff-role') } catch { /* private mode */ }
     router.replace(readStore().profile ? '/home' : '/welcome/about')
     router.refresh()
   }
@@ -77,6 +96,8 @@ export function AccountScreen({ locale, mode: initial, linkError = false }: { lo
       } else if (mode === 'signin') {
         const r = await post('/api/v1/me/password-sign-in', { email: addr, password })
         if (!r.ok) { setMessage(r.data.error?.message ?? t('errors.generic')); return }
+        const s = await staffStatus()
+        if (s) { setStaff(s); return }
         enter()
       }
     } catch {
@@ -88,6 +109,16 @@ export function AccountScreen({ locale, mode: initial, linkError = false }: { lo
 
   const title = mode === 'create' ? t('createTitle') : mode === 'signin' ? t('signInTitle') : t('forgotTitle')
   const lead = mode === 'create' ? t('createLead') : mode === 'signin' ? t('signInLead') : t('forgotLead')
+
+  if (staff) {
+    return (
+      <OnboardingFrame step="account" locale={locale}>
+        <h1 className={styles.title}>{t('staff.title')}</h1>
+        <p className={styles.lead}>{t('staff.lead')}</p>
+        <StaffStep status={staff} reauth={reauth} onStudent={enter} />
+      </OnboardingFrame>
+    )
+  }
 
   return (
     <OnboardingFrame step="account" locale={locale}>
@@ -160,6 +191,9 @@ export function AccountScreen({ locale, mode: initial, linkError = false }: { lo
             <button type="button" className={styles.ghost} onClick={() => { setExists(false); setMode('signin'); setMessage(null); setPassword('') }}>{t('signIn')}</button>
             <button type="button" className={styles.ghost} onClick={() => { setExists(false); setMode('forgot'); setMessage(null) }}>{t('forgot')}</button>
           </div>
+        )}
+        {mode === 'signin' && (
+          <p className={styles.staffNote}>{t('staff.note')}</p>
         )}
         {mode === 'signin' && (
           <p className={styles.help}>

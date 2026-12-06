@@ -305,7 +305,33 @@
     "resendIn": "{seconds} 秒后可重新发送",
     "resend": "发送新验证码",
     "changeEmail": "使用其他邮箱",
-    "tooMany": "尝试次数过多，请等待几分钟后再试。"
+    "tooMany": "尝试次数过多，请等待几分钟后再试。",
+    "staff": {
+      "title": "确认是你本人",
+      "lead": "你的账号有工作台权限，需要用身份验证器 App 完成第二步。",
+      "note": "职员、国际学生会代表和管理员也在这里登录。输入密码后，会要求你输入身份验证器 App 中的验证码。",
+      "recognised": "已登录 · {role}账号",
+      "verified": "已验证 · {role}账号",
+      "role": {
+        "admin": "管理员",
+        "iss": "学生会代表",
+        "staff": "UTM International 职员"
+      },
+      "loading": "正在准备你的身份验证器…",
+      "retry": "重试",
+      "enroll1": "在手机上安装 Google Authenticator 或 Microsoft Authenticator。",
+      "enroll2": "在 App 中点 +，选择扫描二维码，扫描下面的二维码。",
+      "enroll3": "输入 App 为 Payung 显示的 6 位数验证码。",
+      "qrAlt": "将 Payung 添加到身份验证器的二维码",
+      "cantScan": "无法扫描？在 App 中输入这个密钥：",
+      "codeLead": "打开身份验证器 App，输入 Payung 的 6 位数验证码。",
+      "reauth": "此操作需要输入身份验证器中最新的验证码。",
+      "codeLabel": "6 位数验证码",
+      "verify": "验证",
+      "later": "先跳过，打开我的学生主页",
+      "openWorkspace": "打开职员工作台",
+      "openStudent": "打开我的学生主页"
+    }
   },
   "privacy": {
     "title": "隐私",
@@ -342,7 +368,8 @@
       "forget": "清除 NHR 记住的内容",
       "forgotten": "NHR 已忘记你的对话。",
       "failed": "无法保存，请重试。"
-    }
+    },
+    "cat": "小猫 Amber"
   },
   "errors": {
     "NETWORK": "无网络连接。手机上的数据不受影响。",
@@ -647,6 +674,30 @@
       "lead": "你的问题会放进一个新请求。在下一页按“发送”之前不会发出，你也可以先修改。",
       "note": "办公室会看到你的姓名、学号和这段文字，看不到你的文件。",
       "go": "继续填写请求"
+    }
+  },
+  "documents2": {
+    "manage": {
+      "kicker": "我的文件",
+      "title": "你的文件",
+      "lead": "添加、扫描或更新日期。你的路线图、主页和提醒会立即更新。",
+      "open": "打开我的进度"
+    }
+  },
+  "shell": {
+    "workspace": {
+      "admin": "管理员工作台",
+      "iss": "学生会工作台",
+      "staff": "职员工作台"
+    }
+  },
+  "home2": {
+    "quote": {
+      "title": "给你的鼓励",
+      "another": "换一句"
+    },
+    "docMeta": {
+      "passportNoPages": "剩 {months} 个月 · 请填写空白页数"
     }
   }
 }

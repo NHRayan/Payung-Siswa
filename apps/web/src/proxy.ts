@@ -17,7 +17,7 @@ export function proxy(request: NextRequest) {
   if (gate) return gate
   const intlResponse = intl(request)
   if (intlResponse) {
-    const csp = cspFor(false)
+    const csp = cspFor(process.env.NODE_ENV !== 'production')
     intlResponse.headers.set('Content-Security-Policy', csp)
     return intlResponse
   }

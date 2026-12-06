@@ -177,3 +177,39 @@
   .clock { display: inline; }
   .status .scroll { display: inline-flex; }
 }
+
+/* Hero: copy on the left, the live weather card on the right (stacked on phones). */
+.heroCopy { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.staffLine { margin: 0; font-size: 14px; color: var(--on-night-soft); }
+.staffLine a { color: var(--rain); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.staffLine a:hover { color: var(--on-night); }
+@media (min-width: 1040px) {
+  .heroBody { display: grid; grid-template-columns: minmax(0, 1fr) 380px; align-items: center; gap: 48px; }
+}
+
+.wx { position: relative; display: grid; gap: 16px; padding: 18px; border-radius: 22px; border: 1px solid var(--night-line);
+  background: color-mix(in srgb, var(--night) 82%, transparent);
+  color: var(--on-night); max-width: 440px; width: 100%; }
+.wxTop { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.wxPlace { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-night-soft); }
+.wxLive { color: var(--rain); animation: wxPulse 1.8s ease-in-out infinite; }
+@keyframes wxPulse { 50% { opacity: 0.35; } }
+.wxBtns { display: inline-flex; gap: 6px; }
+.wxNow { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 14px; }
+.wxIcon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: color-mix(in srgb, var(--rain) 16%, transparent); color: var(--rain); }
+.wxTemp { font-family: var(--font-display); font-size: 56px; line-height: 1; letter-spacing: -0.02em; }
+.wxText { display: grid; gap: 4px; min-width: 0; }
+.wxText b { font-size: 16px; font-weight: 600; line-height: 1.3; }
+.wxText small { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 12.5px; color: var(--on-night-muted); }
+.wxText small svg { color: var(--rain); }
+.wxHours { margin: 0; padding: 12px 0 0; list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; border-top: 1px solid var(--night-line); }
+.wxHours li { display: grid; justify-items: center; gap: 6px; padding: 8px 2px; border-radius: 12px; font-size: 12px; color: var(--on-night-muted); }
+.wxHours li:first-child { background: color-mix(in srgb, var(--rain) 10%, transparent); color: var(--on-night); }
+.wxHours svg { color: var(--rain); }
+.wxHours b { font-size: 14px; color: var(--on-night); font-weight: 600; }
+.wxHours small { font-family: var(--font-mono); font-size: 10.5px; color: var(--on-night-soft); }
+.wxTip { margin: 0; padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--rain) 9%, transparent); font-size: 13.5px; line-height: 1.5; color: var(--on-night-muted); }
+.wx[data-scene='thunder'] .wxIcon, .wx[data-scene='hot'] .wxIcon { background: color-mix(in srgb, var(--sun) 20%, transparent); color: var(--sun); }
+@media (prefers-reduced-motion: reduce) { .wxLive { animation: none; } }
+@media (max-width: 1039px) { .wx { margin-top: 8px; } }
+@media (max-width: 420px) { .wxTemp { font-size: 44px; } .wxIcon { width: 46px; height: 46px; } .wx { padding: 14px; } }
