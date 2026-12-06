@@ -33,7 +33,9 @@ export async function getOverview(db: Sql): Promise<AdminOverview> {
         (select count(*)::int from public.error_groups where status = 'open') as open_errors`,
   ])
   const [cron] = await db<{ started_at: Date; ok: boolean }[]>`
-    select started_at, ok from public.job_runs where step = 'tick' and finished_at is not null order by started_at desc limit 1`
+    select r.started_at, not exists (select 1 from public.job_runs f where not f.ok
+      and f.started_at between r.started_at - interval '1 minute' and r.started_at + interval '2 minutes') as ok
+    from (select started_at from public.job_runs where step = 'keep_alive' order by started_at desc limit 1) r`
   const [versions] = await db<{ rule_set: number | null; kit: number | null }[]>`
     select
       (select max(version) from public.rule_sets) as rule_set,
@@ -265,7 +267,9 @@ export async function getHealth(db: Sql): Promise<AdminHealth> {
     where n.nspname = 'public' and c.relkind = 'r'
     order by pg_total_relation_size(c.oid) desc limit 5`
   const [cron] = await db<{ started_at: Date; ok: boolean }[]>`
-    select started_at, ok from public.job_runs where step = 'tick' and finished_at is not null order by started_at desc limit 1`
+    select r.started_at, not exists (select 1 from public.job_runs f where not f.ok
+      and f.started_at between r.started_at - interval '1 minute' and r.started_at + interval '2 minutes') as ok
+    from (select started_at from public.job_runs where step = 'keep_alive' order by started_at desc limit 1) r`
   const [email] = await db<{ sent_today: number; budget: number; bounced: number; total: number }[]>`
     select
       (select count(*)::int from public.email_outbox where sent_at::date = current_date) as sent_today,
