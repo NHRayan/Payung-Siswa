@@ -1,8 +1,13 @@
 // Author: Nahid Hasan Rayan (NHR)
-import { HelpScreen } from './HelpScreen'
+import { Suspense } from 'react'
+import { AskScreen } from './AskScreen'
 
-export const metadata = { title: 'Help — Payung' }
+export const metadata = { title: 'Ask NHR · Payung Siswa' }
 
-export default async function HelpPage() {
-  return <HelpScreen />
+export default function HelpPage() {
+  return (
+    <Suspense>
+      <AskScreen />
+    </Suspense>
+  )
 }

@@ -24,10 +24,17 @@ const Schema = z.object({
   SMTP_PASS: z.string().transform((v) => v.replace(/\s+/g, '')).optional(),
   MAIL_FROM: z.string().trim().email().optional(),
   MAIL_FROM_NAME: z.string().trim().default('Payung Siswa'),
-  AI_PROVIDER: z.string().default('none'),
+  AI_PROVIDER: z.string().default('openrouter'),
   AI_BASE_URL: z.string().optional(),
+  /** Comma-separated OpenRouter model ids, first choice first. Defaults to the free models router. */
   AI_MODEL: z.string().optional(),
-  ASSISTANT_DAILY_CAP: z.string().default('200'),
+  OPENROUTER_API_KEY: z.string().trim().min(10).optional(),
+  /** Model calls per KL day for the whole site. The free OpenRouter tier allows about 50. */
+  ASSISTANT_DAILY_CAP: z.string().default('45'),
+  /** Web push (VAPID). Generate once with: npx web-push generate-vapid-keys */
+  VAPID_PUBLIC_KEY: z.string().trim().optional(),
+  VAPID_PRIVATE_KEY: z.string().trim().optional(),
+  VAPID_SUBJECT: z.string().trim().default('mailto:nhrayan@gmail.com'),
   OWNER_EMAIL: z.string().email().optional(),
 })
 export type Env = z.infer<typeof Schema>

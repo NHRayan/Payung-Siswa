@@ -26,7 +26,7 @@ export function proxy(request: NextRequest) {
 
 // Account first: every student page needs a session. Only the landing page, the account flow and the
 // legal pages are open. The cookie check only routes people; every API still verifies the session itself.
-const PUBLIC_PATHS = new Set(['', '/', '/sign-in', '/me/sign-in', '/terms', '/privacy', '/auth/callback'])
+const PUBLIC_PATHS = new Set(['', '/', '/sign-in', '/me/sign-in', '/auth/callback'])
 const LOCALE_PATH = /^\/(en|ms|zh-Hans|ar)(\/.*)?$/
 
 function requireAccount(request: NextRequest): NextResponse | null {

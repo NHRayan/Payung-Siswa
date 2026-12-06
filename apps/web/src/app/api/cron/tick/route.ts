@@ -6,6 +6,8 @@ import { CORE_STEPS, runAllSteps, stepContext, type JobStep, type StepOutcome } 
 import { checkKitLinks } from '@/lib/server/link-health'
 import { generateReminders, queueDueReminders } from '@/lib/server/reminders'
 import { sendOutbox } from '@/lib/server/email'
+import { mailChannel } from '@/lib/server/mailer'
+import { sendDuePush, webPushSender } from '@/lib/server/push'
 import { collectDigest, decideDigest } from '@/lib/server/digest'
 import { getRuleSet } from '@/lib/server/repo'
 import { getSettings } from '@/lib/server/settings'
@@ -43,17 +45,29 @@ const ALL_STEPS: readonly JobStep[] = [
     run: async (ctx) => {
       const budget = (await getSettings()).email_daily_budget
       const queued = await queueDueReminders(ctx.db, ctx.klDay)
-      if (queued > 0) await sendOutbox(ctx.db, budget)
+      if (queued > 0 && mailChannel() !== 'none') await sendOutbox(ctx.db, budget)
     },
   },
   {
     name: 'outbox_send',
     cadence: 'tick',
     run: async (ctx) => {
+      // With no mail channel set, email waits in the outbox instead of failing every hour.
+      if (mailChannel() === 'none') return
       const budget = (await getSettings()).email_daily_budget
       const results = await sendOutbox(ctx.db, budget)
       const failed = results.filter((r) => !r.ok).length
       if (failed > 0) throw new Error(`outbox: ${failed} failed send(s)`)
+    },
+  },
+  {
+    name: 'push_send',
+    cadence: 'tick',
+    run: async (ctx) => {
+      const send = webPushSender()
+      if (!send) return // VAPID keys not set: push is off, not failing
+      const r = await sendDuePush(ctx.db, ctx.nowMs, send)
+      if (r.failed > 0 && r.sent === 0) throw new Error(`push: ${r.failed} failed send(s)`)
     },
   },
   {

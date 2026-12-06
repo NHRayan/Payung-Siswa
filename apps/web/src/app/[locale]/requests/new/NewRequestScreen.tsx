@@ -2,7 +2,7 @@
 'use client'
 // New request: visit UTM International, talk to an International Student Society representative,
 // ask in writing, or request a verification letter. The student sees exactly what is shared before sending.
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useTranslations, useLocale } from 'next-intl'
 import { Building2, Users, MessageSquareText, FileText, ChevronRight, ArrowLeft, CircleCheck, Lock } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
@@ -36,6 +36,12 @@ export function NewRequestScreen() {
   const [day, setDay] = useState<string | null>(null)
   const [done, setDone] = useState<{ ref: string } | null>(null)
   const [key] = useState(newKey)
+
+  // Ask NHR hands a question over as ?ask=…; it opens the written-question path, still unsent.
+  useEffect(() => {
+    const ask = new URLSearchParams(window.location.search).get('ask')
+    if (ask) { setKind('question'); setMessage(ask.slice(0, 1000)); setStep(1) }
+  }, [])
 
   const types = useAppointmentTypes()
   const type = kind === 'visit' || kind === 'society'

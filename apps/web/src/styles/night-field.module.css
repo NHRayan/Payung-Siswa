@@ -15,3 +15,37 @@
 .s5 { mask: linear-gradient(90deg, transparent 0%, #000 20%, rgba(0, 0, 0, 0.55) 27%, #000 42%, transparent 48%, rgba(0, 0, 0, 0.13) 67%, #000 74%, #000 82%, rgba(0, 0, 0, 0.47) 88%, transparent 97%); }
 .dots { position: absolute; inset: 0; opacity: 0.18; background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--on-night) 50%, transparent) 1px, transparent 0); background-size: 20px 20px; }
 .content { position: relative; z-index: 1; }
+
+/* Motion: the rays drift and breathe, a slow beam sweeps across, the glow swells. Transforms and
+   opacity only, so it stays smooth on phones. Still for reduced motion. */
+.glow { animation: breathe 9s ease-in-out infinite alternate; transform-origin: 0 0; }
+.streak { animation: drift 14s ease-in-out infinite alternate; will-change: transform; }
+.s2 { animation-duration: 18s; animation-delay: -4s; }
+.s3 { animation-duration: 11s; animation-delay: -7s; animation-direction: alternate-reverse; }
+.s4 { animation-duration: 22s; animation-delay: -2s; }
+.s5 { animation-duration: 16s; animation-delay: -9s; animation-direction: alternate-reverse; }
+.beam {
+  position: absolute; inset: -20% -60%; opacity: 0.5; pointer-events: none;
+  background: linear-gradient(105deg, transparent 38%, color-mix(in srgb, var(--rain) 10%, transparent) 47%, color-mix(in srgb, var(--rain) 16%, transparent) 50%, color-mix(in srgb, var(--rain) 10%, transparent) 53%, transparent 62%);
+  animation: sweep 16s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes drift {
+  0% { transform: skewX(45deg) translateX(-7%); opacity: 0.08; }
+  50% { opacity: 0.17; }
+  100% { transform: skewX(45deg) translateX(7%); opacity: 0.1; }
+}
+@keyframes breathe { from { opacity: 0.82; transform: scale(1); } to { opacity: 1; transform: scale(1.12); } }
+@keyframes sweep { 0% { transform: translateX(-45%); } 55%, 100% { transform: translateX(45%); } }
+@media (prefers-reduced-motion: reduce) { .glow, .streak, .beam { animation: none; } .beam { opacity: 0; } }
+
+/* Weather tints on the landing sky. */
+.field[data-sky] .glow, .field[data-sky] .beam { transition: background 1.2s ease, opacity 1.2s ease; }
+.field[data-sky='sun'] .glow, .field[data-sky='hot'] .glow { background: radial-gradient(90% 90% at 85% 8%, color-mix(in srgb, var(--sun) 34%, var(--night)) 0%, var(--night) 100%); mask: none; }
+.field[data-sky='hot'] .glow { background: radial-gradient(100% 100% at 85% 8%, color-mix(in srgb, var(--rain) 42%, var(--night)) 0%, color-mix(in srgb, var(--ember) 10%, var(--night)) 55%, var(--night) 100%); }
+.field[data-sky='sun'] .beam, .field[data-sky='hot'] .beam { background: linear-gradient(105deg, transparent 38%, color-mix(in srgb, var(--sun) 14%, transparent) 50%, transparent 62%); }
+.field[data-sky='thunder'] .glow { background: radial-gradient(100% 100% at 30% 0%, color-mix(in srgb, var(--drizzle) 18%, var(--night)) 0%, var(--night) 100%); }
+.field[data-sky='thunder'] .streak { opacity: 0.2; animation-duration: 6s; }
+.field[data-sky='wind'] .streak { animation-duration: 5s; }
+.field[data-sky='cloud'] .glow { background: radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, var(--drizzle) 16%, var(--night)) 0%, var(--night) 100%); }
+.field[data-sky='night'] .glow { background: radial-gradient(70% 70% at 80% 10%, color-mix(in srgb, var(--drizzle) 14%, var(--night)) 0%, var(--night) 100%); }
+.field[data-sky='night'] .beam { opacity: 0.2; }

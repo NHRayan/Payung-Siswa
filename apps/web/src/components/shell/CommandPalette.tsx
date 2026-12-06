@@ -13,7 +13,7 @@ const ENTRIES = [
   ['home', '/home'], ['journey', '/plan'], ['ready', '/plan/ready'], ['requests', '/requests'], ['newRequest', '/requests/new'],
   ['letter', '/requests/new/letter'], ['documents', '/documents'], ['addDocument', '/welcome/documents'], ['scan', '/documents/scan'],
   ['offices', '/offices'], ['academic', '/academic'], ['medical', '/medical'], ['careNow', '/medical/now'], ['settings', '/me/settings'],
-  ['password', '/me/password'], ['feedback', '/feedback'], ['terms', '/terms'], ['privacy', '/privacy'],
+  ['password', '/me/password'], ['feedback', '/feedback'],
 ] as const
 
 const norm = (v: string) => v.toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N} ]/gu, '')
