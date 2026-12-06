@@ -38,7 +38,12 @@ export function StaffShell({ children }: { children: (status: Status) => ReactNo
             <nav className={st.nav} aria-label="Workspace">
               <a href="/staff">Queue</a>
               <a href="/staff/availability">Availability</a>
-              {status.data.isAdmin && <a href="/staff/team">Team</a>}
+              {status.data.isAdmin && <>
+                <a href="/staff/insights">Control Room</a>
+                <a href="/staff/users">Users</a>
+                <a href="/staff/feedback">Feedback</a>
+                <a href="/staff/team">Team</a>
+              </>}
             </nav>
           )}
           <button type="button" className={st.topLink} onClick={() => void signOut()}>Sign out</button>

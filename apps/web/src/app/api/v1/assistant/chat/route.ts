@@ -13,7 +13,7 @@ function providerConfig(): ProviderConfig | null {
   const e = env()
   if (!e.OPENROUTER_API_KEY || e.AI_PROVIDER === 'off') return null
   const models = (e.AI_MODEL ?? '').split(',').map((m) => m.trim()).filter(Boolean)
-  return { apiKey: e.OPENROUTER_API_KEY, models: models.length ? models : DEFAULT_MODELS, siteUrl: e.SITE_URL, timeoutMs: 15_000 }
+  return { apiKey: e.OPENROUTER_API_KEY, models: models.length ? models : DEFAULT_MODELS, siteUrl: e.SITE_URL, timeoutMs: 22_000 }
 }
 
 async function callsToday(): Promise<number> {

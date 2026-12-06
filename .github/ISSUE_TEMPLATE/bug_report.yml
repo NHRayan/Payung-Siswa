@@ -1,0 +1,35 @@
+# Author: Nahid Hasan Rayan (NHR)
+name: Something is wrong
+description: A bug, a wrong date or fact, or a page that does not work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for telling us. Please do not include passport numbers, matric numbers or document photos.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where
+      options: [Landing, Sign-in or account, Home or journey, Ask NHR, Requests, Documents, Reminders, Offices or medical, Staff workspace, Other]
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw instead.
+    validations: { required: true }
+  - type: input
+    id: url
+    attributes:
+      label: Page address
+      placeholder: https://payung-siswa.vercel.app/en/…
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device
+      options: [Phone (Android), Phone (iPhone), Laptop or desktop, Tablet]
+  - type: textarea
+    id: wrong-fact
+    attributes:
+      label: If a date, fee or fact is wrong, where is the correct one published?
+      description: A link to the official UTM, EMGS or Immigration page.

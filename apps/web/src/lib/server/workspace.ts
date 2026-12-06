@@ -94,3 +94,42 @@ export async function revokeRole(admin: string, b: RevokeRequest) {
 }
 
 export const listOffices = () => sql()`select id, coalesce(name->>'en', id) as name from public.offices order by 2`
+
+// ---------------------------------------------------------------------------
+// Password resets. Payung sends no email, so an admin sets a temporary password after checking
+// it is really the student (for example, a message from their account email). The password is
+// shown to the admin once and never stored or logged; the audit row records who, whom and why.
+
+export const ResetPasswordSchema = z.object({ email: z.string().trim().email().max(254), reason: z.string().trim().min(3).max(300) }).strict()
+export type ResetPasswordRequest = z.infer<typeof ResetPasswordSchema>
+
+/** 12 characters from an alphabet without look-alikes, always with letters and digits. */
+export function temporaryPassword(rand: (n: number) => Uint8Array = (n) => globalThis.crypto.getRandomValues(new Uint8Array(n))): string {
+  const letters = 'abcdefghjkmnpqrstuvwxyz'
+  const digits = '23456789'
+  const all = letters + digits
+  const b = rand(12)
+  const chars = Array.from(b, (x) => all[x % all.length]!)
+  chars[3] = digits[b[3]! % digits.length]!
+  chars[8] = letters[b[8]! % letters.length]!
+  return `${chars.slice(0, 4).join('')}-${chars.slice(4, 8).join('')}-${chars.slice(8).join('')}`
+}
+
+type UpdateUser = (id: string, attrs: { password: string }) => Promise<{ error: { message?: string } | null }>
+
+export async function resetPassword(admin: string, b: ResetPasswordRequest, update: UpdateUser): Promise<{ temporaryPassword: string; email: string }> {
+  const email = normaliseEmail(b.email)
+  const [u] = await sql()<{ id: string }[]>`select id from auth.users where lower(email) = ${email}`
+  if (!u) throw new ApiError('NOT_FOUND', 'No account uses that email.')
+  if (u.id === admin) throw new ApiError('CONFLICT', 'Change your own password in Settings instead.')
+  const [isAdmin] = await sql()<{ x: number }[]>`select 1 as x from public.admins where user_id = ${u.id}`
+  if (isAdmin) throw new ApiError('FORBIDDEN', 'Admin passwords cannot be reset here. Remove admin access first.')
+  const password = temporaryPassword()
+  const { error } = await update(u.id, { password })
+  if (error) {
+    console.error(JSON.stringify({ level: 'error', route: 'admin.team.password', msg: 'update failed' }))
+    throw new ApiError('INTERNAL', 'The password could not be changed. Try again.')
+  }
+  await sql()`select private.write_audit(${admin}, 'password.reset', ${u.id}, ${sql().json({ reason: b.reason })})`
+  return { temporaryPassword: password, email }
+}

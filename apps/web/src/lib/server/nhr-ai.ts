@@ -132,15 +132,25 @@ export async function callOpenRouter(messages: ReturnType<typeof buildMessages>,
         ...(fallbacks.length ? { models: cfg.models } : {}),
         messages,
         temperature: 0.2,
-        max_tokens: 700,
+        // The free router often picks reasoning models. Keep their thinking short and out of the
+        // reply, and leave enough room that the JSON answer is not cut off.
+        max_tokens: 1800,
+        reasoning: { effort: 'low', exclude: true },
         response_format: { type: 'json_object' },
       }),
     })
-    if (res.status === 429) throw new ProviderError('rate_limited', 'provider rate limited')
-    if (!res.ok) throw new ProviderError('http', `provider http ${res.status}`)
-    const body = (await res.json()) as { model?: string; choices?: { message?: { content?: string } }[]; usage?: { prompt_tokens?: number; completion_tokens?: number } }
-    const content = body.choices?.[0]?.message?.content ?? ''
-    if (!content.trim()) throw new ProviderError('empty', 'empty completion')
+    const body = (await res.json().catch(() => ({}))) as {
+      model?: string
+      error?: { code?: number | string; message?: string }
+      choices?: { finish_reason?: string; message?: { content?: string | null } }[]
+      usage?: { prompt_tokens?: number; completion_tokens?: number }
+    }
+    // OpenRouter can report a provider failure inside a 200 response.
+    if (res.status === 429 || body.error?.code === 429) throw new ProviderError('rate_limited', `rate limited: ${body.error?.message ?? ''}`.slice(0, 160))
+    if (!res.ok || body.error) throw new ProviderError('http', `http ${res.status} ${body.error?.code ?? ''}: ${body.error?.message ?? ''}`.slice(0, 160))
+    const choice = body.choices?.[0]
+    const content = choice?.message?.content ?? ''
+    if (!content.trim()) throw new ProviderError('empty', `empty completion (finish ${choice?.finish_reason ?? 'none'}, model ${body.model ?? '?'})`)
     return { content, model: body.model ?? model ?? 'unknown', tokensIn: body.usage?.prompt_tokens ?? null, tokensOut: body.usage?.completion_tokens ?? null }
   } catch (e) {
     if (e instanceof ProviderError) throw e
@@ -183,6 +193,8 @@ export async function answerQuestion(req: ChatRequest, deps: AnswerDeps): Promis
     call = await callOpenRouter(messages, deps.provider, deps.fetchImpl)
   } catch (e) {
     const kind = e instanceof ProviderError ? e.kind : 'http'
+    // Provider detail only: the question and the student's data are never logged.
+    console.error(JSON.stringify({ level: 'error', route: 'assistant.chat', msg: 'provider failed', kind, detail: e instanceof Error ? e.message.slice(0, 200) : null }))
     return { reply: offline(kind === 'timeout' ? 'timeout' : 'provider_error'), log: { ...base, outcome: 'error' } }
   }
   const logBase = { ...base, tokensIn: call.tokensIn, tokensOut: call.tokensOut, model: call.model }

@@ -44,3 +44,10 @@
   .topTitle { display: inline; }
   .formGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Phones: the workspace links get their own scrollable row under the brand. */
+@media (max-width: 760px) {
+  .topBar { height: auto; flex-wrap: wrap; row-gap: 4px; padding-block: 10px; }
+  .topTitle { display: none; }
+  .nav { order: 3; flex-basis: 100%; margin-inline-start: 0; padding-bottom: 2px; }
+}

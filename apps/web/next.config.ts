@@ -17,6 +17,13 @@ const config: NextConfig = {
   poweredByHeader: false,
   transpilePackages: ['@payung/contract', '@payung/engine'],
   serverExternalPackages: ['postgres', '@sentry/node', 'nodemailer'],
+  // The legacy admin pages now live in the staff workspace, behind the authenticator.
+  async redirects() {
+    return [
+      { source: '/admin', destination: '/staff/insights', permanent: false },
+      { source: '/admin/:path*', destination: '/staff/insights', permanent: false },
+    ]
+  },
   async headers() {
     return [
       { source: '/:path*', headers: security },

@@ -1,0 +1,9 @@
+# Author: Nahid Hasan Rayan (NHR)
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security issue privately
+    url: https://github.com/NHRayan/Payung-Siswa/blob/main/SECURITY.md
+    about: Please do not open public issues for vulnerabilities.
+  - name: Open Payung Siswa
+    url: https://payung-siswa.vercel.app
+    about: The live app.

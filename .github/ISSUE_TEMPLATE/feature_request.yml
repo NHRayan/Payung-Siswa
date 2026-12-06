@@ -1,0 +1,22 @@
+# Author: Nahid Hasan Rayan (NHR)
+name: Idea
+description: Something that would make the student journey easier
+labels: [idea]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: Who is struggling, with what, and when?
+    validations: { required: true }
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+    validations: { required: true }
+  - type: dropdown
+    id: who
+    attributes:
+      label: Who it helps
+      multiple: true
+      options: [Students, Society representatives, Office staff, Admins]
