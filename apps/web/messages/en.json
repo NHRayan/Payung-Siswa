@@ -298,7 +298,7 @@
     "signInTitle": "Welcome back",
     "signInLead": "Sign in with your email and password.",
     "forgotTitle": "Reset your password",
-    "forgotLead": "Enter your account email. If it has an account, we send a link to choose a new password.",
+    "forgotLead": "Payung never sends email, so an admin sets a new password for you.",
     "name": "Full name",
     "email": "Email",
     "emailHelp": "Any email works. Your @graduate.utm.my address is best, because UTM International writes to it too.",
@@ -318,20 +318,9 @@
     "create": "Create account",
     "createShort": "Create an account",
     "signIn": "Sign in",
-    "sendReset": "Send reset link",
     "haveAccount": "Already have an account?",
     "noAccount": "New to Payung?",
     "backToSignIn": "Back to sign in",
-    "confirm": {
-      "title": "Confirm your email",
-      "lead": "We sent a confirmation link to",
-      "help": "Open it on any device to finish creating your account. It can take a few minutes. Check spam if you do not see it."
-    },
-    "reset": {
-      "title": "Check your email",
-      "lead": "If an account exists, a reset link is on its way to",
-      "help": "Open the link, then choose a new password. Check spam if you do not see it within a few minutes."
-    },
     "newPasswordTitle": "Choose a new password",
     "newPassword": "New password",
     "savePassword": "Save password",
@@ -349,7 +338,14 @@
       "generic": "Something went wrong. Please try again.",
       "link": "That link has expired or was already used. Sign in with your password, or reset it.",
       "exists": "This email already has an account. Sign in with your password, or reset it if you do not remember it."
-    }
+    },
+    "signInAgree": "By signing in you agree to the",
+    "resetStep1": "Write to the admin from the email you signed up with.",
+    "resetStep2": "The admin checks it is you and sets a temporary password, usually within a day.",
+    "resetStep3": "Sign in with it, then choose your own password in Settings.",
+    "resetAsk": "Email the admin",
+    "resetSubject": "Payung Siswa password reset",
+    "resetBody": "Hello,\n\nPlease reset the password for my Payung Siswa account: {email}\n\nThank you."
   },
   "consent": {
     "title": "Choices for this phone",

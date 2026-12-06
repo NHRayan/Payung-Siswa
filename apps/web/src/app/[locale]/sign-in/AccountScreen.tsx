@@ -1,10 +1,10 @@
 // Author: Nahid Hasan Rayan (NHR)
 'use client'
 // Create an account (name, email, matric number, password, terms) or sign in with email and password.
-// Forgotten passwords go through Supabase's standard reset email.
+// Payung sends no email: accounts are ready at once, and an admin resets a forgotten password.
 import { useState, type FormEvent } from 'react'
 import { useTranslations } from 'next-intl'
-import { ArrowRight, Eye, EyeOff, Info, MailCheck } from 'lucide-react'
+import { ArrowRight, Eye, EyeOff, Info, KeyRound, Mail } from 'lucide-react'
 import { Link, useRouter } from '@/i18n/navigation'
 import { OnboardingFrame } from '@/components/onboarding/OnboardingFrame'
 import { LegalSheet } from '@/components/legal/LegalSheet'
@@ -14,7 +14,7 @@ import styles from '@/styles/onboarding.module.css'
 const STUDENT_DOMAIN = '@graduate.utm.my'
 const DRAFT_KEY = 'payung-onboarding-draft'
 type Mode = 'create' | 'signin' | 'forgot'
-type Done = null | 'confirm' | 'reset'
+const ADMIN_EMAIL = 'nhrayan@gmail.com'
 
 const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
 const strongEnough = (v: string) => v.length >= 8 && /[A-Za-z]/.test(v) && /\d/.test(v)
@@ -23,7 +23,6 @@ export function AccountScreen({ locale, mode: initial, linkError = false }: { lo
   const t = useTranslations('account')
   const router = useRouter()
   const [mode, setMode] = useState<Mode>(initial)
-  const [done, setDone] = useState<Done>(null)
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [matric, setMatric] = useState('')
@@ -48,7 +47,7 @@ export function AccountScreen({ locale, mode: initial, linkError = false }: { lo
   const show_ = (k: keyof typeof errs) => (tried ? errs[k] : null)
 
   function switchTo(m: Mode) {
-    setMode(m); setTried(false); setMessage(null); setDone(null)
+    setMode(m); setTried(false); setMessage(null)
   }
 
   async function post(path: string, body: unknown): Promise<{ ok: boolean; status: number; data: { signedIn?: boolean; error?: { message?: string } } }> {
@@ -74,34 +73,17 @@ export function AccountScreen({ locale, mode: initial, linkError = false }: { lo
         if (r.status === 409) { setExists(true); setMessage(t('errors.exists')); return }
         if (!r.ok) { setMessage(r.data.error?.message ?? t('errors.generic')); return }
         try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ displayName: name.trim(), matricNo: matric, terms: true })) } catch { /* private mode */ }
-        if (r.data.signedIn) enter()
-        else setDone('confirm')
+        enter()
       } else if (mode === 'signin') {
         const r = await post('/api/v1/me/password-sign-in', { email: addr, password })
         if (!r.ok) { setMessage(r.data.error?.message ?? t('errors.generic')); return }
         enter()
-      } else {
-        const r = await post('/api/v1/me/password-reset', { email: addr })
-        if (!r.ok) { setMessage(r.data.error?.message ?? t('errors.generic')); return }
-        setDone('reset')
       }
     } catch {
       setMessage(t('errors.offline'))
     } finally {
       setBusy(false)
     }
-  }
-
-  if (done) {
-    return (
-      <OnboardingFrame step="account" locale={locale}>
-        <span className={styles.doneIcon}><MailCheck size={28} strokeWidth={1.75} aria-hidden="true" /></span>
-        <h1 className={styles.title}>{t(`${done}.title`)}</h1>
-        <p className={styles.lead}>{t(`${done}.lead`)} <strong dir="ltr">{addr}</strong></p>
-        <p className={styles.help}>{t(`${done}.help`)}</p>
-        <button type="button" className={styles.ghost} onClick={() => switchTo('signin')}>{t('backToSignIn')}</button>
-      </OnboardingFrame>
-    )
   }
 
   const title = mode === 'create' ? t('createTitle') : mode === 'signin' ? t('signInTitle') : t('forgotTitle')
@@ -179,15 +161,36 @@ export function AccountScreen({ locale, mode: initial, linkError = false }: { lo
             <button type="button" className={styles.ghost} onClick={() => { setExists(false); setMode('forgot'); setMessage(null) }}>{t('forgot')}</button>
           </div>
         )}
-        <button type="submit" className={styles.primary} disabled={busy} aria-busy={busy}>
-          {mode === 'create' ? t('create') : mode === 'signin' ? t('signIn') : t('sendReset')}
-          <ArrowRight size={18} strokeWidth={2} aria-hidden="true" className={styles.flip} />
-        </button>
+        {mode === 'signin' && (
+          <p className={styles.help}>
+            {t('signInAgree')} <button type="button" className={styles.linkBtn} onClick={() => setLegal('terms')}>{t('termsLink')}</button> {t('and')} <button type="button" className={styles.linkBtn} onClick={() => setLegal('privacy')}>{t('privacyLink')}</button>.
+          </p>
+        )}
+        {mode === 'forgot' ? (
+          <div className={styles.resetCard}>
+            <span className={styles.resetIcon}><KeyRound size={20} strokeWidth={1.75} aria-hidden="true" /></span>
+            <ol className={styles.resetSteps}>
+              <li>{t('resetStep1')}</li>
+              <li>{t('resetStep2')}</li>
+              <li>{t('resetStep3')}</li>
+            </ol>
+            <a className={styles.primary} href={`mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent(t('resetSubject'))}&body=${encodeURIComponent(t('resetBody', { email: addr || '…' }))}`}>
+              <Mail size={18} strokeWidth={2} aria-hidden="true" />{t('resetAsk')}
+            </a>
+          </div>
+        ) : (
+          <button type="submit" className={styles.primary} disabled={busy} aria-busy={busy}>
+            {mode === 'create' ? t('create') : t('signIn')}
+            <ArrowRight size={18} strokeWidth={2} aria-hidden="true" className={styles.flip} />
+          </button>
+        )}
       </form>
       <LegalSheet kind={legal} onClose={() => setLegal(null)} />
       <p className={styles.switch}>
         {mode === 'create' ? (
           <>{t('haveAccount')} <button type="button" className={styles.linkBtn} onClick={() => switchTo('signin')}>{t('signIn')}</button></>
+        ) : mode === 'forgot' ? (
+          <button type="button" className={styles.linkBtn} onClick={() => switchTo('signin')}>{t('backToSignIn')}</button>
         ) : (
           <>{t('noAccount')} <button type="button" className={styles.linkBtn} onClick={() => switchTo('create')}>{t('createShort')}</button></>
         )}

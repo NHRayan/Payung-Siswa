@@ -97,7 +97,7 @@ type AdminAuth = {
     data: { properties?: { email_otp?: string; hashed_token?: string; verification_type?: string } | null } | null
     error: { status?: number; code?: string; message?: string } | null
   }>
-  createUser: (p: { email: string; email_confirm: boolean }) => Promise<{ error: { status?: number; code?: string; message?: string } | null }>
+  createUser: (p: { email: string; email_confirm: boolean; password?: string; user_metadata?: Record<string, unknown> }) => Promise<{ error: { status?: number; code?: string; message?: string } | null }>
 }
 
 function adminAuth(): AdminAuth {
@@ -198,34 +198,38 @@ export async function adoptSession(accessToken: string, refreshToken: string): P
 }
 
 // ---------------------------------------------------------------------------
-// Password accounts. With "Confirm email" off in Supabase, sign-up returns a session at once and
-// no email is needed. With it on, the student confirms through Supabase's standard link.
+// Password accounts. No email is ever sent: the free email allowance is about two messages an
+// hour for the whole project, so sign-up creates an already confirmed account through the admin
+// API and signs the student in at once. Forgotten passwords are reset by an admin.
 
-export const TERMS_VERSION = '2026-12-05'
+export const TERMS_VERSION = '2026-12-06'
 const BAD_LOGIN = 'Email or password is not right.'
+const EXISTS = 'An account with this email already exists. Sign in instead.'
 
 export interface SignUpInput { name: string; email: string; matric: string; password: string }
 
-export async function signUpWithPassword(input: SignUpInput): Promise<{ signedIn: boolean }> {
-  const e = env()
+export async function signUpWithPassword(input: SignUpInput, auth: AdminAuth = adminAuth()): Promise<{ signedIn: boolean }> {
   await backoff(`me.sign-up:e:${emailKey(input.email)}`, [3, 5, 7, 10])
-  const client = await sessionClient()
-  const { data, error } = await client.auth.signUp({
-    email: normaliseEmail(input.email),
+  const email = normaliseEmail(input.email)
+  const { error } = await auth.createUser({
+    email,
     password: input.password,
-    options: {
-      emailRedirectTo: `${e.SITE_URL.replace(/\/$/, '')}/api/v1/me/confirm`,
-      data: { display_name: input.name.trim(), matric_no: input.matric.trim().toUpperCase(), terms_version: TERMS_VERSION, terms_accepted_at: new Date().toISOString() },
+    email_confirm: true,
+    user_metadata: {
+      display_name: input.name.trim(),
+      matric_no: input.matric.trim().toUpperCase(),
+      terms_version: TERMS_VERSION,
+      terms_accepted_at: new Date().toISOString(),
     },
   })
   if (error) {
-    if (error.code === 'user_already_exists' || error.code === 'email_exists') throw new ApiError('CONFLICT', 'An account with this email already exists. Sign in instead.')
     if (error.code === 'weak_password') throw new ApiError('VALIDATION', 'Choose a stronger password: at least 8 characters with letters and numbers.')
-    throw mapSendError(error)
+    if (error.code === 'email_exists' || error.code === 'user_already_exists' || /already been registered/i.test(error.message ?? '')) throw new ApiError('CONFLICT', EXISTS)
+    console.error(JSON.stringify({ level: 'error', route: 'me.sign-up', msg: 'create user failed', status: error.status ?? null, code: error.code ?? null }))
+    throw new ApiError('INTERNAL', 'Could not create the account. Try again shortly.')
   }
-  // Supabase hides existing addresses by returning a user with no identities.
-  if (data.user && data.user.identities?.length === 0) throw new ApiError('CONFLICT', 'An account with this email already exists. Sign in instead.')
-  return { signedIn: Boolean(data.session) }
+  await signInWithPassword(email, input.password)
+  return { signedIn: true }
 }
 
 export async function signInWithPassword(email: string, password: string): Promise<void> {
@@ -237,14 +241,12 @@ export async function signInWithPassword(email: string, password: string): Promi
   await assertActive(data.user.id, client)
 }
 
-/** Same response whether or not the address has an account. */
+/**
+ * Kept for older clients. Payung sends no email, so this does nothing beyond the rate limit:
+ * an admin sets a temporary password from the staff workspace instead.
+ */
 export async function requestPasswordReset(email: string): Promise<void> {
-  const e = env()
   await backoff(`me.reset:e:${emailKey(email)}`, [1, 2, 3, 5])
-  const client = createClient(e.SUPABASE_URL, e.SUPABASE_ANON_KEY, { auth: { persistSession: false, autoRefreshToken: false } })
-  const { error } = await client.auth.resetPasswordForEmail(normaliseEmail(email), { redirectTo: `${e.SITE_URL.replace(/\/$/, '')}/en/auth/callback` })
-  if (error && (error.status === 429 || error.code === 'over_email_send_rate_limit' || error.code === 'over_request_rate_limit')) throw mapSendError(error)
-  if (error) console.error(JSON.stringify({ level: 'error', route: 'me.password-reset', msg: 'reset send failed', code: error.code ?? null }))
 }
 
 export async function changePassword(password: string): Promise<void> {
