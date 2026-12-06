@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { Quote as QuoteIcon, RefreshCw } from 'lucide-react'
 import { shuffledQuotes, type Quote } from '@/lib/quotes'
+import { act } from '@/lib/usage'
 import s from '@/styles/quote.module.css'
 
 const LAST_KEY = 'payung-last-quote'
@@ -38,7 +39,7 @@ export function QuoteCard() {
           <figcaption className={s.by}>{q.by}{q.note && <span>, {q.note}</span>}</figcaption>
         </figure>
       ) : <div className={s.placeholder} aria-hidden="true" />}
-      <button type="button" className={s.next} onClick={() => setI((n) => n + 1)} aria-label={t('another')}>
+      <button type="button" className={s.next} onClick={() => { setI((n) => n + 1); act('quote_another') }} aria-label={t('another')}>
         <RefreshCw size={15} aria-hidden="true" /><span>{t('another')}</span>
       </button>
     </section>

@@ -9,6 +9,7 @@ import { ConsentSheet } from '@/components/ConsentSheet'
 import { PwaRuntime } from '@/components/pwa'
 import { CatHost } from '@/components/pets/WalkingCat'
 import { PRIVACY_VERSION } from '@/lib/repo'
+import { view } from '@/lib/usage'
 import styles from '@/styles/locale-chrome.module.css'
 
 type LocaleChromeProps = {
@@ -25,6 +26,9 @@ export function LocaleChrome({ children, locale, staging, skipLabel }: LocaleChr
   const pathname = usePathname()
   const isMarketingLanding = pathname === '/'
   const isFocus = FOCUS_ROUTES.some((r) => r.test(pathname))
+
+  // Anonymous page counts for the admin's "what students use" view.
+  useEffect(() => { view(pathname) }, [pathname])
 
   useEffect(() => {
     // If Supabase sent the student to the site root (redirect URL not allow-listed), finish sign-in anyway.

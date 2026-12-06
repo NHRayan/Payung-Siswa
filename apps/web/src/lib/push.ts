@@ -1,5 +1,6 @@
 // Author: Nahid Hasan Rayan (NHR)
 'use client'
+import { act } from './usage'
 // Reminder notifications on this device. The browser gives a push subscription; Payung sends it
 // with the reminder times worked out from the plan, and the server delivers them when due, even
 // when Payung is closed. iPhone and iPad need Payung added to the Home Screen first (iOS 16.4+).
@@ -91,6 +92,7 @@ async function send(sub: PushSubscription, schedule: ScheduleItem[]): Promise<vo
 }
 
 export async function enablePush(store: Store, today: string): Promise<PushState> {
+  act('reminders_on')
   const key = await serverKey()
   if (!key) return 'not-configured'
   const permission = await Notification.requestPermission()

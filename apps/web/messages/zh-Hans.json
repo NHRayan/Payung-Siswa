@@ -699,5 +699,38 @@
     "docMeta": {
       "passportNoPages": "剩 {months} 个月 · 请填写空白页数"
     }
+  },
+  "academic": {
+    "lead": "在 MJIIT 学习所需的一切：学期日期、表格、指南、免费软件和联系人。",
+    "results": "{n} 个结果",
+    "noResults": "没有匹配项。试试更短的词，或问 NHR。",
+    "quickTitle": "最常用",
+    "browse": "按类型浏览",
+    "count": "{n} 项",
+    "open": "打开",
+    "note": "链接指向 UTM 和 MJIIT 官方页面。如有失效或过时，请通过发送反馈告诉我们。",
+    "sections": {
+      "semester": "本学期",
+      "forms": "表格和申请",
+      "guides": "指南和手册",
+      "software": "免费软件",
+      "people": "联系人"
+    },
+    "sectionLead": {
+      "semester": "校历、课程表、开设课程、课程链接和选课。",
+      "forms": "证明信、补选课、退课、学分转移、更改专业或个人资料。",
+      "guides": "本科手册、分步指南和学术条例。",
+      "software": "使用 UTM 邮箱免费获取 Microsoft 365、MATLAB、SPSS 等。",
+      "people": "专业协调员和学术办公室工作时间表。"
+    },
+    "kinds": {
+      "app": "在 Payung 内",
+      "portal": "门户",
+      "form": "表格",
+      "pdf": "PDF",
+      "guide": "指南",
+      "web": "网站",
+      "image": "信息图"
+    }
   }
 }

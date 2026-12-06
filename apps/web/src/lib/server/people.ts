@@ -160,3 +160,43 @@ export async function activitySummary(db: Sql): Promise<Activity> {
     roles: { admin: r?.admin ?? 0, iss: r?.iss ?? 0, utm_staff: r?.utm_staff ?? 0, student: Math.max(0, (r?.total ?? 0) - staff) },
   }
 }
+
+// ---------------------------------------------------------------- what students use
+
+export interface UsageRow { key: string; views7: number; visitors7: number; views30: number; prev7: number }
+export interface Usage {
+  today: { views: number; visitors: number }
+  week: { views: number; visitors: number }
+  daily: Array<{ day: string; views: number; visitors: number }>
+  pages: UsageRow[]
+  features: UsageRow[]
+}
+
+/** Anonymous page and feature counts from the usage beacon. Visitors are distinct per day. */
+export async function usageSummary(db: Sql): Promise<Usage> {
+  const rows = (name: string) => db<UsageRow[]>`
+    select props->>'key' as key,
+      count(*) filter (where day > ${db.unsafe(KL_TODAY)} - 7)::int as views7,
+      count(distinct (day, anon_id)) filter (where day > ${db.unsafe(KL_TODAY)} - 7)::int as visitors7,
+      count(*)::int as views30,
+      count(*) filter (where day <= ${db.unsafe(KL_TODAY)} - 7 and day > ${db.unsafe(KL_TODAY)} - 14)::int as prev7
+    from public.events
+    where name = ${name} and day > ${db.unsafe(KL_TODAY)} - 30 and props ? 'key'
+    group by 1 order by views30 desc, key limit 25`
+  const [pages, features, daily, totals] = await Promise.all([
+    rows('page_view'),
+    rows('feature_use'),
+    db<{ day: string; views: number; visitors: number }[]>`
+      select g.day::date::text as day, coalesce(e.views, 0)::int as views, coalesce(e.visitors, 0)::int as visitors
+      from generate_series(${db.unsafe(KL_TODAY)} - 13, ${db.unsafe(KL_TODAY)}, interval '1 day') g(day)
+      left join (select day, count(*) as views, count(distinct anon_id) as visitors from public.events where name = 'page_view' and day > ${db.unsafe(KL_TODAY)} - 14 group by day) e on e.day = g.day::date
+      order by 1`,
+    db<{ tv: number; tu: number; wv: number; wu: number }[]>`
+      select count(*) filter (where day = ${db.unsafe(KL_TODAY)})::int as tv,
+        count(distinct anon_id) filter (where day = ${db.unsafe(KL_TODAY)})::int as tu,
+        count(*)::int as wv, count(distinct (day, anon_id))::int as wu
+      from public.events where name = 'page_view' and day > ${db.unsafe(KL_TODAY)} - 7`,
+  ])
+  const t = totals[0]
+  return { today: { views: t?.tv ?? 0, visitors: t?.tu ?? 0 }, week: { views: t?.wv ?? 0, visitors: t?.wu ?? 0 }, daily, pages, features }
+}

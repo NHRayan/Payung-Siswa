@@ -699,5 +699,38 @@
     "docMeta": {
       "passportNoPages": "{months} bulan lagi · tambah halaman kosong"
     }
+  },
+  "academic": {
+    "lead": "Semua untuk pengajian anda di MJIIT di satu tempat: tarikh semester, borang, panduan, perisian percuma dan siapa yang boleh ditanya.",
+    "results": "{n, plural, =0 {Tiada hasil} other {# hasil}}",
+    "noResults": "Tiada padanan. Cuba perkataan lebih pendek, atau tanya NHR.",
+    "quickTitle": "Paling kerap digunakan",
+    "browse": "Ikut jenis",
+    "count": "{n} item",
+    "open": "Buka",
+    "note": "Pautan menuju ke halaman rasmi UTM dan MJIIT. Jika ada yang rosak atau lapuk, beritahu kami melalui Hantar maklum balas.",
+    "sections": {
+      "semester": "Semester ini",
+      "forms": "Borang dan permohonan",
+      "guides": "Panduan dan buku panduan",
+      "software": "Perisian percuma",
+      "people": "Orang untuk ditanya"
+    },
+    "sectionLead": {
+      "semester": "Kalendar, jadual waktu, kursus ditawarkan, pautan kelas dan pendaftaran kursus.",
+      "forms": "Surat, pendaftaran lewat, tarik diri, pindah kredit, tukar program atau butiran.",
+      "guides": "Buku panduan prasiswazah, panduan langkah demi langkah dan peraturan akademik.",
+      "software": "Microsoft 365, MATLAB, SPSS dan lain-lain, percuma dengan e-mel UTM.",
+      "people": "Penyelaras program dan jadual kerja pejabat akademik."
+    },
+    "kinds": {
+      "app": "Dalam Payung",
+      "portal": "Portal",
+      "form": "Borang",
+      "pdf": "PDF",
+      "guide": "Panduan",
+      "web": "Laman web",
+      "image": "Infografik"
+    }
   }
 }

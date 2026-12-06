@@ -433,7 +433,7 @@ cd apps/web && node tools/token-lint.mjs   # design tokens only, no stray colour
 - [x] **Round 2:** sign-up with no email, Ask NHR (AI and offline), web push reminders, weather landing
 - [x] **Round 3:** Control Room, Users, Feedback, audited password and authenticator resets
 - [x] **Round 4:** conversational Ask NHR with routing, follow-ups and opt-in memory; review queue, approved answers and feedback-ranked retrieval; training dataset export; profile sync so staff see names and matric numbers
-- [x] **Round 5:** one sign-in for everyone with the authenticator step for staff; People admin (activity, roles, resets); live weather card; Home quotes; legacy pages retired; Amber the cat
+- [x] **Round 5:** one sign-in for everyone with the authenticator step for staff; People admin (activity, roles, resets); live weather card; Home quotes; legacy pages retired; Amber the cat; Academic hub by document type; anonymous page and feature usage for admins
 - [ ] Full Malay, Chinese and Arabic translations of every screen (Ask NHR, sign-in and the new parts are done), plus the Malay Privacy Notice
 - [ ] Playwright end-to-end tests in CI, and removal of the remaining inline styles
 

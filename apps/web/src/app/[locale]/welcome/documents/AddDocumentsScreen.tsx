@@ -9,6 +9,7 @@ import { Link, useRouter } from '@/i18n/navigation'
 import { StatusChip } from '@/components/canopy/Canopy'
 import { useStore } from '@/lib/useStore'
 import { upsertObligation } from '@/lib/repo'
+import { act } from '@/lib/usage'
 import { ALL_DOCS, REQUIRED_DOCS, findDoc, requiredDocsDone, type DocKey } from '@/lib/renewal'
 import { dayLabel } from '@/lib/format'
 import styles from '@/styles/documents.module.css'
@@ -105,7 +106,7 @@ export function AddDocumentsScreen({ openType, manage = false }: { openType: str
       </section>
 
       <div className={styles.footer}>
-        <button type="button" className={styles.build} disabled={!ready} onClick={() => router.push(manage ? '/plan' : '/roadmap')}>
+        <button type="button" className={styles.build} disabled={!ready && !manage} onClick={() => router.push(manage ? '/plan' : '/roadmap')}>
           {manage ? t('manage.open') : t('build')}
           <ArrowRight size={18} strokeWidth={2} aria-hidden="true" className={styles.flip} />
         </button>
@@ -132,6 +133,7 @@ function TypeDates({ docKey, onDone }: { docKey: DocKey; onDone: () => void }) {
     setTried(true)
     if (!isValidDay(expiry) || !pagesOk) return
     upsertObligation({ type: docKey, expiry, blankPages: docKey === 'passport' ? pagesNum : null })
+    act(`document_saved_${docKey}`)
     onDone()
   }
 

@@ -213,3 +213,4 @@
 @media (prefers-reduced-motion: reduce) { .wxLive { animation: none; } }
 @media (max-width: 1039px) { .wx { margin-top: 8px; } }
 @media (max-width: 420px) { .wxTemp { font-size: 44px; } .wxIcon { width: 46px; height: 46px; } .wx { padding: 14px; } }
+.wxSky { margin: -6px 0 0; display: flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--on-night-soft); }

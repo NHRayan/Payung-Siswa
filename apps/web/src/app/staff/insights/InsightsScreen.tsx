@@ -5,7 +5,7 @@ import { useQuery } from '@tanstack/react-query'
 import { StaffShell } from '../StaffShell'
 import { call, ago, klTime, type Status } from '../api'
 import type { Insights } from '@/lib/server/insights'
-import type { Activity } from '@/lib/server/people'
+import type { Activity, Usage, UsageRow } from '@/lib/server/people'
 import ws from '@/styles/workspace.module.css'
 import c from '@/styles/control.module.css'
 
@@ -130,6 +130,81 @@ function People({ a }: { a: Activity }) {
   )
 }
 
+const PAGE: Record<string, string> = {
+  '/': 'Landing page', '/home': 'Home', '/plan': 'My journey', '/plan/ready': 'Ready to submit', '/roadmap': 'Roadmap ready',
+  '/requests': 'Requests', '/requests/new': 'New request', '/requests/new/letter': 'Verification letter', '/requests/:ref': 'A request',
+  '/academic': 'Academic', '/academic/semester': 'Academic: semester', '/academic/forms': 'Academic: forms', '/academic/guides': 'Academic: guides',
+  '/academic/software': 'Academic: software', '/academic/people': 'Academic: people', '/offices': 'Offices', '/medical': 'Medical',
+  '/medical/now': 'Care now', '/help': 'Ask NHR', '/documents': 'My documents', '/documents/scan': 'Scanner', '/me/settings': 'Settings',
+  '/feedback': 'Feedback', '/sign-in': 'Sign in', '/welcome/about': 'Onboarding: about you', '/welcome/documents': 'Onboarding: documents', '/more': 'More',
+}
+const FEATURE: Record<string, string> = {
+  ask_sent: 'Asked NHR a question', reminders_on: 'Turned on reminders', quote_another: 'Asked for another quote', weather_shuffle: 'Shuffled the sky',
+  academic_search: 'Searched Academic', request_visit: 'Requested a UTM International visit', request_society: 'Requested a Society chat',
+  request_question: 'Asked a question in writing', request_letter: 'Requested a letter',
+}
+const label = (map: Record<string, string>, key: string) => map[key] ?? key
+  .replace(/^document_saved_(.+)$/, 'Saved a document: $1').replace(/^academic_(.+)$/, 'Opened academic link: $1').replace(/^software_(.+)$/, 'Opened software: $1').replace(/_/g, ' ')
+
+function Trend({ r }: { r: UsageRow }) {
+  if (!r.prev7) return r.views7 ? <span className={c.trendUp}>new</span> : <span className={c.trendFlat}>·</span>
+  const pct = Math.round(((r.views7 - r.prev7) / r.prev7) * 100)
+  return <span className={pct > 0 ? c.trendUp : pct < 0 ? c.trendDown : c.trendFlat}>{pct > 0 ? '+' : ''}{pct}%</span>
+}
+
+function UsageTable({ title, rows, map, unit }: { title: string; rows: UsageRow[]; map: Record<string, string>; unit: string }) {
+  const top = Math.max(1, ...rows.map((r) => r.views30))
+  return (
+    <div>
+      <h3 className={c.subhead}>{title}</h3>
+      {rows.length === 0 ? <p className={ws.cardSub}>Nothing counted yet.</p> : (
+        <table className={c.usage}>
+          <thead><tr><th scope="col">{unit}</th><th scope="col">7 days</th><th scope="col">Visitors</th><th scope="col">30 days</th><th scope="col">vs last week</th></tr></thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.key}>
+                <th scope="row"><span className={c.usageName}>{label(map, r.key)}</span><span className={c.usageBar}><span style={{ width: `${Math.round((r.views30 / top) * 100)}%` }} /></span></th>
+                <td>{r.views7}</td><td>{r.visitors7}</td><td>{r.views30}</td><td><Trend r={r} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </div>
+  )
+}
+
+function UsageCard({ u }: { u: Usage }) {
+  const max = Math.max(1, ...u.daily.map((d) => d.views))
+  return (
+    <section className={ws.card} aria-labelledby="usage">
+      <div className={c.cardHead}>
+        <h2 id="usage" className={ws.cardTitle}>What students use</h2>
+        <span className={ws.cardSub}>Anonymous: no names, a visitor code that changes daily</span>
+      </div>
+      <div className={c.askGrid}>
+        <Kpi label="Page views today" value={String(u.today.views)} note={`${u.today.visitors} visitors`} />
+        <Kpi label="Page views, 7 days" value={String(u.week.views)} note={`${u.week.visitors} visitor-days`} />
+        <Kpi label="Most visited" value={u.pages[0] ? label(PAGE, u.pages[0].key) : '—'} note={u.pages[0] ? `${u.pages[0].views30} views in 30 days` : undefined} />
+        <Kpi label="Most used feature" value={u.features[0] ? label(FEATURE, u.features[0].key) : '—'} note={u.features[0] ? `${u.features[0].views30} times in 30 days` : undefined} />
+      </div>
+      <figure className={c.chart}>
+        <svg viewBox="0 0 700 120" role="img" aria-label={`Page views per day for 14 days, peak ${max}`}>
+          {u.daily.map((d, i) => {
+            const h = Math.round((d.views / max) * 90)
+            return <rect key={d.day} x={10 + i * 49} y={100 - h} width={34} height={h} rx={3} className={c.barActive}><title>{`${d.day}: ${d.views} views, ${d.visitors} visitors`}</title></rect>
+          })}
+          {u.daily.map((d, i) => (i % 2 === 1 ? <text key={d.day} x={27 + i * 49} y={116} textAnchor="middle" className={c.axis}>{d.day.slice(8)}</text> : null))}
+        </svg>
+      </figure>
+      <div className={c.split}>
+        <UsageTable title="Pages" rows={u.pages} map={PAGE} unit="Page" />
+        <UsageTable title="Features" rows={u.features} map={FEATURE} unit="Feature" />
+      </div>
+    </section>
+  )
+}
+
 function Health({ h }: { h: Insights['health'] }) {
   const rows: Array<[string, 'ok' | 'warn' | 'off', string]> = [
     ['Database', h.db.ok ? 'ok' : 'warn', `${h.db.latencyMs} ms`],
@@ -149,7 +224,7 @@ function Health({ h }: { h: Insights['health'] }) {
 }
 
 function Control({ me }: { me: Status }) {
-  const q = useQuery({ queryKey: ['insights'], enabled: me.isAdmin, queryFn: () => call<Insights & { activity: Activity | null }>('/api/v1/admin/insights'), refetchInterval: 60_000 })
+  const q = useQuery({ queryKey: ['insights'], enabled: me.isAdmin, queryFn: () => call<Insights & { activity: Activity | null; usage: Usage | null }>('/api/v1/admin/insights'), refetchInterval: 60_000 })
   if (!me.isAdmin) return <section className={ws.card}><p className={ws.cardSub}>Only admins can open the Control Room.</p></section>
   if (q.isPending) return <p className={ws.cardSub}>Loading…</p>
   if (q.error || !q.data) return <p className={ws.warn}>The Control Room could not load. Refresh the page.</p>
@@ -172,6 +247,7 @@ function Control({ me }: { me: Status }) {
       </section>
 
       {d.activity && <People a={d.activity} />}
+      {d.usage && <UsageCard u={d.usage} />}
 
       <div className={c.split}>
         <section className={ws.card} aria-labelledby="attn">

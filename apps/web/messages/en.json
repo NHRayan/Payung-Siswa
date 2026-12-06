@@ -1781,8 +1781,10 @@
     "sections": {
       "semester": "This semester",
       "getDone": "Get something done",
-      "guides": "Guides and rules",
-      "people": "People"
+      "guides": "Guides and handbooks",
+      "people": "People to ask",
+      "forms": "Forms and requests",
+      "software": "Free software"
     },
     "links": {
       "calendar": {
@@ -1904,6 +1906,30 @@
           "note": "Engineering simulation"
         }
       }
+    },
+    "lead": "Everything for your studies at MJIIT in one place: semester dates, forms, guides, free software and who to ask.",
+    "results": "{n, plural, =0 {No results} one {# result} other {# results}}",
+    "noResults": "Nothing matches. Try a shorter word, or ask NHR.",
+    "quickTitle": "Most used",
+    "browse": "Browse by type",
+    "count": "{n, plural, one {# item} other {# items}}",
+    "open": "Open",
+    "note": "Links go to official UTM and MJIIT pages. If one is broken or out of date, tell us through Send feedback.",
+    "sectionLead": {
+      "semester": "Calendar, timetable, courses offered, class links and course registration.",
+      "forms": "Letters, late registration, withdrawal, credit transfer, changes to your programme or details.",
+      "guides": "The undergraduate handbook, step-by-step guides and the academic regulations.",
+      "software": "Microsoft 365, MATLAB, SPSS and more, free with your UTM email.",
+      "people": "Programme coordinators and the academic office work schedule."
+    },
+    "kinds": {
+      "app": "In Payung",
+      "portal": "Portal",
+      "form": "Form",
+      "pdf": "PDF",
+      "guide": "Guide",
+      "web": "Website",
+      "image": "Infographic"
     }
   },
   "offices2": {
@@ -2373,7 +2399,7 @@
           "Account details you give us: name, email address, matric number and a password (stored only as a secure hash by our authentication provider). Later you may add your programme, study stage and language.",
           "What you choose to save: document types and expiry dates, passport blank pages, reminders, and your request and message history with offices and representatives.",
           "If you turn on notifications: the push address your browser gives us for that device, and the reminder titles and times your device schedules. Nothing from your documents is included.",
-          "Usage and technical data: pages opened, steps completed, whether answers helped, error reports, and basic device and browser information. This is used in aggregate and is not linked to your name, email, matric number or documents in our analytics.",
+          "Usage and technical data: pages opened, steps completed, whether answers helped, error reports, and basic device and browser information. This is used in aggregate and is not linked to your name, email, matric number or documents in our analytics. Page and feature counts use a visitor code that changes every day, so one person cannot be followed over time, and browsers that send Do Not Track or Global Privacy Control are not counted.",
           "Ask NHR: the questions you ask, with your name, matric number, email, phone and passport-like numbers and exact dates removed, and the answer given. These are stored without your user id so the team can review answers, write better ones and, later, train a model focused on UTM students. You can turn this off in Settings (Help improve Ask NHR). If you turn on \"Remember my conversations\", Payung also keeps, linked to your account, the topics you asked about, plans you mention (such as travelling home) and your last few questions, redacted the same way; turning it off deletes them.",
           "We do not collect your passport number, card numbers or bank details. Document photos and the text read from them stay on your phone and are deleted after reading. They are never uploaded."
         ]
@@ -2649,7 +2675,7 @@
       "fallback": "KL · monsoon season",
       "preview": "Preview · {scene}",
       "cycle": "Preview another sky",
-      "live": "Live",
+      "live": "Today's sky",
       "scene": {
         "thunder": "Thunderstorms",
         "rain": "Rain",
@@ -2678,7 +2704,8 @@
         "cloud": "Cloudy and mild. Comfortable for getting around campus.",
         "night": "Clear night. Offices are closed; plan tomorrow's visit with Payung.",
         "offline": "The live forecast is not available right now. KL's monsoon often brings afternoon storms, so an umbrella is a safe bet."
-      }
+      },
+      "skyNow": "Sky above: {scene} · tap shuffle for another"
     },
     "staff": {
       "lead": "Staff, Society representatives and admins:",

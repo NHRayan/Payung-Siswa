@@ -2,6 +2,7 @@
 'use client'
 // New request: visit UTM International, talk to an International Student Society representative,
 // ask in writing, or request a verification letter. The student sees exactly what is shared before sending.
+import { act } from '@/lib/usage'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslations, useLocale } from 'next-intl'
 import { Building2, Users, MessageSquareText, FileText, ChevronRight, ArrowLeft, CircleCheck, Lock } from 'lucide-react'
@@ -88,6 +89,7 @@ export function NewRequestScreen() {
     : true
 
   const submit = () => {
+    act(`request_${kind ?? 'sent'}`)
     if (!kind || !topic) return
     const subject = `${t(`subjectPrefix.${kind}`)}: ${topicLabel}`.slice(0, 120)
     const onSuccess = (r: { ref: string }) => setDone({ ref: r.ref })
