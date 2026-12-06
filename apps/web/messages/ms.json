@@ -332,7 +332,17 @@
     "rulesVersion": "Rules version",
     "contractVersion": "Contract version",
     "releaseSha": "Release",
-    "copySha": "Copy"
+    "copySha": "Copy",
+    "nhr": {
+      "title": "Tanya NHR",
+      "remember": "Ingat perbualan saya",
+      "rememberBody": "NHR menyimpan topik dan rancangan anda (tanpa maklumat peribadi) untuk menyusul. Mematikannya memadam semuanya.",
+      "improve": "Bantu tambah baik Tanya NHR",
+      "improveBody": "Soalan anda disimpan tanpa nama, nombor matrik, e-mel atau tarikh supaya pasukan boleh menulis jawapan yang lebih baik.",
+      "forget": "Lupakan apa yang NHR ingat",
+      "forgotten": "NHR telah melupakan perbualan anda.",
+      "failed": "Tidak dapat disimpan. Cuba lagi."
+    }
   },
   "errors": {
     "NETWORK": "Tiada sambungan. Data di telefon anda tidak terjejas.",
@@ -567,5 +577,76 @@
     "privacyRetentionBody": "Tarikh tamat tempoh setempat kekal dalam pelayar ini sehingga anda membuangnya atau memadam data laman. Draf janji temu, termasuk nota pilihan, juga kekal dalam pelayar ini sehingga anda memadam setiap draf atau memadam data laman.",
     "privacyChoicesTitle": "Pilihan anda",
     "privacyChoicesBody": "Anda boleh membuang tarikh setempat melalui skrin Dokumen dan memadam draf janji temu satu demi satu. Anda juga boleh memadam data laman dalam pelayar. Jangan masukkan pengenal peribadi ke dalam nota setempat. Eksport akaun, pemadaman dan kawalan persetujuan hanya terpakai apabila fungsi bersambung yang berkaitan tersedia."
+  },
+  "ask": {
+    "kicker": "Tanya NHR",
+    "title": "Soalan dijawab daripada <em>fakta yang disemak</em>",
+    "emptyPlan": "Mula dengan salah satu ini, atau tanya soalan anda sendiri.",
+    "emptyNoPlan": "Cuba salah satu ini, atau tanya soalan anda sendiri.",
+    "addDate": "Tambah tarikh tamat pas pelajar untuk mendapat tarikh anda sendiri",
+    "promise": {
+      "private": "Nama, nombor matrik dan tarikh anda tidak sampai kepada AI",
+      "offline": "Masih menjawab tanpa internet",
+      "sources": "{n} fakta dan panduan yang disemak"
+    },
+    "prompts": {
+      "myDates": "Bila tarikh pembaharuan saya?",
+      "when": "Bila saya patut memperbaharui pas pelajar?",
+      "bring": "Apa yang perlu saya bawa ke kaunter?",
+      "fees": "Berapa kos pembaharuan?",
+      "travel": "Bolehkah saya melancong semasa pasport di pejabat?",
+      "letters": "Bagaimana mendapatkan surat pengesahan?",
+      "sick": "Saya tidak sihat. Ke mana saya patut pergi?",
+      "passportBack": "Bila saya dapat pasport semula?",
+      "app": "Apa yang anda boleh bantu?"
+    },
+    "modeAi": "Jawapan AI",
+    "modeOffline": "Daripada fakta yang disemak",
+    "modeFaq": "Jawapan diluluskan",
+    "status": {
+      "partial": "Sebahagian disahkan",
+      "conflict": "Sumber tidak sepakat",
+      "needs_human": "Perlu bantuan orang",
+      "out_of_scope": "Belum diliputi",
+      "supported": "Disahkan"
+    },
+    "lead": "Tanya tentang pembaharuan, dokumen, yuran, pejabat, kesihatan atau cara Payung berfungsi. Soalan terus dijawab segera daripada halaman rasmi; soalan \"kenapa\" dan \"bagaimana jika\" mendapat penerangan AI daripada fakta yang sama.",
+    "sources": "Sumber",
+    "helped": "Adakah ini membantu?",
+    "thanks": "Terima kasih kerana memberitahu.",
+    "yes": "Ya, ini membantu",
+    "no": "Tidak, ini tidak membantu",
+    "askPerson": "Tanya seseorang",
+    "thinking": "NHR sedang berfikir",
+    "placeholder": "Tanya tentang pembaharuan, dokumen atau pejabat",
+    "send": "Hantar",
+    "disclaimer": "NHR ialah alat perancangan, bukan keputusan rasmi UTM atau Imigresen. Semak perkara penting dengan pejabat.",
+    "emergency": "Kecemasan 999",
+    "clear": "Kosongkan",
+    "verifiedFact": "Fakta disahkan",
+    "openSource": "Buka halaman rasmi",
+    "next": "Anda boleh tanya",
+    "why": "Apa yang salah?",
+    "reasons": {
+      "wrong": "Salah",
+      "unclear": "Kurang jelas",
+      "missing": "Ada yang tertinggal"
+    },
+    "memory": {
+      "title": "Mahu NHR ingat perbualan kita?",
+      "body": "NHR akan menyimpan topik lepas dan rancangan yang anda sebut, seperti pulang ke negara asal, supaya boleh menyusul kemudian. Nama, nombor matrik dan tarikh dibuang dahulu. Anda boleh matikan atau padam semuanya dalam Tetapan.",
+      "yes": "Ya, ingat",
+      "no": "Bukan sekarang",
+      "welcome": "Selamat kembali. Sambung dari tempat anda berhenti:",
+      "plan": "{goal}. Apa yang perlu saya ingat?",
+      "forget": "Lupakan ini",
+      "last": "Kali lepas anda bertanya: {q}"
+    },
+    "handoff": {
+      "title": "Tanya seseorang",
+      "lead": "Soalan anda masuk ke permintaan baharu. Tiada apa dihantar sehingga anda tekan Hantar di halaman seterusnya, dan anda boleh menyuntingnya dahulu.",
+      "note": "Pejabat melihat nama, nombor matrik dan teks ini. Mereka tidak melihat dokumen anda.",
+      "go": "Teruskan ke permintaan"
+    }
   }
 }

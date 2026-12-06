@@ -7,6 +7,10 @@ import { SOURCES } from '../renewal'
 export type Intent =
   | 'renewal' | 'documents' | 'fees' | 'submit' | 'collect' | 'travel'
   | 'insurance' | 'letters' | 'offices' | 'medical' | 'emergency' | 'academic' | 'software' | 'library'
+  | 'passport' | 'hospital' | 'app' | 'reminders' | 'requests' | 'privacy' | 'account'
+
+export const INTENTS: Intent[] = ['renewal', 'documents', 'fees', 'submit', 'collect', 'travel', 'insurance', 'letters', 'offices',
+  'medical', 'emergency', 'academic', 'software', 'library', 'passport', 'hospital', 'app', 'reminders', 'requests', 'privacy', 'account']
 
 export interface Fact {
   id: string
@@ -16,6 +20,10 @@ export interface Fact {
   url: string | null
   intents: Intent[]
   keywords: string[]
+  /** fact: an official statement. guide: how Payung itself works. answer: written by an admin. */
+  kind?: 'fact' | 'guide' | 'answer'
+  /** Example questions this item answers. Learned from the review queue for admin answers. */
+  phrases?: string[]
 }
 
 const PKU_URL = 'https://studentaffairs.utm.my/pusatkesihatan-kl/'
@@ -84,7 +92,7 @@ export const FACTS: Fact[] = [
   {
     id: 'libraries', title: 'Libraries', url: null, intents: ['library'],
     text: 'UTM KL Library: Monday to Friday 8:00 to 10:15 pm, Saturday and Sunday 8:00 to 5:00, 03-2615 4301. Menara Razak Library, Level 1: Monday to Saturday 8:00 to 5:00, 03-2180 5074.',
-    keywords: ['library', 'study', 'books', 'quiet', 'read'],
+    keywords: ['library', 'study', 'books', 'quiet', 'read', 'hours', 'open', 'perpustakaan'],
   },
   {
     id: 'academic-myutm', title: 'Registration slip and results', url: SOURCES.myutm, intents: ['academic', 'documents'],
@@ -92,6 +100,65 @@ export const FACTS: Fact[] = [
     keywords: ['myutm', 'results', 'slip', 'registration', 'transcript', 'grades', 'exam'],
   },
 ]
+
+// More official statements from the plan's verified sources (section 10).
+const EXTRA: Fact[] = [
+  {
+    id: 'passport-validity', title: 'Passport validity for renewal', url: SOURCES.renewal, intents: ['passport', 'renewal', 'documents'],
+    text: 'For the UTM submission your passport must be valid for more than 18 months and have more than 7 blank pages. If it does not, sort out the passport first and ask UTM International (isckl@utm.my) how to go ahead.',
+    keywords: ['passport', 'valid', 'validity', 'months', 'blank', 'pages', 'expire', 'expiring', 'new passport', 'embassy'],
+    phrases: ['my passport expires soon', 'how long must my passport be valid', 'not enough blank pages'],
+  },
+  {
+    id: 'utm-vs-emgs', title: 'UTM and EMGS lists differ', url: SOURCES.emgsDocs, intents: ['documents', 'passport'],
+    text: 'UTM asks for copies of every passport page, while the EMGS general guidance lists fewer pages. Follow the UTM checklist, because UTM checks what you hand in at the counter.',
+    keywords: ['emgs', 'every page', 'all pages', 'which pages', 'different', 'conflict', 'biodata'],
+    phrases: ['do I copy all passport pages', 'emgs says only biodata page'],
+  },
+  {
+    id: 'utmi-services', title: 'What UTM International handles', url: SOURCES.counterHours, intents: ['offices', 'renewal', 'insurance'],
+    text: 'UTM International (the UTMKL Services counter, Menara Razak Level 2) handles visa and student pass matters, passport collection, medical insurance, bank account letters and the i-Kad. Student services are at Level 2, not the Level 8 reception.',
+    keywords: ['utm international', 'utmi', 'bank', 'bank letter', 'who handles', 'level 8', 'level 2', 'isckl'],
+    phrases: ['where do I get a bank account letter', 'which office handles visa'],
+  },
+  {
+    id: 'panel-hospital-visit', title: 'Going to a panel hospital', url: 'https://visa.educationmalaysia.gov.my/media/cms_upload/3-List_of_Panel_Hospitals_2025.pdf', intents: ['hospital', 'insurance', 'medical'],
+    text: 'Bring your passport, i-Kad or student pass and your insurance card. Tell the counter you have international student insurance. The hospital may ask for a deposit for items the insurance does not cover. Keep every receipt, and ask UTM International if a claim is refused. Your insurer is on your EMGS insurance letter.',
+    keywords: ['hospital', 'panel', 'deposit', 'claim', 'receipt', 'admitted', 'cashless', 'insurance card', 'guarantee letter'],
+    phrases: ['what do I bring to the hospital', 'will insurance pay the hospital'],
+  },
+  {
+    id: 'panel-near-campus', title: 'Etiqa panel hospitals near campus', url: 'https://visa.educationmalaysia.gov.my/media/cms_upload/3-List_of_Panel_Hospitals_2025.pdf', intents: ['hospital', 'medical'],
+    text: 'Etiqa panel hospitals near campus include Hospital Pusrawi on Jalan Tun Razak (03-2687 5000), KPJ Tawakkal on Jalan Pahang Barat (03-4026 7777) and KPJ Sentosa KL on Jalan Chemur (03-4043 7166). The Medical page lists every panel hospital with its deposit.',
+    keywords: ['nearest hospital', 'near campus', 'pusrawi', 'tawakkal', 'sentosa', 'kpj', 'etiqa', 'which hospital'],
+    phrases: ['which hospital is near campus', 'nearest panel hospital'],
+  },
+  {
+    id: 'course-registration', title: 'Registering for courses', url: 'https://mjiit.utm.my/wp-content/uploads/2026/10/1.-Guideline-for-Course-Registration-v2.pdf', intents: ['academic'],
+    text: 'Register for courses in MyUTM (my.utm.my). MJIIT publishes a course registration guide and the list of courses offered; both are on the Academic page. Late registration uses the AMD late course registration form.',
+    keywords: ['register', 'registration', 'course', 'courses', 'subject', 'add course', 'late registration', 'enrol', 'enroll'],
+    phrases: ['how do I register for courses', 'I missed course registration'],
+  },
+  {
+    id: 'academic-forms', title: 'Academic forms', url: 'https://amd.utm.my/undergraduate-form/', intents: ['academic'],
+    text: 'Forms to withdraw from a course, transfer credits, change programme or change your student details are on the UTM AMD undergraduate forms page. The Academic page in Payung links each one directly.',
+    keywords: ['withdraw', 'drop', 'credit transfer', 'transfer credits', 'change programme', 'change program', 'change details', 'form', 'forms'],
+    phrases: ['how do I drop a course', 'how do I transfer credits'],
+  },
+  {
+    id: 'calendar-timetable', title: 'Calendar, timetable and handbook', url: 'https://amd.utm.my/academic-calendar/', intents: ['academic'],
+    text: 'The academic calendar is on the UTM AMD site and your timetable is on the MJIIT timetable checker. The 2026/2027 MJIIT undergraduate handbook explains programme rules. All three are linked on the Academic page.',
+    keywords: ['calendar', 'timetable', 'schedule', 'semester', 'handbook', 'holiday', 'break', 'exam week', 'class'],
+    phrases: ['when does the semester start', 'where is my timetable'],
+  },
+  {
+    id: 'pku-form', title: 'PKU medical protection form', url: 'https://forms.gle/UkSmfR8zK9o6db9a6', intents: ['medical'],
+    text: 'PKU, the UTM KL health centre, has a medical protection form for students, linked from the PKU page and the Medical page in Payung.',
+    keywords: ['medical protection', 'pku form', 'health form', 'medical form'],
+  },
+]
+FACTS.push(...EXTRA)
+for (const f of FACTS) f.kind ??= 'fact'
 
 export const FACT_BY_ID = new Map(FACTS.map((f) => [f.id, f]))
 
@@ -106,4 +173,7 @@ export const APP_ROUTES: Record<string, string> = {
   '/requests/new': 'Ask a person',
   '/requests/new/letter': 'Request a letter',
   '/academic': 'Academic links',
+  '/requests': 'My requests',
+  '/me/settings': 'Settings',
+  '/feedback': 'Send feedback',
 }

@@ -1,10 +1,14 @@
 // Author: Nahid Hasan Rayan (NHR)
-// Ask NHR. Signed-in students only. The offline engine always has an answer; the model is used
-// when a key is set and today's allowance is not used up. Only counts are logged, never text.
+// Ask NHR. Signed-in students only. Direct questions are answered at once from checked facts and
+// approved answers; questions that need an explanation go to the model while today's allowance
+// lasts. The question is stored redacted and without a user id (unless the student turned that
+// off) so the team can review and improve answers. With "Remember my conversations" on, a small
+// redacted context is kept for follow-ups.
 import { route } from '@/lib/server/http'
 import { env } from '@/lib/server/env'
 import { sql } from '@/lib/server/sql'
 import { answerQuestion, DEFAULT_MODELS, type ProviderConfig } from '@/lib/server/nhr-ai'
+import { getMemory, getPrefs, loadKnowledge, logQuestion, memoryContext, rememberTurn } from '@/lib/server/nhr-store'
 import { ChatRequestSchema, type ChatRequest } from '@/lib/nhr/types'
 
 export const maxDuration = 30
@@ -22,18 +26,33 @@ async function callsToday(): Promise<number> {
   return row?.n ?? 0
 }
 
-export const POST = route<ChatRequest>({ name: 'assistant.chat', auth: 'user', stateChanging: true, body: ChatRequestSchema, maxBytes: 4_096,
+const quiet = <T>(p: Promise<T>) => p.catch((e: unknown) => {
+  console.error(JSON.stringify({ level: 'error', route: 'assistant.chat', msg: 'store failed', detail: e instanceof Error ? e.message.slice(0, 160) : null }))
+  return undefined
+})
+
+export const POST = route<ChatRequest>({ name: 'assistant.chat', auth: 'user', stateChanging: true, body: ChatRequestSchema, maxBytes: 8_192,
   rate: { scope: 'assistant.chat', max: 20, windowSec: 600, by: 'user' } },
-  async ({ body, ipHash }) => {
+  async ({ body, ipHash, user }) => {
     const started = performance.now()
+    const db = sql()
     const provider = providerConfig()
     const cap = Number(env().ASSISTANT_DAILY_CAP) || 45
-    const withinCap = provider ? (await callsToday()) < cap : false
-    const { reply, log } = await answerQuestion(body, { provider, withinCap })
+    const [withinCap, knowledge, prefs] = await Promise.all([
+      provider ? callsToday().then((n) => n < cap) : Promise.resolve(false),
+      loadKnowledge(db).catch(() => undefined),
+      getPrefs(db, user!.id).catch(() => ({ remember: false, improve: false })),
+    ])
+    const memory = prefs.remember ? await getMemory(db, user!.id).catch(() => null) : null
+    const { reply, log, goal } = await answerQuestion(body, { provider, withinCap, knowledge, memory: memory ? memoryContext(memory) : null })
+    const latencyMs = Math.round(performance.now() - started)
     const calledModel = log.model !== null || log.outcome === 'error'
-    await sql()`insert into public.ai_calls (provider, intent, mode, outcome, validation_ok, tokens_in, tokens_out, latency_ms, reply_id, locale, ip_hash)
-      values (${calledModel ? 'openrouter' : 'offline'}, ${log.intent}, ${reply.mode === 'ai' ? 'ai' : 'lite'}, ${log.outcome}, ${log.validationOk},
-        ${log.tokensIn}, ${log.tokensOut}, ${Math.round(performance.now() - started)}, ${reply.id}, ${body.locale}, ${ipHash})`
-      .catch(() => undefined)
+    await Promise.all([
+      quiet(db`insert into public.ai_calls (provider, intent, mode, outcome, validation_ok, tokens_in, tokens_out, latency_ms, reply_id, locale, ip_hash)
+        values (${calledModel ? 'openrouter' : 'offline'}, ${log.intent}, ${reply.mode === 'ai' ? 'ai' : 'lite'}, ${log.outcome}, ${log.validationOk},
+          ${log.tokensIn}, ${log.tokensOut}, ${latencyMs}, ${reply.id}, ${body.locale}, ${ipHash})`),
+      prefs.improve ? quiet(logQuestion(db, { question: body.question, reply, locale: body.locale, model: log.model, latencyMs, trainable: true })) : null,
+      prefs.remember && reply.kind !== 'emergency' ? quiet(rememberTurn(db, user!.id, { q: body.question, a: reply.answer, intents: reply.intents ?? [], goal })) : null,
+    ])
     return Response.json(reply, { headers: { 'cache-control': 'no-store' } })
   })
