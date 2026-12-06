@@ -164,3 +164,23 @@ describe('offline engine', () => {
     expect(r.uncertainty).toMatch(/UTM International/)
   })
 })
+
+describe('provider quirks', () => {
+  it('falls back when OpenRouter reports an error inside a 200 response', async () => {
+    const fetchImpl = vi.fn(async () => new Response(JSON.stringify({ error: { code: 502, message: 'upstream failed' } }), { status: 200 })) as unknown as typeof fetch
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const { reply } = await answerQuestion({ question: 'How much is the fee?', locale: 'en', plan: null }, { provider, withinCap: true, fetchImpl })
+    expect(reply).toMatchObject({ mode: 'offline', reason: 'provider_error' })
+    expect(String(spy.mock.calls[0]?.[0])).toContain('upstream failed')
+    spy.mockRestore()
+  })
+
+  it('asks reasoning models to keep thinking short and out of the reply', async () => {
+    let sent: Record<string, unknown> = {}
+    const fetchImpl = modelSays({ answer: 'The admin fee is RM30.', answer_status: 'supported', citations: ['renewal-fees'], next_actions: [], uncertainty: null, requires_human: false }, (b) => { sent = b })
+    const { reply } = await answerQuestion({ question: 'How much is the fee?', locale: 'en', plan: null }, { provider, withinCap: true, fetchImpl })
+    expect(reply.mode).toBe('ai')
+    expect(sent.reasoning).toEqual({ effort: 'low', exclude: true })
+    expect(sent.max_tokens).toBeGreaterThanOrEqual(1500)
+  })
+})

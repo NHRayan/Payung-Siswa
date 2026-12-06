@@ -85,8 +85,51 @@ function Team({ me }: { me: Status }) {
             <input className={s.input} maxLength={300} value={reason} onChange={(e) => setReason(e.target.value)} required /></label>
           <button className={ws.btnPrimary} disabled={busy || !email || reason.trim().length < 3}>Give access</button>
         </form>
+        <ResetPassword />
       </div>
     </>
+  )
+}
+
+/** Sets a temporary password for someone who forgot theirs. Shown once, here only. */
+function ResetPassword() {
+  const [email, setEmail] = useState('')
+  const [reason, setReason] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [done, setDone] = useState<{ email: string; temporaryPassword: string } | null>(null)
+  const [copied, setCopied] = useState(false)
+
+  async function submit(e: FormEvent) {
+    e.preventDefault()
+    if (!window.confirm(`Set a new temporary password for ${email}? Their current password stops working.`)) return
+    setBusy(true); setError(null); setDone(null); setCopied(false)
+    try {
+      setDone(await call<{ email: string; temporaryPassword: string }>('/api/v1/admin/team/password', { method: 'POST', body: JSON.stringify({ email, reason }) }))
+      setEmail(''); setReason('')
+    } catch (err) { setError(err instanceof StaffError ? err.message : 'Something went wrong. Try again.') }
+    finally { setBusy(false) }
+  }
+
+  return (
+    <form className={ws.card} onSubmit={submit} aria-labelledby="reset">
+      <h2 id="reset" className={ws.cardTitle}>Reset a password</h2>
+      <p className={ws.cardSub}>For a student or staff member who forgot theirs. Check it is really them first, for example a message from their account email.</p>
+      <label className={s.field}><span className={s.label}>Their account email</span>
+        <input type="email" className={s.input} value={email} onChange={(e) => setEmail(e.target.value)} dir="ltr" required /></label>
+      <label className={s.field}><span className={s.label}>How you checked it is them (kept in the audit log)</span>
+        <input className={s.input} maxLength={300} value={reason} onChange={(e) => setReason(e.target.value)} required /></label>
+      <button className={ws.btnPrimary} disabled={busy || !email || reason.trim().length < 3}>Set a temporary password</button>
+      {error && <p className={ws.warn} role="alert">{error}</p>}
+      {done && (
+        <div role="status" className={ws.cardSub}>
+          <p>Temporary password for <strong dir="ltr">{done.email}</strong>. It is shown only now:</p>
+          <p><code dir="ltr" style={{ fontSize: 18, letterSpacing: '0.04em' }}>{done.temporaryPassword}</code>{' '}
+            <button type="button" className={ws.linkBtn} onClick={() => { void navigator.clipboard?.writeText(done.temporaryPassword).then(() => setCopied(true)) }}>{copied ? 'Copied' : 'Copy'}</button></p>
+          <p>Send it to them privately. They sign in with it, then choose their own password in Settings.</p>
+        </div>
+      )}
+    </form>
   )
 }
 
