@@ -2636,5 +2636,57 @@
         "hint": "What we keep and why"
       }
     }
+  },
+  "ask": {
+    "kicker": "Ask NHR",
+    "title": "Questions answered from <em>checked facts</em>",
+    "lead": "Ask about your renewal, documents, fees, offices or health. NHR answers from official UTM pages and works out your own dates.",
+    "promise": {
+      "private": "Your name, matric and dates never reach the AI",
+      "sources": "{n} verified facts",
+      "offline": "Still answers offline"
+    },
+    "emptyPlan": "Start with one of these, or ask your own question.",
+    "emptyNoPlan": "Try one of these, or ask your own question.",
+    "addDate": "Add your student pass expiry to get your own dates",
+    "prompts": {
+      "myDates": "What are my renewal dates?",
+      "when": "When should I renew my student pass?",
+      "bring": "What do I bring to the counter?",
+      "fees": "How much does renewal cost?",
+      "travel": "Can I travel while my passport is with the office?",
+      "letters": "How do I get my verification letter?",
+      "sick": "I feel sick. Where do I go?",
+      "passportBack": "When do I get my passport back?"
+    },
+    "modeAi": "AI answer",
+    "modeOffline": "Answered offline",
+    "status": {
+      "partial": "Partly verified",
+      "conflict": "Sources disagree",
+      "needs_human": "Needs a person",
+      "out_of_scope": "Not covered yet",
+      "supported": "Verified"
+    },
+    "sources": "Sources",
+    "helped": "Did this help?",
+    "thanks": "Thanks for telling us.",
+    "yes": "Yes, this helped",
+    "no": "No, this did not help",
+    "askPerson": "Ask a person",
+    "thinking": "NHR is thinking",
+    "placeholder": "Ask about your renewal, documents or offices",
+    "send": "Send",
+    "disclaimer": "NHR is a planning aid, not an official UTM or Immigration decision. Check anything important with the office.",
+    "emergency": "Emergency 999",
+    "clear": "Clear",
+    "verifiedFact": "Verified fact",
+    "openSource": "Open the official page",
+    "handoff": {
+      "title": "Ask a person",
+      "lead": "Your question goes into a new request. Nothing is sent until you press Send on the next page, and you can edit it first.",
+      "note": "The office sees your name, matric number and this text. They do not see your documents.",
+      "go": "Continue to the request"
+    }
   }
 }
