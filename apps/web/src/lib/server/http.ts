@@ -1,4 +1,5 @@
 // Author: Nahid Hasan Rayan (NHR)
+import { touchActivity } from './people'
 import { createHash, randomUUID } from 'node:crypto'
 import { after } from 'next/server'
 import type { z } from 'zod'
@@ -89,6 +90,8 @@ export function route<B = undefined>(opts: RouteOpts, handler: Handler<B>) {
       const user = opts.auth && opts.auth !== 'none' ? await getUser(req) : null
       if ((opts.auth === 'user' || opts.auth === 'admin') && !user) throw new ApiError('UNAUTHENTICATED', 'Sign in required.')
       if (user && opts.rate.by === 'user') await limit(`${opts.rate.scope}:u:${user.id}`, opts.rate.max, opts.rate.windowSec)
+      // Who was active, and when: at most one small write per person every few minutes.
+      if (user) { const id = user.id; try { after(() => touchActivity(sql(), id)) } catch { /* outside a request: skip */ } }
       if (opts.stateChanging && opts.auth !== 'admin' && (await getSettings()).maintenance) throw new ApiError('MAINTENANCE', 'The service is in maintenance. Reading still works.')
       let body: unknown
       // A body schema on a GET route would be a mistake (GETs carry no body);
