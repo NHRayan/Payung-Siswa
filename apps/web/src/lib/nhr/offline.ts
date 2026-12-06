@@ -158,7 +158,9 @@ export function answerOffline(input: { question: string; plan: PlanSummary | nul
     }
   }
 
-  const top = facts.slice(0, 2)
+  // A second fact joins only when it is about the same main topic as the question.
+  const primary = intents[0] ?? facts[0]!.intents[0]!
+  const top = [facts[0]!, ...facts.slice(1, 2).filter((f) => f.intents.includes(primary))]
   const personal = plan && (intents.includes('renewal') || intents.includes('submit')) ? renewalLine(plan) : null
   const general = top.map((f) => f.text).join(' ')
   const needsDate = !plan && (intents.includes('renewal') || intents.includes('submit'))

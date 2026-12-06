@@ -11,17 +11,19 @@ import { AsciiMonsoon } from '@/components/ui/ascii-monsoon'
 import { LanguageMenu } from '@/components/locale/LanguageMenu'
 import { SiteCredit } from '@/components/site/SiteCredit'
 import { KlClock } from '@/components/marketing/KlClock'
+import { WeatherChip } from '@/components/marketing/WeatherChip'
+import { klSky } from '@/lib/server/weather'
 import s from '@/styles/landing.module.css'
 
 const PRIVACY = ['p1', 'p2', 'p3'] as const
 const SOURCES = ['registrar', 'utmi', 'emgs', 'pku', 'mjiit'] as const
 
 export default async function Landing({ locale }: { locale: string }) {
-  const t = await getTranslations({ locale, namespace: 'home4' })
+  const [t, sky] = await Promise.all([getTranslations({ locale, namespace: 'home4' }), klSky()])
   return (
     <div className={s.site}>
-      <NightField as="header" innerClassName={s.hero} labelledBy="hero-title">
-        <AsciiMonsoon className={s.monsoon} />
+      <NightField as="header" id="sky" sky={sky.scene} innerClassName={s.hero} labelledBy="hero-title">
+        <AsciiMonsoon className={s.monsoon} scene={sky.scene} />
         <span className={`${s.corner} ${s.tl}`} aria-hidden="true" /><span className={`${s.corner} ${s.tr}`} aria-hidden="true" />
         <span className={`${s.corner} ${s.bl}`} aria-hidden="true" /><span className={`${s.corner} ${s.br}`} aria-hidden="true" />
 
@@ -41,9 +43,10 @@ export default async function Landing({ locale }: { locale: string }) {
           <Link href="/sign-in" className={s.cta}>{t('cta')}<ArrowRight size={18} strokeWidth={2} aria-hidden="true" className={s.flip} /></Link>
         </div>
 
-        <div className={s.status} aria-hidden="true">
-          <span><KlClock /></span>
-          <a href="#rule" className={s.scroll}>{t('scroll')}<ArrowDown size={14} /></a>
+        <div className={s.status}>
+          <span className={s.clock} aria-hidden="true"><KlClock /></span>
+          <WeatherChip sky={sky} />
+          <a href="#rule" className={s.scroll} aria-hidden="true" tabIndex={-1}>{t('scroll')}<ArrowDown size={14} /></a>
         </div>
       </NightField>
 

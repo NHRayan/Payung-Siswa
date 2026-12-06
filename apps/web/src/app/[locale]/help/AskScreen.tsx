@@ -168,7 +168,6 @@ export function AskScreen() {
             <div className={s.answerHead}><span className={s.avatar} aria-hidden="true">N</span><span className={s.dots}><i /><i /><i /></span></div>
           </div>
         )}
-        <div ref={endRef} />
       </section>
 
       <form className={s.composer} onSubmit={submit}>
@@ -185,6 +184,7 @@ export function AskScreen() {
           {thread.length > 0 && <button type="button" className={s.clear} onClick={clear}><Trash2 size={14} aria-hidden="true" />{t('clear')}</button>}
         </div>
       </div>
+      <div ref={endRef} />
 
       <Sheet open={Boolean(source)} onClose={() => setSource(null)} title={source?.title ?? ''} variant="drawer">
         {source && (

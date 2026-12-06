@@ -16,6 +16,7 @@ import { dayLabel, longDayLabel } from '@/lib/format'
 import { useCases, useAppointments, kindOf, shownStatus, STATUS_TONE } from '@/lib/requests'
 import { NightLayers } from '@/components/ui/night-field'
 import { Reveal } from '@/components/ui/reveal'
+import { PushNudge } from '@/components/PushNudge'
 import styles from '@/styles/workspace.module.css'
 
 const PROMPTS = ['p1', 'p2', 'p3'] as const
@@ -86,6 +87,8 @@ export function HomeScreen() {
           ))}
         </ul>
       </section>
+
+      {plan && <PushNudge />}
 
       {plan && <Insights plan={plan} today={today} />}
 

@@ -2533,9 +2533,6 @@
       "pku": "UTM KL Health Centre",
       "mjiit": "MJIIT Academic Office"
     },
-    "footerLabel": "Legal",
-    "terms": "Terms of Use",
-    "privacyLink": "Privacy Notice",
     "try": {
       "label": "Student pass expiry",
       "inDays": "in {n} days",
@@ -2569,7 +2566,7 @@
       "pairs": [
         {
           "q": "Can I travel home in January?",
-          "a": "Not while your renewal is being processed. Your passport stays with Immigration for about 4 to 6 weeks, so plan trips after it is returned."
+          "a": "Your passport stays with the office for 4 to 6 weeks while the renewal is processed, so plan trips after you collect it. There is no verified travel rule, so check with UTM International before booking."
         },
         {
           "q": "Where do I submit my renewal?",
@@ -2588,6 +2585,24 @@
         "Verification and attendance letters",
         "RM30 admin fee receipt"
       ]
+    },
+    "weather": {
+      "now": "KL {temp}° · {scene} now",
+      "coming": "KL {temp}° · {scene} from {time}",
+      "fallback": "KL · monsoon season",
+      "preview": "Preview · {scene}",
+      "cycle": "Preview another sky",
+      "live": "Live",
+      "scene": {
+        "thunder": "Thunderstorms",
+        "rain": "Rain",
+        "drizzle": "Light rain",
+        "wind": "Windy",
+        "hot": "Hot and sunny",
+        "sun": "Sunny",
+        "cloud": "Cloudy",
+        "night": "Clear night"
+      }
     }
   },
   "palette": {
@@ -2722,5 +2737,12 @@
       "note": "The office sees your name, matric number and this text. They do not see your documents.",
       "go": "Continue to the request"
     }
+  },
+  "nudge": {
+    "title": "Never miss a renewal date.",
+    "body": "Get reminders on this phone, even when Payung is closed.",
+    "turnOn": "Turn on reminders",
+    "how": "Show me how",
+    "dismiss": "Not now"
   }
 }

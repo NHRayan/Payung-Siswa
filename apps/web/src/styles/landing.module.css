@@ -163,3 +163,17 @@
   .tryOn, .pulseOn, .caret { animation: none; }
   .tile:hover { transform: none; }
 }
+
+/* Live weather in the hero's status bar */
+.clock { display: none; }
+.weather { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.weatherNow { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding-inline: 12px; border-radius: 999px; border: 1px solid var(--night-line); background: color-mix(in srgb, var(--night) 55%, transparent); color: var(--on-night); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.weatherNow svg { flex: none; color: var(--rain); }
+.weatherBtn { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 32px; height: 32px; padding-inline: 8px; border-radius: 999px; border: 1px solid var(--night-line); background: transparent; color: var(--on-night-soft); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; }
+.weatherBtn:hover { border-color: var(--rain); color: var(--rain); }
+.weatherBtn:focus-visible { outline: 2px solid var(--rain); outline-offset: 2px; }
+.status .scroll { display: none; }
+@media (min-width: 720px) {
+  .clock { display: inline; }
+  .status .scroll { display: inline-flex; }
+}

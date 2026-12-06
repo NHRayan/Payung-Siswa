@@ -1,0 +1,13 @@
+/* Author: Nahid Hasan Rayan (NHR) */
+.nudge { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px 12px; padding: 14px 16px; border-radius: 18px; background: var(--mist); border: 1px solid color-mix(in srgb, var(--rain) 35%, transparent); }
+.icon { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; background: var(--night); color: var(--rain); }
+.text { margin: 0; font-size: 14px; line-height: 1.5; color: var(--txt-secondary); }
+.text strong { color: var(--txt-primary); }
+.btn { grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; min-height: 40px; padding-inline: 16px; border-radius: 12px; border: 0; background: var(--canopy); color: var(--on-night); font: inherit; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; }
+.btn:disabled { opacity: 0.6; }
+.close { grid-row: 1; grid-column: 3; display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; border: 0; background: transparent; color: var(--txt-muted); cursor: pointer; }
+@media (min-width: 720px) {
+  .nudge { grid-template-columns: auto 1fr auto auto; }
+  .btn { grid-column: auto; grid-row: 1; }
+  .close { grid-column: auto; }
+}
