@@ -266,7 +266,32 @@ sequenceDiagram
 | Always answers | The offline engine handles no key, the daily cap, timeouts, 429s, invalid replies and no signal. |
 | Emergencies never wait | Questions about emergencies go straight to 999 and PKU, without calling the model. |
 
-All of these are [evaluation tests](apps/web/src/lib/server/__tests__/nhr-ai.test.ts) that run in CI.
+All of these are [evaluation tests](apps/web/src/lib/server/__tests__/nhr-ai.test.ts) that run in CI, alongside a [gold set of real student questions](apps/web/src/lib/nhr/__tests__/understanding.test.ts) that must keep scoring 90% or more.
+
+### How Ask NHR learns
+
+```mermaid
+flowchart LR
+  Q[Student question] --> U[Understand<br/>kind, topics, follow-up, plan]
+  U --> R{Route}
+  R -- direct, strong match --> A1[Checked fact or<br/>approved answer]
+  R -- why / what if / how / my situation --> A2[AI explains<br/>from the same facts]
+  A1 --> L[(Redacted log<br/>no user id)]
+  A2 --> L
+  L -- weak, unmatched or disliked --> RQ[Admin review queue]
+  RQ -- approve once --> AA[(Approved answers<br/>+ phrasings)]
+  AA --> R
+  F[Helpful / not helpful] --> W[(Item weights)]
+  W --> R
+  AA & L --> D[JSONL dataset<br/>for a UTM model]
+```
+
+- **Routing:** direct questions get an instant answer from checked facts; the free model's daily allowance is kept for questions that need an explanation.
+- **Conversation:** the last three turns travel with each question, so "and how much is it?" works. Replies end with follow-up suggestions.
+- **Memory (opt-in):** topics asked and plans stated ("Planning to travel (january)"), redacted, so NHR can follow up next time. Off deletes it.
+- **Reinforcement:** each rating moves the cited items up or down (a Beta prior, weight 0.6 to 1.4). Verified wording never changes; only ranking does.
+- **Human in the loop:** admins answer a group of similar questions once at `/staff/ask`; the questions students asked become phrasings that teach retrieval.
+- **Dataset:** approved answers and well-rated replies export as chat-format JSONL, only from students who allowed it.
 
 ---
 
@@ -407,9 +432,8 @@ cd apps/web && node tools/token-lint.mjs   # design tokens only, no stray colour
 - [x] **Round 1:** Ink and Saffron identity, interactive landing, smart dashboard
 - [x] **Round 2:** sign-up with no email, Ask NHR (AI and offline), web push reminders, weather landing
 - [x] **Round 3:** Control Room, Users, Feedback, audited password and authenticator resets
-- [ ] Profile sync, so staff see verified names and matric numbers
-- [ ] Full Malay, Chinese and Arabic translations, plus the Malay Privacy Notice
-- [ ] Ask NHR review queue with approved answers published to the FAQ
+- [x] **Round 4:** conversational Ask NHR with routing, follow-ups and opt-in memory; review queue, approved answers and feedback-ranked retrieval; training dataset export; profile sync so staff see names and matric numbers
+- [ ] Full Malay, Chinese and Arabic translations of every screen (Ask NHR is done), plus the Malay Privacy Notice
 - [ ] Playwright end-to-end tests in CI, and removal of the remaining inline styles
 
 ---

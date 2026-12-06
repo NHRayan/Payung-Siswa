@@ -137,13 +137,17 @@ GitHub Actions calls `/api/cron/tick` every hour with `CRON_SECRET`. Each step r
 
 | Stage | File | Notes |
 |---|---|---|
-| Facts | `src/lib/nhr/facts.ts` | 14 verified statements, each with an official URL |
-| Intent and retrieval | `src/lib/nhr/offline.ts` | Regex intents plus keyword scoring. Deterministic. |
+| Facts | `src/lib/nhr/facts.ts` | 23 verified statements, each with an official URL |
+| App guide | `src/lib/nhr/guide.ts` | 15 how-to items about Payung's own features |
+| Understanding | `src/lib/nhr/understand.ts` | Question kind, topics (with Malay synonyms), follow-ups, stated plans, clarifying questions |
+| Retrieval | `src/lib/nhr/knowledge.ts` | Intents, keywords and phrase similarity, weighted by student ratings; approved answers first |
+| Routing | `src/lib/server/nhr-ai.ts` (`chooseRoute`) | Direct answer, approved answer, AI explanation, or "ask a person" |
+| Learning store | `src/lib/server/nhr-store.ts` | Redacted question log, review clusters, approved answers, item stats, opt-in memory, dataset export |
 | Offline answer | `src/lib/nhr/offline.ts` | Engine dates, checklist progress, next actions |
 | Redaction | `src/lib/server/nhr-ai.ts` | Email, phone, matric, passport-like numbers, names, every date format |
 | Model call | `src/lib/server/nhr-ai.ts` | OpenRouter, JSON mode, low hidden reasoning, 22 s timeout |
 | Validation | `src/lib/server/nhr-ai.ts` | Schema, known citations, no dates, amounts or links outside the facts |
-| Logging | `ai_calls` | Counts, intent, outcome and latency only. Never the question. |
+| Logging | `ai_calls`, `nhr_questions` | Counts and outcome in `ai_calls`. The redacted question and answer in `nhr_questions`, with no user id, unless the student turned it off. |
 
 ```mermaid
 flowchart LR
