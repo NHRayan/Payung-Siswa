@@ -1,194 +1,231 @@
 // Author: Nahid Hasan Rayan (NHR)
 'use client'
-// Settings (inside Me): language, demo clock (demo mode), clear local data (typed confirm), about.
-import { useState } from 'react'
+// Settings: who you are, how Payung reaches you, how it looks, and what it keeps.
+import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { Link } from '@/i18n/navigation'
+import { Bell, BellOff, Cat, Download, Globe, KeyRound, LogOut, MessageSquareHeart, Pencil, Send, ShieldCheck, Smartphone, Trash2, UserRound } from 'lucide-react'
+import { Link, useRouter } from '@/i18n/navigation'
 import { useConfig } from '@/lib/useConfig'
 import { clearStore } from '@/lib/repoBridge'
-import { setDemoClock } from '@/lib/useToday'
+import { setDemoClock, useToday } from '@/lib/useToday'
 import { Sheet } from '@/components/Sheet'
 import { useToast } from '@/components/Toast'
 import { useStore } from '@/lib/useStore'
 import { setCatOn, setProfile, PROGRAMME_CODES, STUDY_STAGES, type Profile } from '@/lib/repo'
-import { useRouter } from '@/i18n/navigation'
+import { buildSchedule, currentPushState, disablePush, enablePush, testPush, type PushState } from '@/lib/push'
 import { SiteCredit } from '@/components/site/SiteCredit'
-import ws from '@/styles/workspace.module.css'
+import s from '@/styles/settings.module.css'
 
 const LOCALE_NAMES: Record<string, string> = { en: 'English', ms: 'Bahasa Melayu', 'zh-Hans': '中文', ar: 'العربية' }
 
 export function SettingsScreen({ locale }: { locale: string }) {
   const t = useTranslations('settings')
-  const tc = useTranslations('common')
-  const toast = useToast()
   const { data: config } = useConfig()
-  const [confirmOpen, setConfirmOpen] = useState(false)
-  const [typed, setTyped] = useState('')
-  const [demoDate, setDemoDate] = useState('')
-
   const demoMode = config?.releaseSha === 'dev' || process.env.NODE_ENV !== 'production'
 
   return (
-    <div className="content">
-      <h1 className="t-h1" style={{ marginBottom: 16 }}>{t('title')}</h1>
+    <div className={s.page}>
+      <header className={s.head}>
+        <h1 className={s.title}>{t('title')}</h1>
+        <p className={s.lead}>{t('lead')}</p>
+      </header>
 
-      <p className="field-label">{t('language')}</p>
-      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 24 }}>
-        {Object.entries(LOCALE_NAMES).map(([code, name]) => (
-          <a
-            key={code}
-            href={`/${code}/me/settings`}
-            className="btn btn-ghost"
-            style={code === locale ? { background: 'var(--brand-tint)', borderColor: 'var(--brand)', color: 'var(--brand)' } : undefined}
-          >
-            {name}
-          </a>
-        ))}
-      </div>
+      <ProfileCard />
+      <NotificationsCard />
 
-      <ProfileSettings />
-      <CatSetting />
-      <AccountActions />
-
-      {demoMode && (
-        <>
-          <p className="field-label">{t('demoClock')}</p>
-          <p className="t-small txt-secondary" style={{ marginBottom: 8 }}>{t('demoClockBody')}</p>
-          <div style={{ display: 'flex', gap: 8 }}>
-            <input
-              type="date"
-              className="field"
-              value={demoDate}
-              onChange={(e) => setDemoDate(e.target.value)}
-              aria-label={t('demoClock')}
-            />
-            <button
-              className="btn btn-secondary"
-              onClick={() => {
-                setDemoClock(demoDate || null)
-                toast.show({ message: demoDate ? demoDate : tc('undo') })
-              }}
-            >
-              {t('demoClock')}
-            </button>
+      <section className={s.card} aria-labelledby="look-h">
+        <h2 id="look-h" className={s.cardTitle}><Globe size={18} aria-hidden="true" />{t('appearance')}</h2>
+        <div className={s.field}>
+          <span className={s.label}>{t('language')}</span>
+          <div className={s.segment} role="group" aria-label={t('language')}>
+            {Object.entries(LOCALE_NAMES).map(([code, name]) => (
+              <a key={code} href={`/${code}/me/settings`} className={s.segmentItem} aria-current={code === locale ? 'true' : undefined} lang={code}>{name}</a>
+            ))}
           </div>
-          <div style={{ height: 24 }} />
-        </>
-      )}
-
-      <button className="btn btn-destructive btn-full" onClick={() => setConfirmOpen(true)}>
-        {t('clearData')}
-      </button>
-
-      <p className="t-h3" style={{ margin: '32px 0 8px' }}>{t('about')}</p>
-      <div className="card" style={{ padding: 16 }}>
-        <p className="t-small" style={{ display: 'flex', justifyContent: 'space-between' }}>
-          <span className="txt-secondary">{t('rulesVersion')}</span>
-          <span className="t-mono">{config?.ruleSetVersion ?? '—'}</span>
-        </p>
-        <p className="t-small" style={{ display: 'flex', justifyContent: 'space-between', marginTop: 8 }}>
-          <span className="txt-secondary">{t('contractVersion')}</span>
-          <span className="t-mono">{config?.contractVersion ?? '—'}</span>
-        </p>
-        <p className="t-small" style={{ display: 'flex', justifyContent: 'space-between', marginTop: 8 }}>
-          <span className="txt-secondary">{t('releaseSha')}</span>
-          <button
-            className="t-mono"
-            style={{ background: 'transparent', border: 'none', color: 'var(--brand)', cursor: 'pointer', textDecoration: 'underline' }}
-            onClick={async () => {
-              await navigator.clipboard.writeText(config?.releaseSha ?? 'dev')
-              toast.show({ message: tc('copied') })
-            }}
-          >
-            {config?.releaseSha ?? 'dev'}
-          </button>
-        </p>
-      </div>
-
-      <Link href='/privacy' className='btn btn-ghost btn-full' style={{ marginTop: 16 }}>Privacy</Link>
-      <div style={{ marginTop: 24 }}><SiteCredit /></div>
-
-      <Sheet open={confirmOpen} onClose={() => setConfirmOpen(false)} title={t('clearData')} variant="center">
-        <p className="t-body txt-secondary">{t('clearWarning')}</p>
-        <label className="field-label" htmlFor="typed" style={{ marginTop: 12 }}>{t('clearTyped')}</label>
-        <input id="typed" className="field" value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" />
-        <div style={{ display: 'flex', gap: 8, marginTop: 16 }}>
-          <button
-            className="btn btn-destructive"
-            disabled={typed !== 'DELETE'}
-            onClick={() => {
-              clearStore()
-              setConfirmOpen(false)
-              setTyped('')
-              toast.show({ message: tc('done') })
-            }}
-          >
-            {t('clearData')}
-          </button>
-          <button className="btn btn-ghost" onClick={() => setConfirmOpen(false)}>{tc('cancel')}</button>
         </div>
-      </Sheet>
+        <CatRow />
+      </section>
+
+      <DataCard />
+      <AccountCard />
+      {demoMode && <DemoClock />}
+
+      <section className={s.about} aria-label={t('about')}>
+        <dl>
+          <div><dt>{t('rulesVersion')}</dt><dd>{config?.ruleSetVersion ?? '—'}</dd></div>
+          <div><dt>{t('contractVersion')}</dt><dd>{config?.contractVersion ?? '—'}</dd></div>
+          <div><dt>{t('releaseSha')}</dt><dd>{(config?.releaseSha ?? 'dev').slice(0, 7)}</dd></div>
+        </dl>
+        <SiteCredit compact />
+      </section>
     </div>
   )
 }
 
-function CatSetting() {
-  const t = useTranslations('settings')
-  const { catOn } = useStore()
-  return (
-    <div className={ws.row}>
-      <span className={ws.rowText}>
-        <span id="cat-label" className={ws.rowTitle}>{t('cat')}</span>
-        <span className={ws.rowMeta}>{t('catBody')}</span>
-      </span>
-      <button type="button" role="switch" aria-checked={catOn} aria-labelledby="cat-label" className={ws.switch} onClick={() => setCatOn(!catOn)}>
-        <span className={ws.knob} aria-hidden="true" />
-      </button>
-    </div>
-  )
-}
-
-function ProfileSettings() {
+function ProfileCard() {
   const t = useTranslations('settings')
   const tp = useTranslations('onboard.programmes')
   const ts = useTranslations('onboard.about.stages')
   const { profile } = useStore()
-  // The store is empty during server render, so the draft starts from the profile once it exists.
-  const [edit, setDraft] = useState<Profile | null>(null)
+  const [edit, setEdit] = useState<Profile | null>(null)
   const [saved, setSaved] = useState(false)
-  const draft = edit ?? profile
-  if (!profile || !draft) return null
-  const valid = draft.displayName.trim().length > 0 && /^[A-Z0-9]{6,12}$/.test(draft.matricNo)
+  if (!profile) {
+    return (
+      <section className={s.card}>
+        <h2 className={s.cardTitle}><UserRound size={18} aria-hidden="true" />{t('profile')}</h2>
+        <p className={s.muted}>{t('noProfile')}</p>
+        <Link href="/welcome/about" className={s.btnPrimary}>{t('setUp')}</Link>
+      </section>
+    )
+  }
+  const initials = profile.displayName.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase()
+  const valid = edit ? edit.displayName.trim().length > 0 && /^[A-Z0-9]{6,12}$/.test(edit.matricNo) : false
   return (
-    <section className={ws.card} aria-labelledby="profile-h">
-      <h2 id="profile-h" className={ws.cardTitle}>{t('profile')}</h2>
-      <label className={ws.fieldLabel}>{t('name')}
-        <input className={ws.input} value={draft.displayName} maxLength={60} onChange={(e) => { setDraft({ ...draft, displayName: e.target.value }); setSaved(false) }} />
-      </label>
-      <label className={ws.fieldLabel}>{t('email')}
-        <input className={ws.input} value={profile.email ?? ''} readOnly aria-readonly="true" dir="ltr" />
-      </label>
-      <label className={ws.fieldLabel}>{t('matric')}
-        <input className={ws.input} value={draft.matricNo} maxLength={12} dir="ltr" onChange={(e) => { setDraft({ ...draft, matricNo: e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '') }); setSaved(false) }} />
-      </label>
-      <label className={ws.fieldLabel}>{t('programme')}
-        <select className={ws.input} value={draft.programme} onChange={(e) => { setDraft({ ...draft, programme: e.target.value as Profile['programme'] }); setSaved(false) }}>
-          {PROGRAMME_CODES.map((c) => <option key={c} value={c}>{c} · {tp(c)}</option>)}
-        </select>
-      </label>
-      <label className={ws.fieldLabel}>{t('stage')}
-        <select className={ws.input} value={draft.stage} onChange={(e) => { setDraft({ ...draft, stage: e.target.value as Profile['stage'] }); setSaved(false) }}>
-          {STUDY_STAGES.map((c) => <option key={c} value={c}>{ts(c)}</option>)}
-        </select>
-      </label>
-      <button type="button" className={ws.btnPrimary} disabled={!valid} onClick={() => { setProfile({ ...draft, displayName: draft.displayName.trim() }); setSaved(true) }}>
-        {saved ? t('saved') : t('save')}
-      </button>
+    <section className={s.card} aria-labelledby="profile-h">
+      <div className={s.profileTop}>
+        <span className={s.avatar} aria-hidden="true">{initials}</span>
+        <div className={s.profileText}>
+          <h2 id="profile-h" className={s.profileName}>{profile.displayName}</h2>
+          <p className={s.muted}><span dir="ltr">{profile.matricNo}</span> · {profile.programme} · {ts(profile.stage)}</p>
+          {profile.email && <p className={s.muted} dir="ltr">{profile.email}</p>}
+        </div>
+        {!edit && <button type="button" className={s.iconBtn} onClick={() => { setEdit(profile); setSaved(false) }} aria-label={t('edit')}><Pencil size={16} aria-hidden="true" /></button>}
+      </div>
+      {saved && !edit && <p className={s.ok} role="status">{t('saved')}</p>}
+      {edit && (
+        <form className={s.form} onSubmit={(e) => { e.preventDefault(); if (!valid) return; setProfile({ ...edit, displayName: edit.displayName.trim() }); setEdit(null); setSaved(true) }}>
+          <label className={s.field}><span className={s.label}>{t('name')}</span>
+            <input className={s.input} value={edit.displayName} maxLength={60} onChange={(e) => setEdit({ ...edit, displayName: e.target.value })} />
+          </label>
+          <label className={s.field}><span className={s.label}>{t('matric')}</span>
+            <input className={s.input} value={edit.matricNo} maxLength={12} dir="ltr" onChange={(e) => setEdit({ ...edit, matricNo: e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '') })} />
+          </label>
+          <div className={s.two}>
+            <label className={s.field}><span className={s.label}>{t('programme')}</span>
+              <select className={s.input} value={edit.programme} onChange={(e) => setEdit({ ...edit, programme: e.target.value as Profile['programme'] })}>
+                {PROGRAMME_CODES.map((c) => <option key={c} value={c}>{c} · {tp(c)}</option>)}
+              </select>
+            </label>
+            <label className={s.field}><span className={s.label}>{t('stage')}</span>
+              <select className={s.input} value={edit.stage} onChange={(e) => setEdit({ ...edit, stage: e.target.value as Profile['stage'] })}>
+                {STUDY_STAGES.map((c) => <option key={c} value={c}>{ts(c)}</option>)}
+              </select>
+            </label>
+          </div>
+          <div className={s.actions}>
+            <button type="submit" className={s.btnPrimary} disabled={!valid}>{t('save')}</button>
+            <button type="button" className={s.btn} onClick={() => setEdit(null)}>{t('cancel')}</button>
+          </div>
+        </form>
+      )}
     </section>
   )
 }
 
-function AccountActions() {
+function NotificationsCard() {
+  const t = useTranslations('settings.push')
+  const store = useStore()
+  const today = useToday()
+  const toast = useToast()
+  const [state, setState] = useState<PushState | null>(null)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  useEffect(() => { currentPushState().then(setState).catch(() => setState('unsupported')) }, [])
+  const upcoming = buildSchedule(store, today).slice(0, 3)
+  const fmt = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kuala_Lumpur' })
+
+  async function toggle() {
+    setBusy(true); setError(null)
+    try { setState(state === 'on' ? await disablePush() : await enablePush(store, today)) } catch (e) { setError(e instanceof Error ? e.message : t('failed')) }
+    setBusy(false)
+  }
+  async function test() {
+    setBusy(true)
+    const ok = await testPush().catch(() => false)
+    toast.show({ message: ok ? t('testSent') : t('failed') })
+    setBusy(false)
+  }
+
+  const on = state === 'on'
+  const canToggle = state === 'on' || state === 'off'
+  return (
+    <section className={s.card} aria-labelledby="push-h">
+      <h2 id="push-h" className={s.cardTitle}>{on ? <Bell size={18} aria-hidden="true" /> : <BellOff size={18} aria-hidden="true" />}{t('title')}</h2>
+      <div className={s.row}>
+        <span className={s.rowText}>
+          <span id="push-label" className={s.rowTitle}>{t('label')}</span>
+          <span className={s.rowMeta}>{t('body')}</span>
+        </span>
+        <button type="button" role="switch" aria-checked={on} aria-labelledby="push-label" className={s.switch} disabled={!canToggle || busy} aria-busy={busy} onClick={() => void toggle()}>
+          <span className={s.knob} aria-hidden="true" />
+        </button>
+      </div>
+      {state && state !== 'on' && state !== 'off' && (
+        <p className={state === 'blocked' ? s.warn : s.note}><Smartphone size={16} aria-hidden="true" />{t(`state.${state}`)}</p>
+      )}
+      {error && <p className={s.warn} role="alert">{error}</p>}
+      {on && (
+        <>
+          {upcoming.length > 0 ? (
+            <ul className={s.upcoming} aria-label={t('next')}>
+              {upcoming.map((i) => <li key={i.key}><span>{i.title}</span><time dateTime={i.at}>{fmt.format(new Date(i.at))}</time></li>)}
+            </ul>
+          ) : <p className={s.muted}>{t('none')}</p>}
+          <button type="button" className={s.btn} onClick={() => void test()} disabled={busy}><Send size={16} aria-hidden="true" />{t('test')}</button>
+        </>
+      )}
+    </section>
+  )
+}
+
+function CatRow() {
+  const t = useTranslations('settings')
+  const { catOn } = useStore()
+  return (
+    <div className={s.row}>
+      <span className={s.rowIcon} aria-hidden="true"><Cat size={18} /></span>
+      <span className={s.rowText}>
+        <span id="cat-label" className={s.rowTitle}>{t('cat')}</span>
+        <span className={s.rowMeta}>{t('catBody')}</span>
+      </span>
+      <button type="button" role="switch" aria-checked={catOn} aria-labelledby="cat-label" className={s.switch} onClick={() => setCatOn(!catOn)}>
+        <span className={s.knob} aria-hidden="true" />
+      </button>
+    </div>
+  )
+}
+
+function DataCard() {
+  const t = useTranslations('settings')
+  const tc = useTranslations('common')
+  const toast = useToast()
+  const [open, setOpen] = useState(false)
+  const [typed, setTyped] = useState('')
+  return (
+    <section className={s.card} aria-labelledby="data-h">
+      <h2 id="data-h" className={s.cardTitle}><ShieldCheck size={18} aria-hidden="true" />{t('yourData')}</h2>
+      <p className={s.muted}>{t('dataLead')}</p>
+      <div className={s.actions}>
+        <a href="/api/v1/me/export" className={s.btn} download><Download size={16} aria-hidden="true" />{t('download')}</a>
+        <button type="button" className={s.btnDanger} onClick={() => setOpen(true)}><Trash2 size={16} aria-hidden="true" />{t('clearData')}</button>
+      </div>
+      <Sheet open={open} onClose={() => setOpen(false)} title={t('clearData')} variant="center">
+        <div className={s.form}>
+          <p className={s.muted}>{t('clearWarning')}</p>
+          <label className={s.field}><span className={s.label}>{t('clearTyped')}</span>
+            <input className={s.input} value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" />
+          </label>
+          <div className={s.actions}>
+            <button type="button" className={s.btnDanger} disabled={typed !== 'DELETE'} onClick={() => { clearStore(); setOpen(false); setTyped(''); toast.show({ message: tc('done') }) }}>{t('clearData')}</button>
+            <button type="button" className={s.btn} onClick={() => setOpen(false)}>{tc('cancel')}</button>
+          </div>
+        </div>
+      </Sheet>
+    </section>
+  )
+}
+
+function AccountCard() {
   const t = useTranslations('settings')
   const router = useRouter()
   const [busy, setBusy] = useState(false)
@@ -199,14 +236,29 @@ function AccountActions() {
     router.refresh()
   }
   return (
-    <section className={ws.card} aria-labelledby="data-h">
-      <h2 id="data-h" className={ws.cardTitle}>{t('yourData')}</h2>
-      <div className={ws.actions}>
-        <a href="/api/v1/me/export" className={ws.btn} download>{t('download')}</a>
-        <Link href="/me/password" className={ws.btn}>{t('changePassword')}</Link>
-        <Link href="/feedback" className={ws.btn}>{t('feedback')}</Link>
-        <Link href="/terms" className={ws.btn}>{t('terms')}</Link>
-        <button type="button" className={ws.btnPrimary} onClick={() => void signOut()} disabled={busy} aria-busy={busy}>{t('signOut')}</button>
+    <section className={s.card} aria-labelledby="acct-h">
+      <h2 id="acct-h" className={s.cardTitle}><KeyRound size={18} aria-hidden="true" />{t('account')}</h2>
+      <nav className={s.links} aria-labelledby="acct-h">
+        <Link href="/me/password" className={s.linkRow}><KeyRound size={16} aria-hidden="true" />{t('changePassword')}</Link>
+        <Link href="/feedback" className={s.linkRow}><MessageSquareHeart size={16} aria-hidden="true" />{t('feedback')}</Link>
+      </nav>
+      <button type="button" className={s.btnSignOut} onClick={() => void signOut()} disabled={busy} aria-busy={busy}><LogOut size={16} aria-hidden="true" />{t('signOut')}</button>
+    </section>
+  )
+}
+
+function DemoClock() {
+  const t = useTranslations('settings')
+  const tc = useTranslations('common')
+  const toast = useToast()
+  const [day, setDay] = useState('')
+  return (
+    <section className={s.card}>
+      <h2 className={s.cardTitle}>{t('demoClock')}</h2>
+      <p className={s.muted}>{t('demoClockBody')}</p>
+      <div className={s.actions}>
+        <input type="date" className={s.input} value={day} onChange={(e) => setDay(e.target.value)} aria-label={t('demoClock')} />
+        <button type="button" className={s.btn} onClick={() => { setDemoClock(day || null); toast.show({ message: day || tc('undo') }) }}>{t('demoClock')}</button>
       </div>
     </section>
   )

@@ -396,9 +396,32 @@
     "yourData": "Your data",
     "download": "Download my data",
     "feedback": "Send feedback",
-    "terms": "Terms and privacy",
     "signOut": "Sign out",
-    "changePassword": "Change password"
+    "changePassword": "Change password",
+    "lead": "Your profile, reminders, look and data. Changes save on this device straight away.",
+    "noProfile": "Finish setting up your profile so offices can find your record.",
+    "setUp": "Set up profile",
+    "edit": "Edit profile",
+    "cancel": "Cancel",
+    "appearance": "Language and look",
+    "account": "Account",
+    "dataLead": "Your documents and dates live on this device. Download a copy of your account data, or clear this device.",
+    "push": {
+      "title": "Reminders",
+      "label": "Notifications on this device",
+      "body": "Get renewal and document reminders here, even when Payung is closed. No email needed.",
+      "next": "Coming up",
+      "none": "Add your student pass expiry or a reminder and they will show here.",
+      "test": "Send a test notification",
+      "testSent": "Test sent. It should appear in a few seconds.",
+      "failed": "That did not work. Try again in a moment.",
+      "state": {
+        "unsupported": "This browser cannot show notifications. Try Chrome, Edge, Firefox or Safari on a laptop or phone.",
+        "install-first": "On iPhone and iPad: tap Share, then Add to Home Screen, open Payung from the new icon, and turn this on there.",
+        "blocked": "Notifications are blocked for Payung. Allow them in your browser's site settings, then come back.",
+        "not-configured": "Reminders are being set up. Check back soon."
+      }
+    }
   },
   "offline": {
     "banner": "Offline — results from your phone",
@@ -2141,7 +2164,7 @@
   },
   "legal2": {
     "back": "Back",
-    "effective": "Effective 5 December 2026 · Version 2026-12-05",
+    "effective": "Effective 6 December 2026 · Version 2026-12-06",
     "termsTitle": "Terms of Use",
     "privacyTitle": "Privacy Notice",
     "otherTerms": "Read the Privacy Notice",
@@ -2151,6 +2174,7 @@
       "Payung is an independent planning aid, not an official UTM, EMGS or Immigration service.",
       "Check important dates and fees with the official source before you act.",
       "Keep your password private, give honest details, and be respectful to staff and students.",
+      "The concept, design and code of Payung belong to Nahid Hasan Rayan. Copying them without written permission may lead to legal action.",
       "Payung is free and provided as it is. Our liability is limited as far as Malaysian law allows."
     ],
     "privacyShort": [
@@ -2193,7 +2217,7 @@
       {
         "h": "Your account",
         "p": [
-          "You are responsible for keeping your password confidential and for activity under your account. Use a password you do not use elsewhere. Tell us promptly at nhrayan@gmail.com if you believe your account has been used without permission.",
+          "You are responsible for keeping your password confidential and for activity under your account. Use a password you do not use elsewhere. Payung sends no account emails: if you forget your password, write to nhrayan@gmail.com from your account email and an admin sets a temporary password after checking it is you. Tell us promptly if you believe your account has been used without permission.",
           "We may suspend or close an account that breaks these Terms, is used to harm others, or where we are required to do so by law. You can stop using Payung and ask us to delete your account at any time."
         ]
       },
@@ -2214,8 +2238,15 @@
       {
         "h": "Ask NHR and automated features",
         "p": [
-          "Ask NHR uses automated tools, which may include third-party AI models, to explain approved information. Answers can be incomplete or wrong. Payung's own rules, not the AI, calculate dates. Before a question is sent to an AI provider, your name, matric number, email address and exact dates are removed.",
+          "Ask NHR answers from a set of verified facts. When available it uses a third-party AI model, through OpenRouter, to explain those facts in plain words; otherwise it answers offline from the same facts. Answers can be incomplete or wrong. Payung's own rules, not the AI, calculate dates. Before a question is sent to an AI provider, your name, matric number, email address, passport-like numbers and exact dates are removed.",
           "Do not rely on an automated answer for a decision with legal, financial or health consequences without checking the official source or asking a person."
+        ]
+      },
+      {
+        "h": "Reminders and notifications",
+        "p": [
+          "If you turn on notifications, Payung sends reminders to that browser or installed app, even when Payung is closed. You can turn them off at any time in Settings or in your device settings.",
+          "Reminders are a convenience. Delivery depends on your device, browser and connection, so a reminder can arrive late or not at all. Keep your own record of important dates."
         ]
       },
       {
@@ -2227,14 +2258,16 @@
       {
         "h": "Intellectual property",
         "p": [
-          "Payung, including its design, software, text, graphics, logo and name, is owned by Nahid Hasan Rayan and protected by the Copyright Act 1987 of Malaysia and other laws. Copyright © 2026 Nahid Hasan Rayan. All rights reserved.",
-          "You may use Payung for your personal, non-commercial purposes. You may not copy, modify, distribute, sell, reverse engineer or create derivative works from any part of Payung without our written permission, except as allowed by law. Official documents and third-party names remain the property of their owners."
+          "The concept, idea, design, user experience, visual identity, workflows, written content, source code, the name \"Payung Siswa\", the NHR assistant, the Mochi character and the logo are the original work and intellectual property of Nahid Hasan Rayan. Copyright © 2026 Nahid Hasan Rayan. All rights reserved.",
+          "No part of Payung may be copied, reproduced, imitated, adapted, translated, republished, sold or presented as someone else's work, in whole or in part, without Nahid Hasan Rayan's prior written permission. This includes building a substantially similar product from its concept, structure or design.",
+          "Unauthorised copying or use is prohibited and may result in legal action, including claims for an injunction, damages and costs under the Copyright Act 1987, the Trademarks Act 2019 and other applicable laws of Malaysia and other countries.",
+          "You may use Payung for your own personal, non-commercial purposes. Official documents and the names of UTM, EMGS, insurers and other organisations belong to their owners. To ask for permission, write to nhrayan@gmail.com."
         ]
       },
       {
         "h": "Availability and changes to the Service",
         "p": [
-          "Payung is provided free of charge, on an \"as is\" and \"as available\" basis. We may change, pause or end any feature, or the whole Service, at any time. We do not guarantee that it will be uninterrupted, error-free or always secure, or that emails and reminders will always be delivered on time. Keep your own record of important dates."
+          "Payung is provided free of charge, on an \"as is\" and \"as available\" basis. We may change, pause or end any feature, or the whole Service, at any time. We do not guarantee that it will be uninterrupted, error-free or always secure, or that reminders and notifications will always be delivered on time. Keep your own record of important dates."
         ]
       },
       {
@@ -2283,6 +2316,7 @@
         "p": [
           "Account details you give us: name, email address, matric number and a password (stored only as a secure hash by our authentication provider). Later you may add your programme, study stage and language.",
           "What you choose to save: document types and expiry dates, passport blank pages, reminders, and your request and message history with offices and representatives.",
+          "If you turn on notifications: the push address your browser gives us for that device, and the reminder titles and times your device schedules. Nothing from your documents is included.",
           "Usage and technical data: pages opened, steps completed, whether answers helped, error reports, and basic device and browser information. This is used in aggregate and is not linked to your name, email, matric number or documents in our analytics.",
           "We do not collect your passport number, card numbers or bank details. Document photos and the text read from them stay on your phone and are deleted after reading. They are never uploaded."
         ]
@@ -2290,7 +2324,7 @@
       {
         "h": "Why we use it",
         "p": [
-          "To create and secure your account; to calculate your dates and show your plan; to send reminders and service emails you ask for; to deliver requests to the office or representative you choose; to answer questions and feedback; to keep Payung safe and prevent misuse; to improve Payung using aggregated usage data; and to meet legal obligations."
+          "To create and secure your account; to calculate your dates and show your plan; to send the reminders you turn on; to deliver requests to the office or representative you choose; to answer questions and feedback; to keep Payung safe and prevent misuse; to improve Payung using aggregated usage data; and to meet legal obligations."
         ]
       },
       {
@@ -2303,7 +2337,7 @@
         "h": "Who we share it with",
         "p": [
           "Offices and representatives: only when you send a request, and only the details shown in the preview before you send (for example your name, matric number, programme and message).",
-          "Service providers who process data for us under their own security obligations: Supabase (database and sign-in, Singapore region), Vercel (hosting), our email delivery provider, and, for Ask NHR, an AI provider that receives only your question with personal details removed.",
+          "Service providers who process data for us under their own security obligations: Supabase (database and sign-in, Singapore region), Vercel (hosting), the push service run by your browser's maker (such as Google, Apple, Mozilla or Microsoft) to deliver notifications, and, for Ask NHR, OpenRouter and the AI model it routes to, which receive only your question with personal details removed and short public facts.",
           "Authorities, if the law requires it. We never sell your personal data and never share it for advertising."
         ]
       },
@@ -2328,7 +2362,7 @@
       {
         "h": "Your rights",
         "p": [
-          "You can: see and download your data (Settings, Download my data); correct it (Settings, Profile); withdraw consent for optional processing such as email reminders or Ask NHR AI answers; ask us to limit processing; ask for a copy in a portable format; and ask us to delete your account. Email nhrayan@gmail.com with the subject \"Personal data request\". We will reply within 21 days. We may ask you to confirm your identity first."
+          "You can: see and download your data (Settings, Download my data); correct it (Settings, Profile); withdraw consent for optional processing such as notifications or Ask NHR AI answers; ask us to limit processing; ask for a copy in a portable format; and ask us to delete your account. Email nhrayan@gmail.com with the subject \"Personal data request\". We will reply within 21 days. We may ask you to confirm your identity first."
         ]
       },
       {

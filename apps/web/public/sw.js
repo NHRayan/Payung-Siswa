@@ -1,7 +1,7 @@
 // Author: Nahid Hasan Rayan (NHR)
 // Payung service worker: app shell + rules + knowledge pack precached;
 // runtime cache for kit/offices; cache-first for static. Update toast handled client-side.
-const VERSION = 'payung-v1'
+const VERSION = 'payung-v2'
 const SHELL = `${VERSION}-shell`
 const RUNTIME = `${VERSION}-runtime`
 
@@ -86,4 +86,31 @@ self.addEventListener('fetch', (event) => {
         .catch(() => caches.match(request).then((hit) => hit || caches.match('/en/check'))),
     )
   }
+})
+
+// Reminders: shown even when no Payung tab is open. The payload carries a title, a short body,
+// an in-app path and a tag so the same reminder replaces itself instead of stacking.
+self.addEventListener('push', (event) => {
+  let data = {}
+  try { data = event.data ? event.data.json() : {} } catch { data = { title: 'Payung Siswa', body: event.data ? event.data.text() : '' } }
+  const title = data.title || 'Payung Siswa'
+  event.waitUntil(self.registration.showNotification(title, {
+    body: data.body || '',
+    tag: data.tag || 'payung',
+    icon: '/icons/icon-192.png',
+    badge: '/icons/icon-192.png',
+    data: { url: typeof data.url === 'string' && data.url.startsWith('/') ? data.url : '/home' },
+  }))
+})
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close()
+  const path = (event.notification.data && event.notification.data.url) || '/home'
+  const target = new URL(path, self.location.origin).href
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((wins) => {
+    for (const w of wins) {
+      if (w.url.startsWith(self.location.origin) && 'focus' in w) { w.navigate(target); return w.focus() }
+    }
+    return self.clients.openWindow(target)
+  }))
 })

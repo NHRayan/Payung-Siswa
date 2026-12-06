@@ -14,6 +14,7 @@ import { useNhr } from '@/components/NhrSheet'
 import { PayungMark, Wordmark } from '@/components/canopy/Canopy'
 import { useStore } from '@/lib/useStore'
 import { CommandPalette, usePaletteShortcut } from './CommandPalette'
+import { PushSync } from '@/components/PushSync'
 import styles from '@/styles/shell.module.css'
 
 export const LOCALE_NAMES: Record<string, string> = { en: 'English', ms: 'Bahasa Melayu', 'zh-Hans': '中文', ar: 'العربية' }
@@ -150,6 +151,7 @@ export function AppShell({ children, locale, staging }: { children: ReactNode; l
       </nav>
 
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+      <PushSync />
       <Sheet open={localeOpen} onClose={() => setLocaleOpen(false)} title={t('language')}>
         <div className={styles.localeList}>
           {Object.entries(LOCALE_NAMES).map(([code, name]) => (

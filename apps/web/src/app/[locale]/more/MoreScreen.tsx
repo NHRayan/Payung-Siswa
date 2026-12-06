@@ -2,7 +2,7 @@
 'use client'
 // Phone "More": everything that is not one of the four main tabs.
 import { useTranslations } from 'next-intl'
-import { GraduationCap, FileText, Building2, Stethoscope, Settings, MessageSquareHeart, ScrollText, Route, ShieldCheck } from 'lucide-react'
+import { GraduationCap, FileText, Building2, Stethoscope, Settings, MessageSquareHeart, Route } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { SiteCredit } from '@/components/site/SiteCredit'
 import ws from '@/styles/workspace.module.css'
@@ -11,7 +11,7 @@ import s from '@/styles/p3.module.css'
 const ITEMS = [
   ['academic', '/academic', GraduationCap], ['documents', '/documents', FileText], ['offices', '/offices', Building2],
   ['medical', '/medical', Stethoscope], ['ready', '/plan/ready', Route], ['settings', '/me/settings', Settings],
-  ['feedback', '/feedback', MessageSquareHeart], ['terms', '/terms', ScrollText], ['privacy', '/privacy', ShieldCheck],
+  ['feedback', '/feedback', MessageSquareHeart],
 ] as const
 
 export function MoreScreen() {

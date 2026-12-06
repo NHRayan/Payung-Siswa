@@ -97,10 +97,6 @@ export default async function Landing({ locale }: { locale: string }) {
       </main>
 
       <footer className={s.footer}>
-        <nav aria-label={t('footerLabel')} className={s.footNav}>
-          <Link href="/terms">{t('terms')}</Link>
-          <Link href="/privacy">{t('privacyLink')}</Link>
-        </nav>
         <SiteCredit />
       </footer>
     </div>
