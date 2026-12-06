@@ -62,7 +62,9 @@ export async function getInsights(db: Sql, nowMs = Date.now()): Promise<Insights
       (select count(*)::int from public.push_sent where sent_at > now() - interval '7 days') as push_sent7d,
       (select count(*)::int from public.ai_calls where provider = 'openrouter' and at >= ${db.unsafe(KL_MIDNIGHT)}) as ai_today,
       (select count(*)::int from public.error_groups where status = 'open') as open_errors,
-      (select count(*)::int from public.problem_reports where status = 'open') as open_problems`
+      (select count(*)::int from public.problem_reports where status = 'open') as open_problems,
+      (select count(*)::int from public.security_events where acked_at is null and severity in ('high', 'critical')) as sec_high,
+      (select count(*)::int from public.security_events where acked_at is null and severity = 'medium') as sec_medium`
 
   const days = await db<{ day: string; accounts: number; questions: number; requests: number }[]>`
     with d as (select generate_series((now() at time zone 'Asia/Kuala_Lumpur')::date - 13, (now() at time zone 'Asia/Kuala_Lumpur')::date, '1 day')::date as day)
@@ -97,6 +99,8 @@ export async function getInsights(db: Sql, nowMs = Date.now()): Promise<Insights
   const fbN = n('fb_n')
 
   const attention: Insights['attention'] = []
+  if (n('sec_high') > 0) attention.push({ level: 'urgent', title: `${n('sec_high')} security alert${n('sec_high') === 1 ? '' : 's'} to review`, detail: 'Attacks, wrong authenticator codes or role changes.', href: '/staff/security' })
+  else if (n('sec_medium') > 0) attention.push({ level: 'warn', title: `${n('sec_medium')} security event${n('sec_medium') === 1 ? '' : 's'} to review`, detail: 'Locked accounts, scanner probes or prompt injection.', href: '/staff/security' })
   if (n('overdue') > 0) attention.push({ level: 'urgent', title: `${n('overdue')} request${n('overdue') === 1 ? '' : 's'} waiting over 24 hours`, detail: 'No reply to the student yet.', href: '/staff' })
   if (!cron || (cronAge ?? 99) > 3) attention.push({ level: 'urgent', title: 'Scheduled jobs are not running', detail: cron ? `Last run ${Math.round(cronAge!)} hours ago.` : 'No run recorded yet.', href: null })
   else if (!cron.ok) attention.push({ level: 'warn', title: 'The last scheduled run had a failing step', detail: 'Check Vercel runtime logs for "cron tick".', href: null })

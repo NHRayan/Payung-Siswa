@@ -1,0 +1,61 @@
+/* Author: Nahid Hasan Rayan (NHR) */
+/* Security (admin): defences, alert feed, attacker profiles, event log. */
+.defences { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+@media (min-width: 900px) { .defences { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.defences li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; padding: 12px 14px; border: 1px solid var(--otl-subtle); border-radius: 14px; background: var(--bg-surface); font-size: 13.5px; color: var(--txt-secondary); }
+.defences b { display: block; color: var(--txt-primary); font-size: 14px; }
+.on { width: 10px; height: 10px; margin-top: 5px; border-radius: 50%; background: var(--ok-fg); }
+.off { width: 10px; height: 10px; margin-top: 5px; border-radius: 50%; background: var(--sun); }
+
+.sev { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; background: var(--bg-canvas); color: var(--txt-secondary); }
+.sev[data-sev='low'] { background: var(--mist); color: var(--canopy); }
+.sev[data-sev='medium'] { background: color-mix(in srgb, var(--sun) 22%, var(--bg-surface)); color: var(--txt-primary); }
+.sev[data-sev='high'] { background: color-mix(in srgb, var(--ember) 18%, var(--bg-surface)); color: var(--ember); }
+.sev[data-sev='critical'] { background: var(--ember); color: var(--on-night); }
+
+.feed { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; padding: 12px 14px; border: 1px solid var(--otl-subtle); border-radius: 14px; background: var(--bg-surface); }
+.item[data-sev='critical'], .item[data-sev='high'] { border-color: color-mix(in srgb, var(--ember) 40%, transparent); }
+.itemHead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.itemHead b { font-size: 14.5px; }
+.meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: var(--txt-muted); }
+.mono { font-family: var(--font-mono, ui-monospace, monospace); font-size: 12.5px; overflow-wrap: anywhere; }
+
+.attackers { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.attacker { display: grid; gap: 10px; padding: 14px 16px; border: 1px solid var(--otl-subtle); border-radius: 18px; background: var(--bg-surface); }
+.attacker[data-blocked] { background: var(--bg-canvas); }
+.attackerHead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.attackerHead b { font-family: var(--font-mono, ui-monospace, monospace); font-size: 15px; }
+.risk { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--txt-secondary); }
+.riskTrack { width: 90px; height: 8px; border-radius: 999px; background: var(--otl-subtle); overflow: hidden; }
+.riskFill { display: block; height: 100%; border-radius: 999px; background: var(--jade); }
+.riskFill[data-level='mid'] { background: var(--sun); }
+.riskFill[data-level='high'] { background: var(--ember); }
+.blockedTag { padding: 2px 9px; border-radius: 999px; background: var(--canopy); color: var(--on-night); font-size: 11.5px; font-weight: 700; }
+.facts { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; }
+@media (min-width: 900px) { .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.facts div { display: grid; gap: 2px; min-width: 0; }
+.facts dt { font-size: 12px; color: var(--txt-muted); }
+.facts dd { margin: 0; font-size: 13.5px; font-weight: 600; overflow-wrap: anywhere; }
+.btnRow { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+.filters label { display: grid; gap: 4px; font-size: 12.5px; color: var(--txt-secondary); }
+.filters select, .filters input { min-height: 44px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--otl-default); background: var(--bg-surface); color: var(--txt-primary); font: inherit; }
+.table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.table th { text-align: start; font-size: 12px; font-weight: 600; color: var(--txt-muted); padding: 8px 10px; border-bottom: 1px solid var(--otl-default); }
+.table td { padding: 9px 10px; border-bottom: 1px solid var(--otl-subtle); vertical-align: top; }
+.tableWrap { overflow-x: auto; min-width: 0; max-width: 100%; }
+.bars { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 6px; align-items: end; height: 120px; }
+.day { display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; height: 100%; }
+.day span { display: block; border-radius: 4px 4px 0 0; min-height: 2px; }
+.dayFail { background: color-mix(in srgb, var(--sun) 70%, var(--bg-surface)); }
+.dayThreat { background: var(--ember); }
+.dayLabels { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 6px; font-size: 11px; color: var(--txt-muted); text-align: center; }
+.key { display: flex; gap: 16px; font-size: 12.5px; color: var(--txt-secondary); }
+.key i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-inline-end: 6px; vertical-align: -1px; }
+.badge { margin-inline-start: 6px; padding: 0 7px; border-radius: 999px; background: var(--ember); color: var(--on-night); font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.feed, .attackers, .attacker, .item, .filters, .defences { min-width: 0; }
+.filters input, .filters select { max-width: 100%; }
+.root { min-width: 0; }
+.root > * { min-width: 0; }

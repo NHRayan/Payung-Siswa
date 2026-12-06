@@ -38,6 +38,8 @@ export function AccountScreen({ locale, mode: initial, linkError = false, staff:
   const [legal, setLegal] = useState<'terms' | 'privacy' | null>(null)
   const [exists, setExists] = useState(false)
   const [staff, setStaff] = useState<StaffStatus | null>(null)
+  // Wrong passwords tried on this account since the owner was last here, shown before going in.
+  const [warn, setWarn] = useState<{ n: number; staff: StaffStatus | null } | null>(null)
 
   /** Staff, Society representatives and admins get the authenticator step; everyone else goes in. */
   async function staffStatus(): Promise<StaffStatus | null> {
@@ -68,9 +70,9 @@ export function AccountScreen({ locale, mode: initial, linkError = false, staff:
     setMode(m); setTried(false); setMessage(null)
   }
 
-  async function post(path: string, body: unknown): Promise<{ ok: boolean; status: number; data: { signedIn?: boolean; error?: { message?: string } } }> {
+  async function post(path: string, body: unknown): Promise<{ ok: boolean; status: number; data: { signedIn?: boolean; failedSince?: number; error?: { message?: string } } }> {
     const res = await fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
-    const data = (await res.json().catch(() => ({}))) as { signedIn?: boolean; error?: { message?: string } }
+    const data = (await res.json().catch(() => ({}))) as { signedIn?: boolean; failedSince?: number; error?: { message?: string } }
     return { ok: res.ok, status: res.status, data }
   }
 
@@ -97,6 +99,7 @@ export function AccountScreen({ locale, mode: initial, linkError = false, staff:
         const r = await post('/api/v1/me/password-sign-in', { email: addr, password })
         if (!r.ok) { setMessage(r.data.error?.message ?? t('errors.generic')); return }
         const s = await staffStatus()
+        if ((r.data.failedSince ?? 0) > 0) { setWarn({ n: r.data.failedSince!, staff: s }); return }
         if (s) { setStaff(s); return }
         enter()
       }
@@ -109,6 +112,17 @@ export function AccountScreen({ locale, mode: initial, linkError = false, staff:
 
   const title = mode === 'create' ? t('createTitle') : mode === 'signin' ? t('signInTitle') : t('forgotTitle')
   const lead = mode === 'create' ? t('createLead') : mode === 'signin' ? t('signInLead') : t('forgotLead')
+
+  if (warn) {
+    return (
+      <OnboardingFrame step="account" locale={locale}>
+        <h1 className={styles.title}>{t('attempts.title')}</h1>
+        <p className={styles.lead} role="alert">{t('attempts.lead', { n: warn.n })}</p>
+        <p className={styles.lead}>{t('attempts.advice')}</p>
+        <button type="button" className={styles.submit} onClick={() => { const s = warn.staff; setWarn(null); if (s) setStaff(s); else enter() }}>{t('attempts.continue')}</button>
+      </OnboardingFrame>
+    )
+  }
 
   if (staff) {
     return (

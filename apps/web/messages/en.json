@@ -375,6 +375,12 @@
       "later": "Skip for now, open my student dashboard",
       "openWorkspace": "Open the staff workspace",
       "openStudent": "Open my student dashboard"
+    },
+    "attempts": {
+      "title": "Someone tried to get into your account",
+      "lead": "{n, plural, one {# wrong password was} other {# wrong passwords were}} entered for your account since your last visit.",
+      "advice": "If that was not you, change your password in Settings after you continue. Your account was protected: it locks after 5 wrong passwords.",
+      "continue": "I understand, continue"
     }
   },
   "consent": {
@@ -2400,6 +2406,7 @@
           "What you choose to save: document types and expiry dates, passport blank pages, reminders, and your request and message history with offices and representatives.",
           "If you turn on notifications: the push address your browser gives us for that device, and the reminder titles and times your device schedules. Nothing from your documents is included.",
           "Usage and technical data: pages opened, steps completed, whether answers helped, error reports, and basic device and browser information. This is used in aggregate and is not linked to your name, email, matric number or documents in our analytics. Page and feature counts use a visitor code that changes every day, so one person cannot be followed over time, and browsers that send Do Not Track or Global Privacy Control are not counted.",
+          "Security records: to protect accounts, Payung records failed and suspicious sign-ins and attacks on the service with the email address tried, the network (IP) address, the approximate place it reports and the browser or device. Admins use these records only to stop attacks. They are deleted after 60 days.",
           "Ask NHR: the questions you ask, with your name, matric number, email, phone and passport-like numbers and exact dates removed, and the answer given. These are stored without your user id so the team can review answers, write better ones and, later, train a model focused on UTM students. You can turn this off in Settings (Help improve Ask NHR). If you turn on \"Remember my conversations\", Payung also keeps, linked to your account, the topics you asked about, plans you mention (such as travelling home) and your last few questions, redacted the same way; turning it off deletes them.",
           "We do not collect your passport number, card numbers or bank details. Document photos and the text read from them stay on your phone and are deleted after reading. They are never uploaded."
         ]

@@ -1,5 +1,6 @@
 // Author: Nahid Hasan Rayan (NHR)
 import { touchActivity } from './people'
+import { clientOf, isBlocked, record } from './security'
 import { createHash, randomUUID } from 'node:crypto'
 import { after } from 'next/server'
 import type { z } from 'zod'
@@ -76,6 +77,15 @@ async function limit(key: string, max: number, windowSec: number) {
 
 type Handler<B> = (ctx: Ctx<B>) => Promise<Response | unknown>
 
+const noted = new Map<string, number>()
+/** At most one security note per key per window, so a flood of requests is one row, not thousands. */
+function shouldNote(key: string, windowMs: number, nowMs = Date.now()): boolean {
+  if (nowMs - (noted.get(key) ?? 0) < windowMs) return false
+  noted.set(key, nowMs)
+  if (noted.size > 5000) noted.clear()
+  return true
+}
+
 /** Every handler goes through here: origin, rate limit, auth, maintenance, zod, A6 error shape, error reporting, metrics. */
 export function route<B = undefined>(opts: RouteOpts, handler: Handler<B>) {
   return async (req: Request): Promise<Response> => {
@@ -85,8 +95,20 @@ export function route<B = undefined>(opts: RouteOpts, handler: Handler<B>) {
     try {
       const hasBearer = /^Bearer\s+\S+/i.test(req.headers.get('authorization') ?? '')
       if (opts.stateChanging && !originAllowed(req.headers.get('origin'), hasBearer, allowedOrigins(), requestOrigin(req))) throw new ApiError('BAD_ORIGIN', 'Origin not allowed.')
-      const ipHash = hashIp(clientIp(req))
-      await limit(`${opts.rate.scope}:${ipHash}`, opts.rate.max, opts.rate.windowSec)
+      const ip = clientIp(req)
+      const ipHash = hashIp(ip)
+      // Addresses blocked for attacking Payung get nothing, and their return is noted.
+      // A signed-in admin can always reach the Security page to unblock (those routes still require admin).
+      if (!opts.name.startsWith('admin.security') && opts.name !== 'staff.mfa.status' && await isBlocked(sql(), ip)) {
+        if (shouldNote(`blocked:${ip}`, 60_000)) { const c = clientOf(req); try { after(() => record(sql(), { kind: 'blocked_hit', severity: 'medium', client: c, path: new URL(req.url).pathname })) } catch { /* outside a request */ } }
+        throw new ApiError('FORBIDDEN', 'Access from your network is blocked. If you think this is a mistake, contact the Payung admin.')
+      }
+      try {
+        await limit(`${opts.rate.scope}:${ipHash}`, opts.rate.max, opts.rate.windowSec)
+      } catch (e) {
+        if (shouldNote(`rl:${opts.rate.scope}:${ip}`, 10 * 60_000)) { const c = clientOf(req); try { after(() => record(sql(), { kind: 'rate_limited', severity: opts.rate.scope.includes('sign') || opts.rate.scope.includes('password') ? 'medium' : 'low', client: c, path: opts.name })) } catch { /* outside a request */ } }
+        throw e
+      }
       const user = opts.auth && opts.auth !== 'none' ? await getUser(req) : null
       if ((opts.auth === 'user' || opts.auth === 'admin') && !user) throw new ApiError('UNAUTHENTICATED', 'Sign in required.')
       if (user && opts.rate.by === 'user') await limit(`${opts.rate.scope}:u:${user.id}`, opts.rate.max, opts.rate.windowSec)

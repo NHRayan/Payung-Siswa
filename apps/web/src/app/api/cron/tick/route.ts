@@ -15,6 +15,7 @@ import { env } from '@/lib/server/env'
 import { sql } from '@/lib/server/sql'
 import { klWeekStartMs } from '@/lib/server/time'
 import { log } from '@/lib/server/log'
+import { pushPending, sweepSecurity } from '@/lib/server/security'
 
 export const maxDuration = 60
 
@@ -30,6 +31,10 @@ function bearerOk(provided: string | null, secret: string): boolean {
 
 const ALL_STEPS: readonly JobStep[] = [
   ...CORE_STEPS,
+  // Role changes and admin actions recorded by the database reach admins' phones here.
+  { name: 'security_alerts', cadence: 'tick', run: async (ctx) => { await pushPending(ctx.db) } },
+  // Security logs (including addresses) are kept 60 days; expired blocks are dropped.
+  { name: 'security_sweep', cadence: 'daily', run: async (ctx) => { await sweepSecurity(ctx.db) } },
   {
     name: 'reminders_generate',
     cadence: 'daily',
