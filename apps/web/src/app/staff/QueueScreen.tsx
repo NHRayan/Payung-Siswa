@@ -59,6 +59,7 @@ function Queue({ status }: { status: Status }) {
                       <StatusChip tone={overdue ? 'late' : CASE_TONE[c.status] ?? 'neutral'}>{overdue ? 'Overdue' : CASE_LABEL[c.status] ?? c.status}</StatusChip>
                     </div>
                     <span className={st.subject}>{c.subject}</span>
+                    {(c.studentName || c.studentMatric) && <span className={st.meta}>{[c.studentName, c.studentMatric].filter(Boolean).join(' · ')}</span>}
                     <span className={st.meta}>
                       Waiting {ago(c.createdAt)}{a ? ` · Visit ${a.status}${a.startsAt ? `, ${klTime(a.startsAt)}` : ', time to offer'}` : ''}{c.ownerUserId === status.userId ? ' · You' : ''}
                     </span>

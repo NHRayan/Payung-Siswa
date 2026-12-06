@@ -75,12 +75,13 @@ export async function listUsers(db: Sql, q: AdminUsersQuery): Promise<UserPage> 
   }
   const emailPattern = q.q ? q.q.trim() : null
   const rows = await db<Record<string, unknown>[]>`
-    select p.id, p.email, p.locale, p.campus, p.disabled, p.created_at, p.last_seen_at,
+    select p.id, p.email, p.display_name, p.matric_no, p.locale, p.campus, p.disabled, p.created_at, p.last_seen_at,
            (select count(*)::int from public.obligations o where o.user_id = p.id) as obligation_count,
            coalesce((select json_agg(c.scope order by c.scope) from public.consents c
                      where c.user_id = p.id and c.granted), '[]'::json) as consent_scopes
     from public.profiles p
-    where (${emailPattern}::text is null or p.email ilike '%' || ${emailPattern} || '%')
+    where (${emailPattern}::text is null or p.email ilike '%' || ${emailPattern} || '%'
+           or p.display_name ilike '%' || ${emailPattern} || '%' or p.matric_no ilike '%' || ${emailPattern} || '%')
       and (${q.disabled} = 'all' or p.disabled = (${q.disabled} = 'yes'))
       and (${cursorAt}::timestamptz is null or (p.created_at, p.id) > (${cursorAt}, ${cursorId}))
     order by p.created_at desc, p.id desc
@@ -88,6 +89,8 @@ export async function listUsers(db: Sql, q: AdminUsersQuery): Promise<UserPage> 
   const data: AdminUserRow[] = rows.slice(0, q.limit).map((r) => ({
     id: r.id as string,
     email: r.email as string,
+    displayName: (r.display_name as string | null) ?? null,
+    matricNo: (r.matric_no as string | null) ?? null,
     locale: r.locale as string,
     campus: (r.campus as string | null),
     disabled: r.disabled as boolean,

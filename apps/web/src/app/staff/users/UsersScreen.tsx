@@ -10,7 +10,7 @@ import s from '@/styles/p3.module.css'
 import st from '@/styles/staff.module.css'
 import c from '@/styles/control.module.css'
 
-interface Row { id: string; email: string; disabled: boolean; createdAt: string; lastSeenAt: string | null; obligationCount: number }
+interface Row { id: string; email: string; displayName?: string | null; matricNo?: string | null; disabled: boolean; createdAt: string; lastSeenAt: string | null; obligationCount: number }
 
 function Users({ me }: { me: Status }) {
   const qc = useQueryClient()
@@ -35,11 +35,11 @@ function Users({ me }: { me: Status }) {
     <>
       <header className={ws.headText}>
         <h1 className={ws.title}>Users</h1>
-        <p className={ws.lead}>Find an account by email. Suspending, resetting a password and resetting an authenticator are all written to the audit log.</p>
+        <p className={ws.lead}>Find an account by name, email or matric number. Suspending, resetting a password and resetting an authenticator are all written to the audit log.</p>
       </header>
       <form className={c.search} onSubmit={search} role="search">
-        <label className="sr-only" htmlFor="user-q">Search by email</label>
-        <input id="user-q" className={s.input} type="search" placeholder="Search by email" value={term} onChange={(e) => setTerm(e.target.value)} dir="ltr" />
+        <label className="sr-only" htmlFor="user-q">Search by name, email or matric</label>
+        <input id="user-q" className={s.input} type="search" placeholder="Search by name, email or matric" value={term} onChange={(e) => setTerm(e.target.value)} dir="ltr" />
         <button className={ws.btnPrimary}>Search</button>
       </form>
       {msg && (
@@ -59,6 +59,7 @@ function Users({ me }: { me: Status }) {
                 <span className={st.subject} dir="ltr">{u.email}</span>
                 <span className={c.badge} data-state={u.disabled ? 'off' : 'ok'}>{u.disabled ? 'Suspended' : 'Active'}</span>
               </div>
+              {(u.displayName || u.matricNo) && <span className={st.meta}>{u.displayName ?? ''}{u.displayName && u.matricNo ? ' · ' : ''}{u.matricNo && <span dir="ltr">{u.matricNo}</span>}</span>}
               <span className={st.meta}>Joined {ago(u.createdAt)} · {u.lastSeenAt ? `last seen ${ago(u.lastSeenAt)}` : 'not seen since joining'}</span>
               {u.id !== me.userId && (
                 <div className={c.actions}>

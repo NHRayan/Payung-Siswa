@@ -13,6 +13,7 @@ export interface ExportBundle {
   kitProgress: Array<Record<string, unknown>>
   problemReports: Array<Record<string, unknown>>
   outbox: Array<Record<string, unknown>>
+  nhrMemory: Array<Record<string, unknown>>
 }
 
 const iso = (rows: Array<Record<string, unknown>>): Array<Record<string, unknown>> =>
@@ -29,7 +30,7 @@ const iso = (rows: Array<Record<string, unknown>>): Array<Record<string, unknown
 /** Every row the database holds about one user. Called by /me/export. */
 export async function buildExport(db: Sql, userId: string): Promise<ExportBundle> {
   const [profile] = await db<Record<string, unknown>[]>`select * from public.profiles where id = ${userId}`
-  const [consents, obligations, journeys, reminders, kitProgress, problemReports, outbox] = await Promise.all([
+  const [consents, obligations, journeys, reminders, kitProgress, problemReports, outbox, nhrMemory] = await Promise.all([
     db<Record<string, unknown>[]>`select * from public.consents where user_id = ${userId} order by scope`,
     db<Record<string, unknown>[]>`select * from public.obligations where user_id = ${userId} order by created_at`,
     db<Record<string, unknown>[]>`select * from public.journeys where user_id = ${userId} order by updated_at desc`,
@@ -38,6 +39,7 @@ export async function buildExport(db: Sql, userId: string): Promise<ExportBundle
     db<Record<string, unknown>[]>`select * from public.problem_reports where user_id = ${userId} order by created_at`,
     db<Record<string, unknown>[]>`select id, to_email, template, locale, priority, status, created_at, sent_at
       from public.email_outbox where user_id = ${userId} order by created_at`,
+    db<Record<string, unknown>[]>`select topics, goals, turns, updated_at from public.nhr_memory where user_id = ${userId}`,
   ])
   return {
     exportedAt: new Date().toISOString(),
@@ -49,6 +51,7 @@ export async function buildExport(db: Sql, userId: string): Promise<ExportBundle
     kitProgress: iso(kitProgress),
     problemReports: iso(problemReports),
     outbox: iso(outbox),
+    nhrMemory: iso(nhrMemory),
   }
 }
 

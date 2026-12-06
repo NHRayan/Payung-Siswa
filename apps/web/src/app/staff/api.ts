@@ -13,10 +13,11 @@ export async function call<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export interface Status { userId: string; roles: string[]; isAdmin: boolean; level: string; factorId: string | null }
-export interface QueueItem { id: string; ref: string; type: string; category: string | null; subject: string; status: string; priority: string; ownerRole: string; ownerUserId: string | null; version: number; createdAt: string }
+export interface QueueItem { id: string; ref: string; type: string; category: string | null; subject: string; status: string; priority: string; ownerRole: string; ownerUserId: string | null; version: number; createdAt: string; studentName?: string | null; studentMatric?: string | null }
 export interface StaffAppt { id: string; caseId: string; ref: string; status: string; version: number; topic: string; summary: string | null; typeTitle: string; startsAt: string | null; requestedAt: string }
 export interface StaffCase extends QueueItem {
   updatedAt: string; closedAt: string | null; capacity: string; sensitivity: string
+  student: { name: string | null; matric: string | null; locale: string | null } | null
   events: { eventType: string; from: string | null; to: string | null; reason: string | null; actorRole: string; visibility: string; at: string }[]
   messages: { id: string; senderRole: string; body: string; visibility: string; at: string }[]
 }

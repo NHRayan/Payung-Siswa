@@ -4,7 +4,7 @@ import { LocaleSchema, DateStrSchema } from './i18n'
 
 // Mirrors the check constraint on public.consents. The browser holds scope
 // meaning; the server only stores the grant and its version.
-export const CONSENT_SCOPES = ['telemetry', 'email_reminders', 'share_with_office', 'assistant', 'product_updates'] as const
+export const CONSENT_SCOPES = ['telemetry', 'email_reminders', 'share_with_office', 'assistant', 'product_updates', 'nhr_memory', 'nhr_improve'] as const
 export type ConsentScope = (typeof CONSENT_SCOPES)[number]
 export const ConsentScopeSchema = z.enum(CONSENT_SCOPES)
 

@@ -136,10 +136,11 @@ export function decodeCursor(raw: string | null): Cursor | null {
 
 /** Cases this actor may act on, oldest first. Scope is decided by private.case_actor for each row, not by the route. */
 export async function staffQueue(actorId: string, opts: { status: string | null; cursor: Cursor | null; limit: number }) {
-  const rows = await sql()<{ id: string; ref: string; type: string; category: string | null; subject: string; status: string; priority: string; sensitivity: string; ownerRole: string; ownerUserId: string | null; officeId: string | null; version: number; createdAt: Date }[]>`
+  const rows = await sql()<{ id: string; ref: string; type: string; category: string | null; subject: string; status: string; priority: string; sensitivity: string; ownerRole: string; ownerUserId: string | null; officeId: string | null; version: number; createdAt: Date; studentName: string | null; studentMatric: string | null }[]>`
     select c.id, c.public_ref as ref, c.case_type as type, c.category, c.subject, c.status, c.priority, c.sensitivity,
-           c.owner_role as "ownerRole", c.owner_user_id as "ownerUserId", c.office_id as "officeId", c.version, c.created_at as "createdAt"
-    from public.cases c
+           c.owner_role as "ownerRole", c.owner_user_id as "ownerUserId", c.office_id as "officeId", c.version, c.created_at as "createdAt",
+           p.display_name as "studentName", p.matric_no as "studentMatric"
+    from public.cases c left join public.profiles p on p.id = c.student_id
     where private.case_actor(${actorId}, c.id) in ('staff', 'admin')
       and (${opts.status}::text is null or c.status = ${opts.status})
       and (${opts.cursor?.at ?? null}::timestamptz is null or (c.created_at, c.id) > (${opts.cursor?.at ?? null}::timestamptz, ${opts.cursor?.id ?? null}::uuid))
@@ -149,7 +150,7 @@ export async function staffQueue(actorId: string, opts: { status: string | null;
   return { items: page, nextCursor: rows.length > opts.limit && last ? encodeCursor({ at: new Date(last.createdAt).toISOString(), id: last.id }) : null }
 }
 
-/** Full case for staff. Internal events and notes included. Student context is the minimum needed: no email, no documents. */
+/** Full case for staff. Internal events and notes included. Student context is the minimum needed to serve them at the counter: name and matric number, no email, no documents. */
 export async function getStaffCase(actorId: string, caseId: string) {
   const [cap] = await sql()<{ cap: string | null }[]>`select private.case_actor(${actorId}, ${caseId}) as cap`
   if (!cap?.cap || cap.cap === 'student') throw new ApiError('NOT_FOUND', 'Not found.')
@@ -157,7 +158,7 @@ export async function getStaffCase(actorId: string, caseId: string) {
     select c.id, c.public_ref as ref, c.case_type as type, c.category, c.subject, c.status, c.priority, c.sensitivity,
            c.owner_role as "ownerRole", c.owner_user_id as "ownerUserId", c.office_id as "officeId", c.version,
            c.created_at as "createdAt", c.updated_at as "updatedAt", c.closed_at as "closedAt",
-           jsonb_build_object('locale', p.locale, 'campus', p.campus, 'faculty', p.faculty, 'programmeLevel', p.programme_level) as student
+           jsonb_build_object('name', p.display_name, 'matric', p.matric_no, 'locale', p.locale, 'campus', p.campus, 'faculty', p.faculty, 'programmeLevel', p.programme_level) as student
     from public.cases c left join public.profiles p on p.id = c.student_id where c.id = ${caseId}`
   const [events, messages] = await Promise.all([
     sql()`select event_type as "eventType", from_status as "from", to_status as "to", reason, actor_role as "actorRole", visibility, created_at as "at" from public.case_events where case_id = ${caseId} order by id`,
