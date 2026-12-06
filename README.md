@@ -31,13 +31,13 @@ Most students learn the process from friends, a few days too late.
 
 | | |
 |---|---|
-| 🗓️ **Your own dates, computed** | Enter your pass expiry once. A deterministic rules engine works out when to start, when to submit and the last safe day, and counts down. |
-| ✅ **The counter checklist, in order** | Passport copies, photos, MJIIT letters, MyUTM slips, fees. Each step links to its official source, and nothing is ever guessed. |
-| 💬 **Ask NHR** | Questions answered from 14 verified facts. It uses AI when available, an offline engine when not, and always shows its sources. |
-| 🔔 **Reminders without email** | Web push to the phone or laptop, even when Payung is closed. Free, private and on time. |
-| 🧾 **Requests that reach a person** | Book a UTM International visit, ask the International Student Society, or request a letter. There is one case and one timeline. |
-| 🛡️ **Documents never leave the phone** | OCR runs in the browser. Photos and scanned text stay on the device. Passport numbers are never stored. |
-| 🧭 **A real staff workspace** | Queue, case threads, availability, team access and a Control Room, all behind an authenticator app. |
+|  **Your own dates, computed** | Enter your pass expiry once. A deterministic rules engine works out when to start, when to submit and the last safe day, and counts down. |
+|  **The counter checklist, in order** | Passport copies, photos, MJIIT letters, MyUTM slips, fees. Each step links to its official source, and nothing is ever guessed. |
+|  **Ask NHR** | Questions answered from 14 verified facts. It uses AI when available, an offline engine when not, and always shows its sources. |
+|  **Reminders without email** | Web push to the phone or laptop, even when Payung is closed. Free, private and on time. |
+|  **Requests that reach a person** | Book a UTM International visit, ask the International Student Society, or request a letter. There is one case and one timeline. |
+|  **Documents never leave the phone** | OCR runs in the browser. Photos and scanned text stay on the device. Passport numbers are never stored. |
+|  **A real staff workspace** | Queue, case threads, availability, team access and a Control Room, all behind an authenticator app. |
 
 ---
 
@@ -79,7 +79,7 @@ Eight scenes in total: thunder with lightning, rain, drizzle, wind, hot sun with
 </table>
 
 <details>
-<summary><b>🧭 See the admin Control Room</b> (sample data)</summary>
+<summary><b>See the admin Control Room</b> (sample data)</summary>
 <br />
 <img src="docs/assets/screens/control-room.jpg" alt="Control Room with sample data" />
 
@@ -418,10 +418,10 @@ cd apps/web && node tools/token-lint.mjs   # design tokens only, no stray colour
 
 | | |
 |---|---|
-| 📐 [Architecture](docs/ARCHITECTURE.md) | Deeper diagrams: data model, jobs, security layers |
-| 🧯 [Runbooks](docs/runbooks/README.md) | What to do when the site, AI, email or a key goes wrong |
-| 🤝 [Contributing](CONTRIBUTING.md) | How changes are proposed and checked |
-| 🔐 [Security](SECURITY.md) | How to report a vulnerability |
+|  [Architecture](docs/ARCHITECTURE.md) | Deeper diagrams: data model, jobs, security layers |
+|  [Runbooks](docs/runbooks/README.md) | What to do when the site, AI, email or a key goes wrong |
+|  [Contributing](CONTRIBUTING.md) | How changes are proposed and checked |
+|  [Security](SECURITY.md) | How to report a vulnerability |
 
 ---
 
