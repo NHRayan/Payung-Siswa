@@ -339,6 +339,10 @@
       "link": "That link has expired or was already used. Sign in with your password, or reset it.",
       "exists": "This email already has an account. Sign in with your password, or reset it if you do not remember it."
     },
+    "signedOutTitle": "No account needed",
+    "signedOutBody": "Everything works without an account. Signing in only keeps your dates on more than one device.",
+    "storageLocal": "Dates stored on this phone",
+    "deleteTitle": "Remove date",
     "signInAgree": "By signing in you agree to the",
     "resetStep1": "Write to the admin from the email you signed up with.",
     "resetStep2": "The admin checks it is you and sets a temporary password, usually within a day.",
