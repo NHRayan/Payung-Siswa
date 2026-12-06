@@ -20,7 +20,7 @@ function modelSays(reply: unknown, capture?: (body: Record<string, unknown>) => 
 describe('dates come only from the engine', () => {
   it('rejects a model answer that writes its own date and falls back offline', async () => {
     const fetchImpl = modelSays({ answer: 'Submit by 14 January 2027.', answer_status: 'supported', citations: ['renewal-window'], next_actions: [], uncertainty: null, requires_human: false })
-    const { reply, log } = await answerQuestion({ question: 'When do I submit my renewal?', locale: 'en', plan }, { provider, withinCap: true, fetchImpl })
+    const { reply, log } = await answerQuestion({ question: 'When do I submit my renewal?', locale: 'en', plan }, { provider, withinCap: true, fetchImpl, routing: 'always' })
     expect(reply.mode).toBe('offline')
     expect(reply.reason).toBe('invalid')
     expect(log.validationOk).toBe(false)
@@ -29,7 +29,7 @@ describe('dates come only from the engine', () => {
 
   it('fills placeholders with the engine dates', async () => {
     const fetchImpl = modelSays({ answer: 'Aim to hand everything in by {{SUBMIT_BY}}.', answer_status: 'supported', citations: ['renewal-checklist'], next_actions: [{ label: 'Plan', href: '/plan' }], uncertainty: null, requires_human: false })
-    const { reply } = await answerQuestion({ question: 'What should I prepare?', locale: 'en', plan }, { provider, withinCap: true, fetchImpl })
+    const { reply } = await answerQuestion({ question: 'What should I prepare?', locale: 'en', plan }, { provider, withinCap: true, fetchImpl, routing: 'always' })
     expect(reply.mode).toBe('ai')
     expect(reply.answer).toContain(humanDay(dates.target))
     expect(reply.answer).not.toContain('{{')
@@ -37,7 +37,7 @@ describe('dates come only from the engine', () => {
 
   it('refuses placeholders when the student has no plan', async () => {
     const fetchImpl = modelSays({ answer: 'Submit by {{SUBMIT_BY}}.', answer_status: 'supported', citations: ['renewal-window'], next_actions: [], uncertainty: null, requires_human: false })
-    const { reply } = await answerQuestion({ question: 'what to prepare', locale: 'en', plan: null }, { provider, withinCap: true, fetchImpl })
+    const { reply } = await answerQuestion({ question: 'what to prepare', locale: 'en', plan: null }, { provider, withinCap: true, fetchImpl, routing: 'always' })
     expect(reply.mode).toBe('offline')
   })
 
@@ -73,7 +73,7 @@ describe('PII is redacted before the provider call', () => {
     let sent = ''
     const fetchImpl = modelSays({ answer: 'Ask the counter.', answer_status: 'needs_human', citations: [], next_actions: [], uncertainty: null, requires_human: true }, (b) => { sent = JSON.stringify(b) })
     const question = 'My name is Aisha Rahman, matric A24MJ0123, passport A12345678, email aisha@graduate.utm.my. My pass ends 14 March 2027 (2027-03-14). Can I renew?'
-    await answerQuestion({ question, locale: 'en', plan }, { provider, withinCap: true, fetchImpl })
+    await answerQuestion({ question, locale: 'en', plan }, { provider, withinCap: true, fetchImpl, routing: 'always' })
     for (const leak of ['Aisha', 'A24MJ0123', 'A12345678', 'aisha@', '14 March', '2027-03-14', dates.start, dates.target, dates.lastDay]) {
       expect(sent).not.toContain(leak)
     }
@@ -91,27 +91,27 @@ describe('fallbacks', () => {
     const fetchImpl = vi.fn((_u: string, init: RequestInit) => new Promise<Response>((_, reject) => {
       init.signal?.addEventListener('abort', () => reject(Object.assign(new Error('aborted'), { name: 'AbortError' })))
     })) as unknown as typeof fetch
-    const { reply } = await answerQuestion({ question: 'Where is the PKU clinic?', locale: 'en', plan: null }, { provider, withinCap: true, fetchImpl })
+    const { reply } = await answerQuestion({ question: 'Where is the PKU clinic?', locale: 'en', plan: null }, { provider, withinCap: true, fetchImpl, routing: 'always' })
     expect(reply).toMatchObject({ mode: 'offline', reason: 'timeout' })
     expect(reply.answer).toContain('41 Jalan Maktab')
   })
 
   it('uses the offline engine on 429', async () => {
     const fetchImpl = vi.fn(async () => new Response('slow down', { status: 429 })) as unknown as typeof fetch
-    const { reply } = await answerQuestion({ question: 'How much is the fee?', locale: 'en', plan: null }, { provider, withinCap: true, fetchImpl })
+    const { reply } = await answerQuestion({ question: 'How much is the fee?', locale: 'en', plan: null }, { provider, withinCap: true, fetchImpl, routing: 'always' })
     expect(reply).toMatchObject({ mode: 'offline', reason: 'provider_error' })
   })
 
   it('answers offline with no key or when the daily cap is used, without calling out', async () => {
     const fetchImpl = vi.fn() as unknown as typeof fetch
-    expect((await answerQuestion({ question: 'fees?', locale: 'en', plan: null }, { provider: null, withinCap: true, fetchImpl })).reply.reason).toBe('no_key')
-    expect((await answerQuestion({ question: 'fees?', locale: 'en', plan: null }, { provider, withinCap: false, fetchImpl })).reply.reason).toBe('cap')
+    expect((await answerQuestion({ question: 'fees?', locale: 'en', plan: null }, { provider: null, withinCap: true, fetchImpl, routing: 'always' })).reply.reason).toBe('no_key')
+    expect((await answerQuestion({ question: 'fees?', locale: 'en', plan: null }, { provider, withinCap: false, fetchImpl, routing: 'always' })).reply.reason).toBe('cap')
     expect(fetchImpl).not.toHaveBeenCalled()
   })
 
   it('never sends an emergency to the model', async () => {
     const fetchImpl = vi.fn() as unknown as typeof fetch
-    const { reply } = await answerQuestion({ question: 'Emergency, my friend has chest pain', locale: 'en', plan: null }, { provider, withinCap: true, fetchImpl })
+    const { reply } = await answerQuestion({ question: 'Emergency, my friend has chest pain', locale: 'en', plan: null }, { provider, withinCap: true, fetchImpl, routing: 'always' })
     expect(reply.answer).toContain('999')
     expect(fetchImpl).not.toHaveBeenCalled()
   })
@@ -169,7 +169,7 @@ describe('provider quirks', () => {
   it('falls back when OpenRouter reports an error inside a 200 response', async () => {
     const fetchImpl = vi.fn(async () => new Response(JSON.stringify({ error: { code: 502, message: 'upstream failed' } }), { status: 200 })) as unknown as typeof fetch
     const spy = vi.spyOn(console, 'error').mockImplementation(() => {})
-    const { reply } = await answerQuestion({ question: 'How much is the fee?', locale: 'en', plan: null }, { provider, withinCap: true, fetchImpl })
+    const { reply } = await answerQuestion({ question: 'How much is the fee?', locale: 'en', plan: null }, { provider, withinCap: true, fetchImpl, routing: 'always' })
     expect(reply).toMatchObject({ mode: 'offline', reason: 'provider_error' })
     expect(String(spy.mock.calls[0]?.[0])).toContain('upstream failed')
     spy.mockRestore()
@@ -178,7 +178,7 @@ describe('provider quirks', () => {
   it('asks reasoning models to keep thinking short and out of the reply', async () => {
     let sent: Record<string, unknown> = {}
     const fetchImpl = modelSays({ answer: 'The admin fee is RM30.', answer_status: 'supported', citations: ['renewal-fees'], next_actions: [], uncertainty: null, requires_human: false }, (b) => { sent = b })
-    const { reply } = await answerQuestion({ question: 'How much is the fee?', locale: 'en', plan: null }, { provider, withinCap: true, fetchImpl })
+    const { reply } = await answerQuestion({ question: 'How much is the fee?', locale: 'en', plan: null }, { provider, withinCap: true, fetchImpl, routing: 'always' })
     expect(reply.mode).toBe('ai')
     expect(sent.reasoning).toEqual({ effort: 'low', exclude: true })
     expect(sent.max_tokens).toBeGreaterThanOrEqual(1500)

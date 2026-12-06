@@ -95,3 +95,17 @@
   .composer { bottom: 20px; }
   .prompts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* Round 4: follow-up chips, feedback reasons and the memory card. */
+.suggest { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.suggestChip { min-height: 36px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--otl-default); background: var(--bg-surface); color: var(--txt-primary); font: inherit; font-size: 13.5px; line-height: 1.3; text-align: start; cursor: pointer; transition: border-color 160ms var(--ease-out); }
+.suggestChip:hover { border-color: var(--jade); }
+.memoryCard { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; padding: 16px; border-radius: 18px; background: var(--mist); border: 1px solid var(--otl-subtle); color: var(--canopy); }
+.memoryCard > div { display: grid; gap: 10px; color: var(--txt-primary); min-width: 0; }
+.memoryBody { margin: 0; font-size: 14px; line-height: 1.55; color: var(--txt-secondary); }
+.goal { display: inline-flex; align-items: center; gap: 2px; }
+.goal .prompt { min-height: 40px; padding: 8px 12px; }
+.goalX { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 999px; border: 0; background: transparent; color: var(--txt-muted); cursor: pointer; }
+.goalX:hover { color: var(--ember); }
+.memoryCard button.action, .memoryCard button.primary { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.memoryCard button.action { background: var(--bg-surface); }

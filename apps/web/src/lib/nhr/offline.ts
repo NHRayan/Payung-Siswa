@@ -4,8 +4,12 @@
 // phone is offline. Personal dates come from @payung/engine, never from text.
 import { renewalDates, renewalCountdown, diffDays, type RenewalDates } from '@payung/engine'
 import { STEPS, type StepId } from '../renewal'
-import { FACTS, FACT_BY_ID, APP_ROUTES, type Fact, type Intent } from './facts'
-import type { Citation, NextAction, NhrReply, PlanSummary } from './types'
+import { FACT_BY_ID, APP_ROUTES, type Fact, type Intent } from './facts'
+import { Knowledge, rank, confidence } from './knowledge'
+import { detectIntents, understand, suggestionsFor, type Reading, type Turn } from './understand'
+import type { Citation, HistoryTurn, NextAction, NhrReply, PlanSummary } from './types'
+
+export const DEFAULT_KNOWLEDGE = new Knowledge()
 
 const STEP_LABEL: Record<StepId, string> = {
   passport_check: 'check your passport validity and blank pages',
@@ -20,59 +24,32 @@ const STEP_LABEL: Record<StepId, string> = {
   collect: 'collect your passport',
 }
 
-const INTENT_WORDS: Array<[Intent, RegExp]> = [
-  ['emergency', /\b(emergency|urgent|ambulance|999|accident|bleeding|chest pain|can'?t breathe|unconscious|danger|police)\b/i],
-  ['travel', /\b(travel|trip|fly|flight|go home|go back|abroad|holiday|leave (the )?country|outside malaysia)\b/i],
-  ['fees', /\b(fee|fees|pay|payment|cost|price|how much|rm\s?\d+|payhub|invoice)\b/i],
-  ['collect', /\b(collect|collection|get (my )?passport back|passport back|return(ed)?|how long|i-?kad)\b/i],
-  ['submit', /\b(submit|hand in|where do i (go|send)|counter)\b/i],
-  ['documents', /\b(bring|documents?|checklist|need|prepare|photos?|copies|blank pages?|requirements?)\b/i],
-  ['letters', /\b(letters?|verification|attendance|confirmation letter|status letter)\b/i],
-  ['insurance', /\b(insurance|insurer|etiqa|great eastern|pacific|panel)\b/i],
-  ['medical', /\b(sick|doctor|clinic|pku|health|medical|fever|ill|medicine|pharmacy|hospital|unwell)\b/i],
-  ['renewal', /\b(renew|renewal|apply|deadline|when|expir\w*|special pass|late|visa|extend|student pass)\b/i],
-  ['offices', /\b(office|hours|open|closed|where is|phone|contact|email)\b/i],
-  ['software', /\b(wifi|software|microsoft|matlab|spss|adobe|laptop|internet)\b/i],
-  ['library', /\b(library|study space|books)\b/i],
-  ['academic', /\b(myutm|results|slip|registration|transcript|grades?|exam|course)\b/i],
-]
-
 const ACTIONS: Partial<Record<Intent, string[]>> = {
   renewal: ['/plan', '/plan/ready'],
   submit: ['/plan/ready', '/offices'],
   documents: ['/plan/ready', '/documents'],
+  passport: ['/documents', '/plan/ready'],
   fees: ['/plan'],
   collect: ['/plan', '/offices'],
   travel: ['/requests/new', '/plan'],
   insurance: ['/documents', '/medical'],
+  hospital: ['/medical', '/medical/now'],
   letters: ['/requests/new/letter'],
   medical: ['/medical', '/medical/now'],
   emergency: ['/medical/now'],
   offices: ['/offices'],
   academic: ['/academic'],
+  reminders: ['/me/settings'],
+  requests: ['/requests/new', '/requests'],
+  account: ['/me/settings'],
+  privacy: ['/me/settings'],
 }
 
-const tokens = (s: string) => s.toLowerCase().normalize('NFKC').split(/[^\p{L}\p{N}-]+/u).filter((t) => t.length > 1)
+export { detectIntents }
 
-export function detectIntents(question: string): Intent[] {
-  return INTENT_WORDS.filter(([, re]) => re.test(question)).map(([i]) => i)
-}
-
-/** Scores facts by intent and keyword overlap. Deterministic, so the same question always gets the same facts. */
-export function retrieve(question: string, max = 4): Fact[] {
-  const intents = new Set(detectIntents(question))
-  const words = new Set(tokens(question))
-  const q = question.toLowerCase()
-  return FACTS
-    .map((f, order) => {
-      let score = f.intents.reduce((n, i, k) => n + (intents.has(i) ? (k === 0 ? 4 : 2) : 0), 0)
-      for (const k of f.keywords) score += k.includes(' ') ? (q.includes(k) ? 2 : 0) : words.has(k) ? 1 : 0
-      return { f, score, order }
-    })
-    .filter((x) => x.score > 0)
-    .sort((a, b) => b.score - a.score || a.order - b.order)
-    .slice(0, max)
-    .map((x) => x.f)
+/** Top items for a question from the built-in knowledge. Deterministic: same question, same facts. */
+export function retrieve(question: string, max = 4, k: Knowledge = DEFAULT_KNOWLEDGE): Fact[] {
+  return rank(k, question, undefined, max).map((x) => x.item)
 }
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -123,13 +100,13 @@ export function renewalLine(p: PersonalPlan): string {
   return lines.join(' ')
 }
 
-function cite(facts: Fact[]): Citation[] {
-  return facts.map((f) => ({ id: f.id, title: f.title, url: f.url, text: f.text }))
+export function cite(facts: Fact[]): Citation[] {
+  return facts.map((f) => ({ id: f.id, title: f.kind === 'guide' ? `Payung guide: ${f.title}` : f.title, url: f.url, text: f.text }))
 }
 
 export function actionsFor(intents: Intent[], extra: string[] = []): NextAction[] {
   const hrefs = [...new Set([...intents.flatMap((i) => ACTIONS[i] ?? []), ...extra])].slice(0, 3)
-  return hrefs.map((href) => ({ href, label: APP_ROUTES[href] ?? href }))
+  return hrefs.map((href) => ({ href, label: APP_ROUTES[href] ?? 'Official page' }))
 }
 
 export function newReplyId(): string {
@@ -138,43 +115,81 @@ export function newReplyId(): string {
   return 'r_' + Array.from(bytes, (b) => b.toString(36).padStart(2, '0')).join('').slice(0, 14)
 }
 
-export function answerOffline(input: { question: string; plan: PlanSummary | null }, reason: NhrReply['reason'] = 'offline', id = newReplyId()): NhrReply {
-  const intents = detectIntents(input.question)
-  const facts = retrieve(input.question)
-  const plan = personalPlan(input.plan)
-  const base = { id, mode: 'offline' as const, reason }
+export const toTurns = (history: HistoryTurn[]): Turn[] => history.map((h) => ({ q: h.q, intents: h.intents.filter(Boolean) as Intent[] }))
 
-  if (intents.includes('emergency')) {
+export interface Plan { question: string; plan: PlanSummary | null; history?: HistoryTurn[] }
+
+/** Everything NHR works out before choosing between a direct answer and an explanation. */
+export interface Analysis { reading: Reading; ranked: ReturnType<typeof rank>; confidence: number; plan: PersonalPlan | null }
+
+export function analyse(input: Plan, k: Knowledge = DEFAULT_KNOWLEDGE): Analysis {
+  const reading = understand(input.question, toTurns(input.history ?? []))
+  const ranked = reading.kind === 'smalltalk' || reading.kind === 'thanks' ? [] : rank(k, reading.expanded, reading.intents, 4)
+  return { reading, ranked, confidence: confidence(ranked), plan: personalPlan(input.plan) }
+}
+
+const LEAD: Partial<Record<Reading['kind'], string>> = {
+  howto: 'Here is how it works. ',
+  explain: 'Here is what the checked facts say. ',
+}
+
+export function answerOffline(input: Plan, reason: NhrReply['reason'] = 'offline', id = newReplyId(), k: Knowledge = DEFAULT_KNOWLEDGE, analysis?: Analysis): NhrReply {
+  const a = analysis ?? analyse(input, k)
+  const { reading, plan } = a
+  const intents = reading.intents
+  const base = { id, mode: 'offline' as const, reason, intents, kind: reading.kind, confidence: a.confidence }
+
+  if (reading.kind === 'emergency') {
     const f = [FACT_BY_ID.get('emergency')!]
-    return { ...base, answer: 'If anyone is in danger, call 999 now. For urgent care on campus call PKU on 03-2615 4457.', answer_status: 'supported', citations: cite(f), next_actions: actionsFor(['emergency']), uncertainty: null, requires_human: true }
+    return { ...base, answer: 'If anyone is in danger, call 999 now. For urgent care on campus call PKU on 03-2615 4457. If you are thinking about hurting yourself, please call 999 or go to the nearest emergency department; you do not have to handle this alone.', answer_status: 'supported', citations: cite(f), next_actions: actionsFor(['emergency']), uncertainty: null, requires_human: true, suggestions: [] }
+  }
+  if (reading.kind === 'smalltalk') {
+    return { ...base, answer: plan
+      ? 'Hi! I am NHR. I can see your renewal plan, so ask me anything about your dates, documents, fees, offices, health care or how Payung works.'
+      : 'Hi! I am NHR. I help with your student pass renewal, documents, fees, offices, health care, academic links and how Payung works. What would you like to sort out?',
+    answer_status: 'supported', citations: [], next_actions: [], uncertainty: null, requires_human: false,
+    suggestions: plan ? ['What are my dates?', 'What do I still need?', 'What can you do?'] : ['When should I renew?', 'What documents do I need?', 'What can you do?'] }
+  }
+  if (reading.kind === 'thanks') {
+    return { ...base, answer: 'You are welcome. Anything else I can help you sort out?', answer_status: 'supported', citations: [], next_actions: [], uncertainty: null, requires_human: false, suggestions: suggestionsFor(intents, input.question) }
+  }
+  if (reading.clarify) {
+    return { ...base, answer: reading.clarify.question, answer_status: 'partial', citations: [], next_actions: [], uncertainty: null, requires_human: false, suggestions: reading.clarify.options }
   }
 
-  if (!facts.length) {
+  const facts = a.ranked.map((x) => x.item)
+  if (!facts.length || a.confidence < 0.12) {
     return {
       ...base,
-      answer: 'NHR answers only from checked facts about your student pass, documents, offices and health, and this question is not covered yet. A person can answer it: send it as a request and the right office replies.',
+      answer: 'I do not have a checked answer for that yet, and I would rather not guess. A person can answer it: send it as a request and the right office replies. I have also passed the question on so the team can add an answer.',
       answer_status: 'out_of_scope', citations: [], next_actions: actionsFor([], ['/requests/new', '/offices']),
-      uncertainty: 'No verified fact matches this question.', requires_human: true,
+      uncertainty: 'No checked fact matches this question.', requires_human: true, suggestions: ['What can you do?'],
     }
   }
 
-  // A second fact joins only when it is about the same main topic as the question.
+  // A second item joins only when it is about the same main topic as the question.
   const primary = intents[0] ?? facts[0]!.intents[0]!
-  const top = [facts[0]!, ...facts.slice(1, 2).filter((f) => f.intents.includes(primary))]
-  const personal = plan && (intents.includes('renewal') || intents.includes('submit')) ? renewalLine(plan) : null
+  const topScore = a.ranked[0]!.score
+  const top = [facts[0]!, ...a.ranked.slice(1, 2).filter((x) => x.item.intents.includes(primary) && x.item.kind === facts[0]!.kind && x.score >= topScore * 0.75).map((x) => x.item)]
+  const wantsDates = intents.includes('renewal') || intents.includes('submit') || reading.kind === 'personal'
+  const personal = plan && wantsDates ? renewalLine(plan) : null
   const general = top.map((f) => f.text).join(' ')
-  const needsDate = !plan && (intents.includes('renewal') || intents.includes('submit'))
+  const needsDate = !plan && wantsDates
   const travel = intents.includes('travel')
+  const lead = reading.followUp || personal ? '' : (LEAD[reading.kind] ?? '')
+  const body = personal ? `${personal} ${top[0]!.id === 'renewal-window' || top[0]!.id === 'app-roadmap' ? '' : top[0]!.text}` : general
 
   return {
     ...base,
-    answer: personal ? `${personal} ${top[0]!.id === 'renewal-window' ? '' : top[0]!.text}`.trim() : general,
+    mode: top[0]!.kind === 'answer' ? 'faq' : 'offline',
+    answer: (lead + body).trim(),
     answer_status: travel ? 'partial' : 'supported',
     citations: cite(top),
-    next_actions: actionsFor(intents.length ? intents : top[0]!.intents, needsDate ? ['/documents'] : []),
+    next_actions: actionsFor(intents.length ? intents : top[0]!.intents, needsDate ? ['/documents'] : top[0]!.url && top[0]!.kind === 'answer' ? [top[0]!.url] : []),
     uncertainty: travel
       ? 'There is no verified rule on travelling while the pass is processing. Confirm with UTM International first.'
       : needsDate ? 'Add your student pass expiry in Documents and NHR works out your own dates.' : null,
     requires_human: travel,
+    suggestions: suggestionsFor(intents.length ? intents : top[0]!.intents, input.question),
   }
 }

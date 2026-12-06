@@ -1,0 +1,30 @@
+/* Author: Nahid Hasan Rayan (NHR) */
+/* Ask NHR review: grouped questions, the answers they got, and the approved-answer editor. */
+.kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 760px) { .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.cluster { display: grid; gap: 8px; }
+.sample { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
+.given { margin: 0; font-size: 13.5px; color: var(--txt-secondary); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pill { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--bg-canvas); border: 1px solid var(--otl-subtle); color: var(--txt-secondary); }
+.pill[data-tone='down'] { color: var(--ember); border-color: color-mix(in srgb, var(--ember) 35%, transparent); }
+.pill[data-tone='up'] { color: var(--ok-fg); border-color: color-mix(in srgb, var(--ok-fg) 35%, transparent); }
+.detail { display: grid; gap: 14px; padding: 16px; border-radius: 16px; background: var(--bg-canvas); border: 1px solid var(--otl-subtle); }
+.asked { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; max-height: 320px; overflow: auto; }
+.asked li { display: grid; gap: 4px; padding: 10px 12px; border-radius: 12px; background: var(--bg-surface); border: 1px solid var(--otl-subtle); font-size: 13.5px; }
+.asked q { font-weight: 600; quotes: none; }
+.asked p { margin: 0; color: var(--txt-secondary); white-space: pre-line; }
+.editor { display: grid; gap: 12px; }
+.field { display: grid; gap: 6px; font-size: 13.5px; font-weight: 600; }
+.field input, .field textarea { font: inherit; font-weight: 400; font-size: 15px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--otl-default); background: var(--bg-surface); color: var(--txt-primary); }
+.field textarea { min-height: 140px; resize: vertical; line-height: 1.5; }
+.field small { font-weight: 400; color: var(--txt-muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { min-height: 32px; padding-inline: 12px; border-radius: 999px; border: 1px solid var(--otl-default); background: var(--bg-surface); color: var(--txt-primary); font: inherit; font-size: 13px; cursor: pointer; }
+.chip[aria-pressed='true'] { background: var(--canopy); border-color: var(--canopy); color: var(--on-night); }
+.row2 { display: grid; gap: 12px; }
+@media (min-width: 760px) { .row2 { grid-template-columns: 1fr 1fr; } }
+.note { margin: 0; font-size: 13px; color: var(--txt-muted); line-height: 1.5; }
+.searchInput { flex: 1; min-height: 44px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--otl-default); background: var(--bg-surface); color: var(--txt-primary); font: inherit; }
+.field textarea.short { min-height: 80px; }

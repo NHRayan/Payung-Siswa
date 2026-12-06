@@ -77,6 +77,8 @@ export type AdminProblemPatch = z.infer<typeof AdminProblemPatchSchema>
 export const AdminUserRowSchema = z.object({
   id: z.string(),
   email: z.string(),
+  displayName: z.string().nullable().optional(),
+  matricNo: z.string().nullable().optional(),
   locale: z.string(),
   campus: z.string().nullable(),
   disabled: z.boolean(),

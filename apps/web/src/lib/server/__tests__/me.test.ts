@@ -40,7 +40,7 @@ describe('buildExport', () => {
     expect(bundle.profile).toMatchObject({ id: USER, email: 'a@example.test' })
     expect(bundle.consents[0]).toMatchObject({ userId: USER, scope: 'telemetry' })
     expect(bundle.obligations[0]).toMatchObject({ userId: USER })
-    expect(Object.keys(bundle)).toEqual(['exportedAt', 'profile', 'consents', 'obligations', 'journeys', 'reminders', 'kitProgress', 'problemReports', 'outbox'])
+    expect(Object.keys(bundle)).toEqual(['exportedAt', 'profile', 'consents', 'obligations', 'journeys', 'reminders', 'kitProgress', 'problemReports', 'outbox', 'nhrMemory'])
   })
 
   it('dates become ISO strings', async () => {

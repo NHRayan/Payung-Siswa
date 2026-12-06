@@ -425,6 +425,16 @@
         "blocked": "Notifications are blocked for Payung. Allow them in your browser's site settings, then come back.",
         "not-configured": "Reminders are being set up. Check back soon."
       }
+    },
+    "nhr": {
+      "title": "Ask NHR",
+      "remember": "Remember my conversations",
+      "rememberBody": "NHR keeps your past topics and stated plans (redacted) to follow up. Off deletes them.",
+      "improve": "Help improve Ask NHR",
+      "improveBody": "Your questions are kept without your name, matric number, email or dates so the team can write better answers.",
+      "forget": "Forget what NHR remembers",
+      "forgotten": "NHR has forgotten your conversations.",
+      "failed": "Could not save. Try again."
     }
   },
   "offline": {
@@ -2242,7 +2252,7 @@
       {
         "h": "Ask NHR and automated features",
         "p": [
-          "Ask NHR answers from a set of verified facts. When available it uses a third-party AI model, through OpenRouter, to explain those facts in plain words; otherwise it answers offline from the same facts. Answers can be incomplete or wrong. Payung's own rules, not the AI, calculate dates. Before a question is sent to an AI provider, your name, matric number, email address, passport-like numbers and exact dates are removed.",
+          "Ask NHR answers from a set of verified facts. When available it uses a third-party AI model, through OpenRouter, to explain those facts in plain words; otherwise it answers offline from the same facts. Answers can be incomplete or wrong. Payung's own rules, not the AI, calculate dates. Before a question is sent to an AI provider, your name, matric number, email address, passport-like numbers and exact dates are removed. Direct questions are answered straight from those facts or from answers the Payung team has approved; the AI is used for questions that need an explanation.",
           "Do not rely on an automated answer for a decision with legal, financial or health consequences without checking the official source or asking a person."
         ]
       },
@@ -2322,6 +2332,7 @@
           "What you choose to save: document types and expiry dates, passport blank pages, reminders, and your request and message history with offices and representatives.",
           "If you turn on notifications: the push address your browser gives us for that device, and the reminder titles and times your device schedules. Nothing from your documents is included.",
           "Usage and technical data: pages opened, steps completed, whether answers helped, error reports, and basic device and browser information. This is used in aggregate and is not linked to your name, email, matric number or documents in our analytics.",
+          "Ask NHR: the questions you ask, with your name, matric number, email, phone and passport-like numbers and exact dates removed, and the answer given. These are stored without your user id so the team can review answers, write better ones and, later, train a model focused on UTM students. You can turn this off in Settings (Help improve Ask NHR). If you turn on \"Remember my conversations\", Payung also keeps, linked to your account, the topics you asked about, plans you mention (such as travelling home) and your last few questions, redacted the same way; turning it off deletes them.",
           "We do not collect your passport number, card numbers or bank details. Document photos and the text read from them stay on your phone and are deleted after reading. They are never uploaded."
         ]
       },
@@ -2366,7 +2377,7 @@
       {
         "h": "Your rights",
         "p": [
-          "You can: see and download your data (Settings, Download my data); correct it (Settings, Profile); withdraw consent for optional processing such as notifications or Ask NHR AI answers; ask us to limit processing; ask for a copy in a portable format; and ask us to delete your account. Email nhrayan@gmail.com with the subject \"Personal data request\". We will reply within 21 days. We may ask you to confirm your identity first."
+          "You can: see and download your data (Settings, Download my data); correct it (Settings, Profile); withdraw consent for optional processing such as notifications, Ask NHR memory or using your questions to improve answers; ask us to limit processing; ask for a copy in a portable format; and ask us to delete your account. Email nhrayan@gmail.com with the subject \"Personal data request\". We will reply within 21 days. We may ask you to confirm your identity first."
         ]
       },
       {
@@ -2693,10 +2704,10 @@
   "ask": {
     "kicker": "Ask NHR",
     "title": "Questions answered from <em>checked facts</em>",
-    "lead": "Ask about your renewal, documents, fees, offices or health. NHR answers from official UTM pages and works out your own dates.",
+    "lead": "Ask about your renewal, documents, fees, offices, health or how Payung works. Direct questions are answered at once from official pages; \"why\" and \"what if\" questions get an AI explanation built from the same facts.",
     "promise": {
       "private": "Your name, matric and dates never reach the AI",
-      "sources": "{n} verified facts",
+      "sources": "{n} checked facts and guides",
       "offline": "Still answers offline"
     },
     "emptyPlan": "Start with one of these, or ask your own question.",
@@ -2710,10 +2721,11 @@
       "travel": "Can I travel while my passport is with the office?",
       "letters": "How do I get my verification letter?",
       "sick": "I feel sick. Where do I go?",
-      "passportBack": "When do I get my passport back?"
+      "passportBack": "When do I get my passport back?",
+      "app": "What can you do?"
     },
     "modeAi": "AI answer",
-    "modeOffline": "Answered offline",
+    "modeOffline": "From checked facts",
     "status": {
       "partial": "Partly verified",
       "conflict": "Sources disagree",
@@ -2740,6 +2752,24 @@
       "lead": "Your question goes into a new request. Nothing is sent until you press Send on the next page, and you can edit it first.",
       "note": "The office sees your name, matric number and this text. They do not see your documents.",
       "go": "Continue to the request"
+    },
+    "modeFaq": "Approved answer",
+    "next": "You could ask",
+    "why": "What was wrong?",
+    "reasons": {
+      "wrong": "Wrong",
+      "unclear": "Unclear",
+      "missing": "Missing something"
+    },
+    "memory": {
+      "title": "Should NHR remember our conversations?",
+      "body": "NHR would keep your past topics and any plans you mention, like a trip home, so it can follow up next time. Names, matric numbers and dates are removed first. You can turn it off or forget everything in Settings.",
+      "yes": "Yes, remember",
+      "no": "Not now",
+      "welcome": "Welcome back. Pick up where you left off:",
+      "plan": "{goal}. What should I keep in mind?",
+      "forget": "Forget this",
+      "last": "Last time you asked: {q}"
     }
   },
   "nudge": {

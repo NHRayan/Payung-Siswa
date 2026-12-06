@@ -3,7 +3,7 @@
 // Settings: who you are, how Payung reaches you, how it looks, and what it keeps.
 import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { Bell, BellOff, Cat, Download, Globe, KeyRound, LogOut, MessageSquareHeart, Pencil, Send, ShieldCheck, Smartphone, Trash2, UserRound } from 'lucide-react'
+import { Bell, BellOff, BrainCircuit, Cat, Download, Globe, KeyRound, LogOut, MessageSquareHeart, Pencil, Send, ShieldCheck, Smartphone, Trash2, UserRound } from 'lucide-react'
 import { Link, useRouter } from '@/i18n/navigation'
 import { useConfig } from '@/lib/useConfig'
 import { clearStore } from '@/lib/repoBridge'
@@ -32,6 +32,7 @@ export function SettingsScreen({ locale }: { locale: string }) {
 
       <ProfileCard />
       <NotificationsCard />
+      <AskNhrCard />
 
       <section className={s.card} aria-labelledby="look-h">
         <h2 id="look-h" className={s.cardTitle}><Globe size={18} aria-hidden="true" />{t('appearance')}</h2>
@@ -174,6 +175,50 @@ function NotificationsCard() {
           <button type="button" className={s.btn} onClick={() => void test()} disabled={busy}><Send size={16} aria-hidden="true" />{t('test')}</button>
         </>
       )}
+    </section>
+  )
+}
+
+function AskNhrCard() {
+  const t = useTranslations('settings.nhr')
+  const toast = useToast()
+  const [prefs, setPrefs] = useState<{ remember: boolean; improve: boolean } | null>(null)
+  const [busy, setBusy] = useState(false)
+  useEffect(() => {
+    fetch('/api/v1/assistant/memory').then((r) => (r.ok ? r.json() : null)).then((p: { remember: boolean; improve: boolean } | null) => { if (p) setPrefs({ remember: p.remember, improve: p.improve }) }).catch(() => undefined)
+  }, [])
+  if (!prefs) return null
+
+  async function save(next: Partial<{ remember: boolean; improve: boolean }>) {
+    setBusy(true)
+    const r = await fetch('/api/v1/assistant/memory', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify(next) }).catch(() => null)
+    if (r?.ok) setPrefs((await r.json()) as { remember: boolean; improve: boolean })
+    else toast.show({ message: t('failed') })
+    setBusy(false)
+  }
+  async function forget() {
+    setBusy(true)
+    const r = await fetch('/api/v1/assistant/memory', { method: 'DELETE' }).catch(() => null)
+    toast.show({ message: r?.ok ? t('forgotten') : t('failed') })
+    setBusy(false)
+  }
+  const row = (key: 'remember' | 'improve', title: string, body: string) => (
+    <div className={s.row}>
+      <span className={s.rowText}>
+        <span id={`nhr-${key}`} className={s.rowTitle}>{title}</span>
+        <span className={s.rowMeta}>{body}</span>
+      </span>
+      <button type="button" role="switch" aria-checked={prefs[key]} aria-labelledby={`nhr-${key}`} className={s.switch} disabled={busy} onClick={() => void save({ [key]: !prefs[key] })}>
+        <span className={s.knob} aria-hidden="true" />
+      </button>
+    </div>
+  )
+  return (
+    <section className={s.card} aria-labelledby="nhr-h">
+      <h2 id="nhr-h" className={s.cardTitle}><BrainCircuit size={18} aria-hidden="true" />{t('title')}</h2>
+      {row('remember', t('remember'), t('rememberBody'))}
+      {row('improve', t('improve'), t('improveBody'))}
+      {prefs.remember && <button type="button" className={s.btn} disabled={busy} onClick={() => void forget()}><Trash2 size={16} aria-hidden="true" />{t('forget')}</button>}
     </section>
   )
 }
