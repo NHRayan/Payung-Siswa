@@ -467,7 +467,8 @@
       "forget": "Forget what NHR remembers",
       "forgotten": "NHR has forgotten your conversations.",
       "failed": "Could not save. Try again."
-    }
+    },
+    "feedbackBadge": "1 min"
   },
   "offline": {
     "banner": "Offline — results from your phone",
@@ -731,25 +732,31 @@
       "insurance": "Place the page with the cover dates inside the frame",
       "ikad": "Place the front of the card inside the frame"
     },
-    "tip": "Good light, no glare. The photo stays on this phone and is deleted after reading.",
+    "tip": "Good light, no glare, fill the frame. Sideways is fine. The photo stays on this phone and is deleted after reading.",
     "take": "Take a photo",
     "typeInstead": "Type the dates instead",
     "reading": "Reading on your phone…",
     "review": {
-      "title": "Check what we read",
-      "lead": "We read this on your phone. Fix anything that looks wrong before saving.",
+      "title": "Pick the expiry date",
+      "lead": "We read the photo on your phone. Tap the date printed as the expiry, or type it. Nothing is saved until you choose.",
       "document": "Document",
       "expiry": "Expiry date",
-      "check": "Please check",
-      "expiryRequired": "Enter the expiry date."
+      "check": "Check it matches",
+      "expiryRequired": "Enter the expiry date.",
+      "pick": "Dates we found",
+      "nextToExpiry": "Next to “expiry” or “valid until”",
+      "latest": "Latest date on the photo",
+      "alsoFound": "Also on the photo",
+      "fromMrz": "From the lines of code at the bottom of the passport page"
     },
     "failed": {
       "title": "We could not read a date",
-      "lead": "Type it from the document, or retake the photo in better light."
+      "lead": "Type the expiry date from the document, or retake the photo closer, in good light, without glare."
     },
     "deleted": "The photo has been deleted. Only these details are saved.",
     "retake": "Retake",
-    "save": "Save date"
+    "save": "Save date",
+    "choose": "Choose a photo instead"
   },
   "onboard": {
     "continue": "Continue",
@@ -2118,25 +2125,57 @@
   },
   "feedback": {
     "title": "Send feedback",
-    "lead": "Tell the team what works and what does not. Feedback is not anonymous, so we can reply.",
+    "lead": "Two minutes that shape what we build next. Feedback is not anonymous, so we can reply.",
     "typeLabel": "What is it about?",
     "types": {
-      "wrong": "Something is wrong",
+      "liked": "Something I liked",
       "idea": "An idea",
-      "liked": "Something I liked"
+      "wrong": "Something is wrong"
     },
-    "easeLabel": "How easy is Payung to use?",
-    "easeN": "{n} out of 5",
-    "hard": "Hard",
-    "easy": "Easy",
-    "messageLabel": "Message",
-    "placeholder": "What happened, or what would help?",
+    "usefulLabel": "How useful is Payung for you?",
+    "usefulN": "{n} out of 5",
+    "notUseful": "Not useful",
+    "veryUseful": "Very useful",
+    "easierLabel": "Is Payung making your student life easier?",
+    "easier": {
+      "yes": "Yes",
+      "little": "A little",
+      "no": "Not yet"
+    },
+    "recommendLabel": "Would you recommend Payung to a friend?",
+    "recommend": {
+      "yes": "Yes",
+      "maybe": "Maybe",
+      "no": "No"
+    },
+    "helpsLabel": "What helps you most?",
+    "helps": {
+      "plan": "Renewal roadmap",
+      "reminders": "Reminders",
+      "documents": "Documents",
+      "ask": "Ask NHR",
+      "academic": "Academic",
+      "requests": "Requests",
+      "weather": "Weather"
+    },
+    "optional": "(optional)",
+    "likedLabel": "What do you like most?",
+    "likedPlaceholder": "The part you use most, or something that saved you time",
+    "improveLabel": "What should we improve or add?",
+    "improvePlaceholder": "Anything confusing, missing or slow",
+    "wrongLabel": "What went wrong?",
+    "wrongPlaceholder": "What you did, what happened, and on which page",
+    "wrongNeedsWords": "Tell us what went wrong in a sentence or two.",
+    "pickOne": "Choose one.",
+    "fixAbove": "Answer the questions marked above.",
     "sentAs": "Sent as {name} · {matric}. The team may reply by email.",
     "sentAsAccount": "Sent with your account. The team may reply by email.",
     "send": "Send feedback",
     "error": "Not sent. Please try again.",
-    "thanks": "Thank you",
-    "thanksLead": "Your feedback reached the team.",
+    "thanks": "Thank you!",
+    "thanksName": "Thank you, {name}!",
+    "thanksLead": "Your feedback reached the team. We read every message, and it shapes what we build next.",
+    "amberSays": "Amber says thank you too. Purr.",
     "home": "Back to Home"
   },
   "more": {

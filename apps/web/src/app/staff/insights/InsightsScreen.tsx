@@ -139,7 +139,7 @@ const PAGE: Record<string, string> = {
   '/feedback': 'Feedback', '/sign-in': 'Sign in', '/welcome/about': 'Onboarding: about you', '/welcome/documents': 'Onboarding: documents', '/more': 'More',
 }
 const FEATURE: Record<string, string> = {
-  ask_sent: 'Asked NHR a question', reminders_on: 'Turned on reminders', quote_another: 'Asked for another quote', weather_shuffle: 'Shuffled the sky',
+  ask_sent: 'Asked NHR a question', feedback_sent: 'Sent feedback', reminders_on: 'Turned on reminders', quote_another: 'Asked for another quote', weather_shuffle: 'Shuffled the sky',
   academic_search: 'Searched Academic', request_visit: 'Requested a UTM International visit', request_society: 'Requested a Society chat',
   request_question: 'Asked a question in writing', request_letter: 'Requested a letter',
 }

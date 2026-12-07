@@ -3,12 +3,13 @@
 // Scan a document on the phone: take a photo, read it on the device, confirm the date, save.
 // The photo lives only in memory as an object URL and is released as soon as it is read.
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { useTranslations } from 'next-intl'
-import { Camera, Lock, RotateCcw, X, CircleCheck } from 'lucide-react'
+import { useLocale, useTranslations } from 'next-intl'
+import { Camera, ImageUp, Lock, RotateCcw, X, CircleCheck } from 'lucide-react'
 import { isValidDay } from '@payung/engine'
 import { Link, useRouter } from '@/i18n/navigation'
 import { StatusChip } from '@/components/canopy/Canopy'
-import { pickExpiry } from '@/lib/ocrDates'
+import type { Suggestion } from '@/lib/ocrDates'
+import { dayLabel } from '@/lib/format'
 import { upsertObligation, readStore } from '@/lib/repo'
 import { useToday } from '@/lib/useToday'
 import type { DocKey } from '@/lib/renewal'
@@ -22,14 +23,19 @@ export function ScanScreen({ type: rawType, returnTo }: { type: string; returnTo
   const t = useTranslations('scan')
   const td = useTranslations('documents2')
   const router = useRouter()
+  const locale = useLocale()
   const today = useToday()
   const type: DocKey = (TYPES as string[]).includes(rawType) ? (rawType as DocKey) : 'student_pass'
   const fileRef = useRef<HTMLInputElement>(null)
+  const pickRef = useRef<HTMLInputElement>(null)
   const [phase, setPhase] = useState<Phase>('capture')
   const [preview, setPreview] = useState<string | null>(null)
   const [progress, setProgress] = useState(0)
   const [expiry, setExpiry] = useState('')
-  const [suggested, setSuggested] = useState(false)
+  // The date field starts empty. Dates found on the photo are offered as choices; the student taps the
+  // one printed as the expiry (or types it), so nothing is ever saved that they did not pick.
+  const [suggestions, setSuggestions] = useState<Suggestion[]>([])
+  const [picked, setPicked] = useState<string | null>(null)
   const [pages, setPages] = useState('')
   const [tried, setTried] = useState(false)
 
@@ -47,11 +53,11 @@ export function ScanScreen({ type: rawType, returnTo }: { type: string; returnTo
     setPhase('reading')
     setProgress(0)
     try {
-      const text = await readDocumentTextLazy(file, setProgress)
-      const found = pickExpiry(text, today)
-      setExpiry(found ?? '')
-      setSuggested(Boolean(found))
-      setPhase(found ? 'review' : 'failed')
+      const { suggestions: found } = await scanLazy(file, today, setProgress)
+      setExpiry('')
+      setPicked(null)
+      setSuggestions(found)
+      setPhase(found.length ? 'review' : 'failed')
     } catch {
       setPhase('failed')
     } finally {
@@ -59,6 +65,7 @@ export function ScanScreen({ type: rawType, returnTo }: { type: string; returnTo
       URL.revokeObjectURL(url)
       setPreview(null)
       if (fileRef.current) fileRef.current.value = ''
+      if (pickRef.current) pickRef.current.value = ''
     }
   }
 
@@ -118,9 +125,21 @@ export function ScanScreen({ type: rawType, returnTo }: { type: string; returnTo
                 className="sr-only"
                 onChange={(e) => void onFile(e.target.files?.[0])}
               />
+              <input
+                ref={pickRef}
+                id="gallery"
+                type="file"
+                accept="image/*"
+                className="sr-only"
+                onChange={(e) => void onFile(e.target.files?.[0])}
+              />
               <label htmlFor="photo" className={styles.shutter}>
                 <Camera size={20} strokeWidth={2} aria-hidden="true" />
                 {t('take')}
+              </label>
+              <label htmlFor="gallery" className={styles.choose}>
+                <ImageUp size={18} strokeWidth={2} aria-hidden="true" />
+                {t('choose')}
               </label>
               <Link href={`${returnTo}${returnTo.includes('?') ? '&' : '?'}type=${type}`} className={styles.typeInstead}>{t('typeInstead')}</Link>
             </>
@@ -140,12 +159,25 @@ export function ScanScreen({ type: rawType, returnTo }: { type: string; returnTo
             </div>
           </dl>
 
+          {suggestions.length > 0 && (
+            <fieldset className={styles.choices}>
+              <legend>{t('review.pick')}</legend>
+              {suggestions.map((sug, i) => (
+                <button key={sug.date} type="button" className={styles.choice} aria-pressed={picked === sug.date}
+                  onClick={() => { setExpiry(sug.date); setPicked(sug.date) }}>
+                  <span className={styles.choiceDate}>{dayLabel(sug.date, locale, { year: true })}</span>
+                  <span className={styles.choiceWhy}>{sug.reason === 'mrz' ? t('review.fromMrz') : sug.reason === 'label' ? t('review.nextToExpiry') : i === 0 ? t('review.latest') : t('review.alsoFound')}</span>
+                </button>
+              ))}
+            </fieldset>
+          )}
+
           <div className={styles.field}>
             <div className={styles.fieldHead}>
               <label htmlFor="expiry">{t('review.expiry')}</label>
-              {suggested && <StatusChip tone="soon">{t('review.check')}</StatusChip>}
+              {picked && picked === expiry && <StatusChip tone="soon">{t('review.check')}</StatusChip>}
             </div>
-            <input id="expiry" type="date" className={styles.input} value={expiry} onChange={(e) => { setExpiry(e.target.value); setSuggested(false) }}
+            <input id="expiry" type="date" className={styles.input} value={expiry} onChange={(e) => { setExpiry(e.target.value); setPicked(null) }}
               aria-invalid={tried && !isValidDay(expiry)} />
             {tried && !isValidDay(expiry) && <p className={styles.error}>{t('review.expiryRequired')}</p>}
           </div>
@@ -165,7 +197,7 @@ export function ScanScreen({ type: rawType, returnTo }: { type: string; returnTo
           </p>
 
           <div className={styles.actions}>
-            <button type="button" className={styles.ghost} onClick={() => { setPhase('capture'); setTried(false) }}>
+            <button type="button" className={styles.ghost} onClick={() => { setPhase('capture'); setTried(false); setExpiry(''); setPicked(null); setSuggestions([]) }}>
               <RotateCcw size={16} strokeWidth={2} aria-hidden="true" />
               {t('retake')}
             </button>
@@ -177,7 +209,7 @@ export function ScanScreen({ type: rawType, returnTo }: { type: string; returnTo
   )
 }
 
-async function readDocumentTextLazy(file: File, onProgress: (p: number) => void): Promise<string> {
-  const { readDocumentText } = await import('@/lib/scan')
-  return readDocumentText(file, onProgress)
+async function scanLazy(file: File, today: string, onProgress: (p: number) => void) {
+  const { scanDocument } = await import('@/lib/scan')
+  return scanDocument(file, today, onProgress)
 }
