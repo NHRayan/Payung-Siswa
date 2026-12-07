@@ -4,7 +4,7 @@
 import { useEffect, useState, type ReactNode, useCallback } from 'react'
 import { useTranslations } from 'next-intl'
 import {
-  Home, Route, Inbox, FileText, Building2, MessageCircle, Plus, Globe, Menu, Search, WifiOff, GraduationCap, Stethoscope, MessageSquareHeart,
+  Home, Route, Inbox, Building2, Briefcase, MessageCircle, Plus, Globe, Menu, Search, WifiOff, GraduationCap, Stethoscope, MessageSquareHeart,
 } from 'lucide-react'
 import { Link, usePathname, useRouter } from '@/i18n/navigation'
 import { readStore } from '@/lib/repo'
@@ -15,6 +15,7 @@ import { PayungMark, Wordmark } from '@/components/canopy/Canopy'
 import { useStore } from '@/lib/useStore'
 import { CommandPalette, usePaletteShortcut } from './CommandPalette'
 import { PushSync } from '@/components/PushSync'
+import { useStaffAccess } from '@/lib/useStaffAccess'
 import styles from '@/styles/shell.module.css'
 
 export const LOCALE_NAMES: Record<string, string> = { en: 'English', ms: 'Bahasa Melayu', 'zh-Hans': '中文', ar: 'العربية' }
@@ -26,17 +27,17 @@ const ITEMS: Item[] = [
   { href: '/plan', key: 'journey', Icon: Route, match: (p) => p.startsWith('/plan') || p.startsWith('/roadmap') },
   { href: '/requests', key: 'requests', Icon: Inbox, match: (p) => p.startsWith('/requests') },
   { href: '/academic', key: 'academic', Icon: GraduationCap, match: (p) => p.startsWith('/academic') },
-  { href: '/documents', key: 'documents', Icon: FileText, match: (p) => p.startsWith('/documents') || p.startsWith('/welcome') },
   { href: '/offices', key: 'offices', Icon: Building2, match: (p) => p.startsWith('/offices') },
   { href: '/medical', key: 'medical', Icon: Stethoscope, match: (p) => p.startsWith('/medical') },
   { href: '/help', key: 'askNhr', Icon: MessageCircle, match: (p) => p.startsWith('/help') },
 ]
 
+const item = (key: string) => ITEMS.find((i) => i.key === key)!
 const TABS: Item[] = [
-  ITEMS[0]!,
-  ITEMS[1]!,
-  ITEMS[7]!,
-  ITEMS[2]!,
+  item('home'),
+  item('journey'),
+  item('askNhr'),
+  item('requests'),
   { href: '/more', key: 'more', Icon: Menu, match: (p) => ['/more', '/me', '/academic', '/documents', '/offices', '/medical', '/feedback', '/welcome'].some((x) => p.startsWith(x)) },
 ]
 
@@ -56,6 +57,7 @@ export function AppShell({ children, locale, staging }: { children: ReactNode; l
   const { offline } = useOffline()
   const { open: openNhr } = useNhr()
   const router = useRouter()
+  const staffRole = useStaffAccess()
 
   // Account first: a signed-in student without a profile finishes onboarding before anything else.
   useEffect(() => {
@@ -83,6 +85,12 @@ export function AppShell({ children, locale, staging }: { children: ReactNode; l
           ))}
         </ul>
         <div className={styles.sidebarFoot}>
+          {staffRole && (
+            <a href="/staff" className={`${styles.navItem} ${styles.workspace}`}>
+              <Briefcase size={18} strokeWidth={1.75} aria-hidden="true" />
+              {t(`workspace.${staffRole}`)}
+            </a>
+          )}
           <Link href="/feedback" className={styles.navItem} aria-current={pathname.startsWith('/feedback') ? 'page' : undefined}>
             <MessageSquareHeart size={18} strokeWidth={1.75} aria-hidden="true" />
             {t('feedback')}

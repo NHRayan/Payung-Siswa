@@ -1,5 +1,6 @@
 // Author: Nahid Hasan Rayan (NHR)
 'use client'
+import { act } from './usage'
 // Reminder notifications on this device. The browser gives a push subscription; Payung sends it
 // with the reminder times worked out from the plan, and the server delivers them when due, even
 // when Payung is closed. iPhone and iPad need Payung added to the Home Screen first (iOS 16.4+).
@@ -91,6 +92,7 @@ async function send(sub: PushSubscription, schedule: ScheduleItem[]): Promise<vo
 }
 
 export async function enablePush(store: Store, today: string): Promise<PushState> {
+  act('reminders_on')
   const key = await serverKey()
   if (!key) return 'not-configured'
   const permission = await Notification.requestPermission()
@@ -125,4 +127,19 @@ export async function testPush(): Promise<boolean> {
   if (!sub) return false
   const res = await fetch('/api/v1/push/test', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ endpoint: sub.endpoint }) })
   return res.ok
+}
+
+/** Admins: subscribe this device so security alerts can reach it. Keeps any reminder schedule already saved. */
+export async function enableAlertsHere(): Promise<PushState> {
+  if (!pushSupported()) return isIos() && !isStandalone() ? 'install-first' : 'unsupported'
+  const key = await serverKey()
+  if (!key) return 'not-configured'
+  const permission = await Notification.requestPermission()
+  if (permission !== 'granted') return permission === 'denied' ? 'blocked' : 'off'
+  const reg = await registration()
+  const existing = await reg.pushManager.getSubscription()
+  if (existing) return 'on'
+  const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlBase64ToUint8Array(key) })
+  await send(sub, [])
+  return 'on'
 }

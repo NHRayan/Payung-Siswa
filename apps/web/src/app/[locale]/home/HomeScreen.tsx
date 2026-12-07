@@ -17,6 +17,7 @@ import { useCases, useAppointments, kindOf, shownStatus, STATUS_TONE } from '@/l
 import { NightLayers } from '@/components/ui/night-field'
 import { Reveal } from '@/components/ui/reveal'
 import { PushNudge } from '@/components/PushNudge'
+import { QuoteCard } from '@/components/QuoteCard'
 import styles from '@/styles/workspace.module.css'
 
 const PROMPTS = ['p1', 'p2', 'p3'] as const
@@ -60,12 +61,14 @@ export function HomeScreen() {
           </p>
         </div>
         <div className={styles.actions}>
-          <Link href="/welcome/documents" className={styles.btn}><ScanLine size={16} strokeWidth={2} aria-hidden="true" />{t('addDocument')}</Link>
+          <Link href="/documents" className={styles.btn}><ScanLine size={16} strokeWidth={2} aria-hidden="true" />{t('addDocument')}</Link>
           <Link href="/requests/new" className={styles.btnPrimary}><Plus size={16} strokeWidth={2} aria-hidden="true" />{t('newRequest')}</Link>
         </div>
       </header>
 
       {plan ? <NextStepHero plan={plan} today={today} next={next} snoozed={snoozed} /> : <SetupHero />}
+
+      <QuoteCard />
 
       <section aria-labelledby="health">
         <h2 id="health" className="sr-only">{t('health')}</h2>
@@ -77,7 +80,7 @@ export function HomeScreen() {
                 <StatusChip tone={h.tone}>{tj(`health.${h.status}`)}</StatusChip>
                 <span className={styles.tileMeta}>
                   {h.status === 'add' ? t('docMeta.add')
-                    : h.key === 'passport' ? t('docMeta.passport', { months: h.monthsLeft ?? 0, pages: h.blankPages ?? '?' })
+                    : h.key === 'passport' ? (h.blankPages == null ? t('docMeta.passportNoPages', { months: h.monthsLeft ?? 0 }) : t('docMeta.passport', { months: h.monthsLeft ?? 0, pages: h.blankPages }))
                     : h.key === 'ikad' ? t('docMeta.ikad')
                     : h.key === 'student_pass' && plan ? (today < plan.dates.start ? t('docMeta.renewFrom', { date: day(plan.dates.start) }) : t('docMeta.submitBy', { date: day(plan.dates.target) }))
                     : t('docMeta.expires', { date: day(h.expiry!, true) })}

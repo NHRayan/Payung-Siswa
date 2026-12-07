@@ -11,7 +11,7 @@ import { AsciiMonsoon } from '@/components/ui/ascii-monsoon'
 import { LanguageMenu } from '@/components/locale/LanguageMenu'
 import { SiteCredit } from '@/components/site/SiteCredit'
 import { KlClock } from '@/components/marketing/KlClock'
-import { WeatherChip } from '@/components/marketing/WeatherChip'
+import { WeatherCard } from '@/components/marketing/WeatherCard'
 import { klSky } from '@/lib/server/weather'
 import s from '@/styles/landing.module.css'
 
@@ -37,15 +37,18 @@ export default async function Landing({ locale }: { locale: string }) {
         </div>
 
         <div className={s.heroBody}>
-          <p className={s.kicker}><span aria-hidden="true">///</span> {t('kicker')}</p>
-          <h1 id="hero-title" className={s.title}>{t('title')} <em>{t('em')}</em></h1>
-          <p className={s.lead}>{t('lead')}</p>
-          <Link href="/sign-in" className={s.cta}>{t('cta')}<ArrowRight size={18} strokeWidth={2} aria-hidden="true" className={s.flip} /></Link>
+          <div className={s.heroCopy}>
+            <p className={s.kicker}><span aria-hidden="true">///</span> {t('kicker')}</p>
+            <h1 id="hero-title" className={s.title}>{t('title')} <em>{t('em')}</em></h1>
+            <p className={s.lead}>{t('lead')}</p>
+            <Link href="/sign-in" className={s.cta}>{t('cta')}<ArrowRight size={18} strokeWidth={2} aria-hidden="true" className={s.flip} /></Link>
+            <p className={s.staffLine}>{t('staff.lead')} <Link href="/sign-in?mode=signin">{t('staff.link')}</Link></p>
+          </div>
+          <WeatherCard sky={sky} />
         </div>
 
         <div className={s.status}>
           <span className={s.clock} aria-hidden="true"><KlClock /></span>
-          <WeatherChip sky={sky} />
           <a href="#rule" className={s.scroll} aria-hidden="true" tabIndex={-1}>{t('scroll')}<ArrowDown size={14} /></a>
         </div>
       </NightField>

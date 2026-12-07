@@ -276,6 +276,7 @@ function AccountCard() {
   const [busy, setBusy] = useState(false)
   const signOut = async () => {
     setBusy(true)
+    try { sessionStorage.removeItem('payung-staff-role') } catch { /* private mode */ }
     try { await fetch('/api/v1/me/sign-out', { method: 'POST' }) } catch { /* offline: still leave */ }
     router.replace('/')
     router.refresh()

@@ -15,6 +15,7 @@ const security = [
 const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  agentRules: false,
   transpilePackages: ['@payung/contract', '@payung/engine'],
   serverExternalPackages: ['postgres', '@sentry/node', 'nodemailer'],
   // The legacy admin pages now live in the staff workspace, behind the authenticator.
@@ -22,6 +23,18 @@ const config: NextConfig = {
     return [
       { source: '/admin', destination: '/staff/insights', permanent: false },
       { source: '/admin/:path*', destination: '/staff/insights', permanent: false },
+      // One sign-in page for everyone: staff get their authenticator step there.
+      { source: '/staff/sign-in', destination: '/en/sign-in?staff=1', permanent: false },
+      // Legacy student pages from before the redesign now point at their replacements.
+      { source: '/:locale(en|ms|zh-Hans|ar)/me', destination: '/:locale/me/settings', permanent: false },
+      { source: '/:locale(en|ms|zh-Hans|ar)/me/privacy', destination: '/:locale/me/settings', permanent: false },
+      { source: '/:locale(en|ms|zh-Hans|ar)/me/sign-in', destination: '/:locale/sign-in?mode=signin', permanent: false },
+      { source: '/:locale(en|ms|zh-Hans|ar)/rules', destination: '/:locale/plan', permanent: false },
+      { source: '/:locale(en|ms|zh-Hans|ar)/check', destination: '/:locale#rule', permanent: false },
+      { source: '/:locale(en|ms|zh-Hans|ar)/kit', destination: '/:locale/academic', permanent: false },
+      { source: '/:locale(en|ms|zh-Hans|ar)/kit/:id', destination: '/:locale/academic', permanent: false },
+      { source: '/:locale(en|ms|zh-Hans|ar)/help/:id', destination: '/:locale/help', permanent: false },
+      { source: '/:locale(en|ms|zh-Hans|ar)/appointments', destination: '/:locale/requests', permanent: false },
     ]
   },
   async headers() {

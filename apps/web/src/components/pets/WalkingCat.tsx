@@ -1,6 +1,6 @@
 // Author: Nahid Hasan Rayan (NHR)
 'use client'
-// Mochi, the Payung cat. A small fluffy ginger cat walks along the edges of the screen, turns the
+// Amber, the Payung cat. A small fluffy ginger cat walks along the edges of the screen, turns the
 // corners, vanishes in a puff, and comes back five seconds later from somewhere else.
 // Decorative only: hidden from assistive technology and never in the way of a tap. It shows on
 // every device and screen; the one off switch is in Settings, which also meets WCAG 2.2.2 (pause).

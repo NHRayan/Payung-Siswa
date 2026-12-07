@@ -305,7 +305,33 @@
     "resendIn": "Hantar semula dalam {seconds}s",
     "resend": "Hantar kod baharu",
     "changeEmail": "Guna e-mel lain",
-    "tooMany": "Terlalu banyak percubaan. Tunggu beberapa minit dan cuba lagi."
+    "tooMany": "Terlalu banyak percubaan. Tunggu beberapa minit dan cuba lagi.",
+    "staff": {
+      "title": "Sahkan identiti anda",
+      "lead": "Akaun anda ada akses ruang kerja, jadi ia perlukan langkah kedua dengan aplikasi pengesah.",
+      "note": "Staf, wakil Persatuan Pelajar Antarabangsa dan admin juga log masuk di sini. Selepas kata laluan, anda akan diminta kod daripada aplikasi pengesah.",
+      "recognised": "Log masuk · akaun {role}",
+      "verified": "Disahkan · akaun {role}",
+      "role": {
+        "admin": "Admin",
+        "iss": "Wakil persatuan",
+        "staff": "Staf UTM International"
+      },
+      "loading": "Menyediakan pengesah anda…",
+      "retry": "Cuba lagi",
+      "enroll1": "Pasang Google Authenticator atau Microsoft Authenticator pada telefon anda.",
+      "enroll2": "Dalam aplikasi, tekan + kemudian Imbas kod QR, dan imbas kod di bawah.",
+      "enroll3": "Taip kod 6 digit yang ditunjukkan untuk Payung.",
+      "qrAlt": "Kod QR untuk menambah Payung pada aplikasi pengesah",
+      "cantScan": "Tidak boleh imbas? Masukkan kunci ini dalam aplikasi:",
+      "codeLead": "Buka aplikasi pengesah dan masukkan kod 6 digit untuk Payung.",
+      "reauth": "Untuk tindakan ini, masukkan kod baharu daripada aplikasi pengesah.",
+      "codeLabel": "Kod 6 digit",
+      "verify": "Sahkan",
+      "later": "Langkau dahulu, buka papan pemuka pelajar",
+      "openWorkspace": "Buka ruang kerja staf",
+      "openStudent": "Buka papan pemuka pelajar saya"
+    }
   },
   "privacy": {
     "title": "Privasi",
@@ -342,7 +368,8 @@
       "forget": "Lupakan apa yang NHR ingat",
       "forgotten": "NHR telah melupakan perbualan anda.",
       "failed": "Tidak dapat disimpan. Cuba lagi."
-    }
+    },
+    "cat": "Amber si kucing"
   },
   "errors": {
     "NETWORK": "Tiada sambungan. Data di telefon anda tidak terjejas.",
@@ -647,6 +674,63 @@
       "lead": "Soalan anda masuk ke permintaan baharu. Tiada apa dihantar sehingga anda tekan Hantar di halaman seterusnya, dan anda boleh menyuntingnya dahulu.",
       "note": "Pejabat melihat nama, nombor matrik dan teks ini. Mereka tidak melihat dokumen anda.",
       "go": "Teruskan ke permintaan"
+    }
+  },
+  "documents2": {
+    "manage": {
+      "kicker": "Dokumen saya",
+      "title": "Dokumen anda",
+      "lead": "Tambah, imbas atau kemas kini tarikh. Pelan, halaman utama dan peringatan dikemas kini serta-merta.",
+      "open": "Buka perjalanan saya"
+    }
+  },
+  "shell": {
+    "workspace": {
+      "admin": "Ruang kerja admin",
+      "iss": "Ruang kerja persatuan",
+      "staff": "Ruang kerja staf"
+    }
+  },
+  "home2": {
+    "quote": {
+      "title": "Kata-kata semangat",
+      "another": "Lagi"
+    },
+    "docMeta": {
+      "passportNoPages": "{months} bulan lagi · tambah halaman kosong"
+    }
+  },
+  "academic": {
+    "lead": "Semua untuk pengajian anda di MJIIT di satu tempat: tarikh semester, borang, panduan, perisian percuma dan siapa yang boleh ditanya.",
+    "results": "{n, plural, =0 {Tiada hasil} other {# hasil}}",
+    "noResults": "Tiada padanan. Cuba perkataan lebih pendek, atau tanya NHR.",
+    "quickTitle": "Paling kerap digunakan",
+    "browse": "Ikut jenis",
+    "count": "{n} item",
+    "open": "Buka",
+    "note": "Pautan menuju ke halaman rasmi UTM dan MJIIT. Jika ada yang rosak atau lapuk, beritahu kami melalui Hantar maklum balas.",
+    "sections": {
+      "semester": "Semester ini",
+      "forms": "Borang dan permohonan",
+      "guides": "Panduan dan buku panduan",
+      "software": "Perisian percuma",
+      "people": "Orang untuk ditanya"
+    },
+    "sectionLead": {
+      "semester": "Kalendar, jadual waktu, kursus ditawarkan, pautan kelas dan pendaftaran kursus.",
+      "forms": "Surat, pendaftaran lewat, tarik diri, pindah kredit, tukar program atau butiran.",
+      "guides": "Buku panduan prasiswazah, panduan langkah demi langkah dan peraturan akademik.",
+      "software": "Microsoft 365, MATLAB, SPSS dan lain-lain, percuma dengan e-mel UTM.",
+      "people": "Penyelaras program dan jadual kerja pejabat akademik."
+    },
+    "kinds": {
+      "app": "Dalam Payung",
+      "portal": "Portal",
+      "form": "Borang",
+      "pdf": "PDF",
+      "guide": "Panduan",
+      "web": "Laman web",
+      "image": "Infografik"
     }
   }
 }

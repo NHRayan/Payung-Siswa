@@ -232,13 +232,14 @@ export async function signUpWithPassword(input: SignUpInput, auth: AdminAuth = a
   return { signedIn: true }
 }
 
-export async function signInWithPassword(email: string, password: string): Promise<void> {
+export async function signInWithPassword(email: string, password: string): Promise<{ id: string; email: string }> {
   await backoff(`me.password:e:${emailKey(email)}`, [5, 8, 10, 15])
   const client = await sessionClient()
   const { data, error } = await client.auth.signInWithPassword({ email: normaliseEmail(email), password })
   if (error?.code === 'email_not_confirmed') throw new ApiError('FORBIDDEN', 'Confirm your email first: open the link we sent when you created the account.')
   if (error || !data.user || !data.session) throw new ApiError('UNAUTHENTICATED', BAD_LOGIN)
   await assertActive(data.user.id, client)
+  return { id: data.user.id, email: data.user.email ?? normaliseEmail(email) }
 }
 
 /**

@@ -117,3 +117,7 @@
 .kbd { margin-inline-start: auto; font-family: var(--font-mono); font-size: 11px; padding: 2px 6px; border-radius: 6px; border: 1px solid var(--otl-default); color: var(--txt-muted); }
 .search { cursor: pointer; font: inherit; font-size: 14px; }
 @media (min-width: 1024px) { .searchIcon { display: none; } }
+
+/* Accounts with workspace access see a way into it, under the student navigation. */
+.workspace { color: var(--rain); }
+.workspace svg { color: var(--rain); }

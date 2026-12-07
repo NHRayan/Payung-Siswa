@@ -99,38 +99,45 @@ export const HKL = { name: 'Hospital Kuala Lumpur', address: 'Jalan Pahang', map
 export const hospitalMap = (name: string) => maps(`${name} Kuala Lumpur`)
 export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, '').replace(/^0/, '+60')}`
 
-export interface AcademicLink { key: string; url: string; inApp?: boolean; newStudents?: boolean }
-export const ACADEMIC: { section: string; links: AcademicLink[] }[] = [
+export type LinkKind = 'app' | 'portal' | 'form' | 'pdf' | 'guide' | 'web' | 'image'
+export interface AcademicLink { key: string; url: string; kind: LinkKind; inApp?: boolean; newStudents?: boolean }
+export type AcademicSection = 'semester' | 'forms' | 'guides' | 'software' | 'people'
+
+/** The Academic hub, by type of document. Each section has its own page at /academic/<section>. */
+export const ACADEMIC: { section: AcademicSection; links: AcademicLink[] }[] = [
   { section: 'semester', links: [
-    { key: 'calendar', url: 'https://amd.utm.my/academic-calendar/' },
-    { key: 'timetable', url: 'https://mjiittimetable.utm.my/timetableutm/index.php?option=com_checker&action=student' },
-    { key: 'courses', url: 'https://mjiit.utm.my/wp-content/uploads/2026/09/2.-List-of-Course-Offered-1.pdf' },
-    { key: 'classLinks', url: 'https://docs.google.com/spreadsheets/d/1tpvZkJVE2yyEpaZlZtKGpXumiDi69t0n/edit?usp=sharing&ouid=107554364367163267416&rtpof=true&sd=true' },
+    { key: 'calendar', kind: 'web', url: 'https://amd.utm.my/academic-calendar/' },
+    { key: 'timetable', kind: 'portal', url: 'https://mjiittimetable.utm.my/timetableutm/index.php?option=com_checker&action=student' },
+    { key: 'courses', kind: 'pdf', url: 'https://mjiit.utm.my/wp-content/uploads/2026/09/2.-List-of-Course-Offered-1.pdf' },
+    { key: 'classLinks', kind: 'web', url: 'https://docs.google.com/spreadsheets/d/1tpvZkJVE2yyEpaZlZtKGpXumiDi69t0n/edit?usp=sharing&ouid=107554364367163267416&rtpof=true&sd=true' },
+    { key: 'register', kind: 'portal', url: 'https://my.utm.my/login' },
   ] },
-  { section: 'getDone', links: [
-    { key: 'letter', url: '/requests/new/letter', inApp: true },
-    { key: 'register', url: 'https://my.utm.my/login' },
-    { key: 'late', url: 'https://amd.utm.my/amacs/wp-content/uploads/sites/472/2023/10/Borang-Pendaftraran-Kursus.pdf' },
-    { key: 'withdraw', url: 'https://amd.utm.my/amacs/wp-content/uploads/sites/472/2024/03/Course-Withdrawal-Form.pdf' },
-    { key: 'credit', url: 'https://amd.utm.my/wp-content/uploads/sites/460/2025/10/Credit-Transfer.pdf' },
-    { key: 'changeProgramme', url: 'https://amd.utm.my/wp-content/uploads/sites/460/2024/07/UTMAMD06-Change-of-Programme-Bachelor-Degree-Mainstream-FINAL02.pdf' },
-    { key: 'changeDetails', url: 'https://amd.utm.my/wp-content/uploads/sites/460/2025/06/APPLICATION-FOR-CHANGE-OF-STUDENT-DETAILS.pdf' },
-    { key: 'gradVerify', url: 'https://my.utm.my/login' },
+  { section: 'forms', links: [
+    { key: 'letter', kind: 'app', url: '/requests/new/letter', inApp: true },
+    { key: 'late', kind: 'form', url: 'https://amd.utm.my/amacs/wp-content/uploads/sites/472/2023/10/Borang-Pendaftraran-Kursus.pdf' },
+    { key: 'withdraw', kind: 'form', url: 'https://amd.utm.my/amacs/wp-content/uploads/sites/472/2024/03/Course-Withdrawal-Form.pdf' },
+    { key: 'credit', kind: 'form', url: 'https://amd.utm.my/wp-content/uploads/sites/460/2025/10/Credit-Transfer.pdf' },
+    { key: 'changeProgramme', kind: 'form', url: 'https://amd.utm.my/wp-content/uploads/sites/460/2024/07/UTMAMD06-Change-of-Programme-Bachelor-Degree-Mainstream-FINAL02.pdf' },
+    { key: 'changeDetails', kind: 'form', url: 'https://amd.utm.my/wp-content/uploads/sites/460/2025/06/APPLICATION-FOR-CHANGE-OF-STUDENT-DETAILS.pdf' },
+    { key: 'gradVerify', kind: 'portal', url: 'https://my.utm.my/login' },
+    { key: 'allForms', kind: 'web', url: 'https://amd.utm.my/undergraduate-form/' },
   ] },
   { section: 'guides', links: [
-    { key: 'handbook', url: 'https://mjiit.utm.my/wp-content/uploads/2026/10/UG_HANDBOOK_2026_2027_LATEST.pdf' },
-    { key: 'howRegister', url: 'https://mjiit.utm.my/wp-content/uploads/2026/10/1.-Guideline-for-Course-Registration-v2.pdf' },
-    { key: 'howCredit', url: 'https://mjiit.utm.my/wp-content/uploads/2024/08/CREDIT-TRANSFER-APPLICATION-PROCESS.pdf' },
-    { key: 'howGrad', url: 'https://mjiit.utm.my/wp-content/uploads/2024/08/Verification-UG-infografik.jpg' },
-    { key: 'regulations', url: 'https://mjiit.utm.my/wp-content/uploads/2025/03/TNCAA-2025-Pindaan-Peraturan-Akademik-Program-Sarjana-Muda.pdf' },
-    { key: 'allForms', url: 'https://amd.utm.my/undergraduate-form/' },
-    { key: 'newStudent', url: 'https://admission.utm.my/registrationkit/', newStudents: true },
+    { key: 'handbook', kind: 'pdf', url: 'https://mjiit.utm.my/wp-content/uploads/2026/10/UG_HANDBOOK_2026_2027_LATEST.pdf' },
+    { key: 'howRegister', kind: 'guide', url: 'https://mjiit.utm.my/wp-content/uploads/2026/10/1.-Guideline-for-Course-Registration-v2.pdf' },
+    { key: 'howCredit', kind: 'guide', url: 'https://mjiit.utm.my/wp-content/uploads/2024/08/CREDIT-TRANSFER-APPLICATION-PROCESS.pdf' },
+    { key: 'howGrad', kind: 'image', url: 'https://mjiit.utm.my/wp-content/uploads/2024/08/Verification-UG-infografik.jpg' },
+    { key: 'regulations', kind: 'pdf', url: 'https://mjiit.utm.my/wp-content/uploads/2025/03/TNCAA-2025-Pindaan-Peraturan-Akademik-Program-Sarjana-Muda.pdf' },
+    { key: 'newStudent', kind: 'web', url: 'https://admission.utm.my/registrationkit/', newStudents: true },
   ] },
   { section: 'people', links: [
-    { key: 'coordinators', url: 'https://mjiit.utm.my/wp-content/uploads/2026/03/LIST-OF-PROGRAMME-COORDINATORS-SEM-2-20252026.Final_-1.pdf' },
-    { key: 'workSchedule', url: 'https://amd.utm.my/work-schedule/' },
+    { key: 'coordinators', kind: 'pdf', url: 'https://mjiit.utm.my/wp-content/uploads/2026/03/LIST-OF-PROGRAMME-COORDINATORS-SEM-2-20252026.Final_-1.pdf' },
+    { key: 'workSchedule', kind: 'web', url: 'https://amd.utm.my/work-schedule/' },
   ] },
 ]
+export const ACADEMIC_SECTIONS: AcademicSection[] = ['semester', 'forms', 'guides', 'software', 'people']
+/** The four things students open most, shown first. */
+export const ACADEMIC_QUICK = ['letter', 'register', 'timetable', 'calendar'] as const
 export const SOFTWARE = ['m365', 'adobe', 'matlab', 'spss', 'nvivo', 'endnote', 'abaqus'] as const
 export const SOFTWARE_URL = 'https://digital.utm.my/software/'
 export const OLDER_HANDBOOKS: [string, string][] = [
@@ -139,6 +146,7 @@ export const OLDER_HANDBOOKS: [string, string][] = [
   ['2023/2024', 'https://mjiit.utm.my/wp-content/uploads/2024/02/15.2.2024-V4.1-UG-ACADEMIC-GUIDELINE-UPDATED-23-24.pdf'],
   ['2022/2023', 'https://mjiit.utm.my/wp-content/uploads/2024/02/15.2.2024-V4.1-UG-ACADEMIC-GUIDELINE-UPDATED-22-23.pdf'],
 ]
+export const ALL_ACADEMIC_LINKS: AcademicLink[] = ACADEMIC.flatMap((s) => s.links)
 
 /** Add working days (Mon to Fri), ignoring public holidays, which the UI says. */
 export function addWorkingDays(day: string, n: number): string {

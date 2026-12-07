@@ -221,7 +221,7 @@ function Review({ me }: { me: Status }) {
         </div>
         <button type="button" className={ws.linkBtn} onClick={() => void exportData()}>Export training dataset</button>
       </div>
-      {msg && <div className={ws.cardSub} role="status"><p>{msg.text}</p>{msg.mfa && <p><a className={ws.linkBtn} href="/staff/sign-in">Confirm with your authenticator</a>, then try again.</p>}</div>}
+      {msg && <div className={ws.cardSub} role="status"><p>{msg.text}</p>{msg.mfa && <p><a className={ws.linkBtn} href="/en/sign-in?reauth=1">Confirm with your authenticator</a>, then try again.</p>}</div>}
       {tab === 'answers' ? <Answers onDone={done} /> : (
         <>
           <form className={c.search} role="search" onSubmit={(e) => { e.preventDefault(); setQ(term.trim()) }}>

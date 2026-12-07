@@ -32,9 +32,10 @@
 @media (min-width: 960px) {
   .grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; }
 }
-.nav { display: flex; gap: 4px; margin-inline-start: 8px; overflow-x: auto; }
+.nav { display: flex; gap: 4px; margin-inline-start: 8px; overflow-x: auto; min-width: 0; flex: 1 1 auto; scrollbar-width: none; }
 .nav a { padding: 6px 10px; border-radius: 8px; color: var(--on-night-muted); font-size: 14px; text-decoration: none; white-space: nowrap; }
 .nav a:hover { color: var(--on-night); background: var(--night-line); }
+.nav a[aria-current='page'] { color: var(--night); background: var(--rain); font-weight: 600; }
 .topTitle { display: none; }
 .times { display: flex; flex-wrap: wrap; gap: 6px; }
 .slotDay { display: grid; gap: 8px; }
@@ -51,3 +52,4 @@
   .topTitle { display: none; }
   .nav { order: 3; flex-basis: 100%; margin-inline-start: 0; padding-bottom: 2px; }
 }
+.navBadge { margin-inline-start: 6px; padding: 0 6px; border-radius: 999px; background: var(--ember); color: var(--on-night); font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; }

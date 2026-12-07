@@ -16,6 +16,7 @@ import { useStore } from '@/lib/useStore'
 import { useToday } from '@/lib/useToday'
 import { answerOffline } from '@/lib/nhr/offline'
 import { BASE_ITEMS } from '@/lib/nhr/knowledge'
+import { act } from '@/lib/usage'
 import type { Citation, HistoryTurn, NhrReply, PlanSummary } from '@/lib/nhr/types'
 import s from '@/styles/ask.module.css'
 
@@ -99,6 +100,7 @@ export function AskScreen() {
     let reply: NhrReply
     try {
       if (typeof navigator !== 'undefined' && !navigator.onLine) throw new Error('offline')
+      act('ask_sent')
       const res = await fetch('/api/v1/assistant/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ question, locale, plan, history: historyOf(thread) }) })
       if (!res.ok) throw new Error(String(res.status))
       reply = (await res.json()) as NhrReply

@@ -3,11 +3,21 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import createMiddleware from 'next-intl/middleware'
 import { routing } from '@/i18n/routing'
+import { HONEYPOT } from '@/lib/honeypot'
 
 const intl = createMiddleware(routing)
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
+  // Scanners probing for admin panels and secrets are quietly logged by the honeypot.
+  if (HONEYPOT.test(pathname)) {
+    const url = request.nextUrl.clone()
+    url.pathname = '/api/v1/hp'
+    url.search = ''
+    const headers = new Headers(request.headers)
+    headers.set('x-payung-probe', pathname.slice(0, 200))
+    return NextResponse.rewrite(url, { request: { headers } })
+  }
   // API, admin and the staff workspace are not localized; everything else resolves a locale.
   if (pathname.startsWith('/api') || pathname.startsWith('/admin') || pathname.startsWith('/staff')) {
     return security(request)
@@ -17,7 +27,7 @@ export function proxy(request: NextRequest) {
   if (gate) return gate
   const intlResponse = intl(request)
   if (intlResponse) {
-    const csp = cspFor(false)
+    const csp = cspFor(process.env.NODE_ENV !== 'production')
     intlResponse.headers.set('Content-Security-Policy', csp)
     return intlResponse
   }

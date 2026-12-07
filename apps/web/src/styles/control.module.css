@@ -64,3 +64,27 @@
   .split { grid-template-columns: 1.1fr 1fr; }
 }
 @media (min-width: 1280px) { .kpis { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
+/* People in the Control Room */
+.cardHead { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.subhead { margin: 18px 0 8px; font-size: 13px; font-weight: 600; color: var(--txt-secondary); text-transform: uppercase; letter-spacing: 0.06em; }
+.barActive { fill: var(--jade); }
+.recent { margin: 0; padding: 0; list-style: none; display: grid; }
+.recent li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; border-bottom: 1px solid var(--otl-subtle); }
+.recent li:last-child { border-bottom: 0; }
+.recent a { display: grid; gap: 2px; text-decoration: none; color: var(--txt-primary); min-width: 0; }
+.recent a b { font-size: 14.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.recent a span { font-size: 12.5px; color: var(--txt-muted); }
+.recent time { flex: none; font-size: 12.5px; color: var(--txt-secondary); font-variant-numeric: tabular-nums; }
+
+/* What students use */
+.usage { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.usage th, .usage td { padding: 8px 6px; border-bottom: 1px solid var(--otl-subtle); text-align: end; white-space: nowrap; }
+.usage thead th { font-size: 11.5px; font-weight: 600; color: var(--txt-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.usage th[scope='row'], .usage thead th:first-child { text-align: start; white-space: normal; width: 50%; }
+.usageName { display: block; font-weight: 600; color: var(--txt-primary); }
+.usageBar { display: block; height: 4px; margin-top: 6px; border-radius: 4px; background: var(--bg-canvas); overflow: hidden; }
+.usageBar span { display: block; height: 100%; background: var(--jade); border-radius: 4px; }
+.trendUp { color: var(--ok-fg); font-weight: 600; }
+.trendDown { color: var(--ember); font-weight: 600; }
+.trendFlat { color: var(--txt-muted); }

@@ -9,13 +9,14 @@ import { Link, useRouter } from '@/i18n/navigation'
 import { StatusChip } from '@/components/canopy/Canopy'
 import { useStore } from '@/lib/useStore'
 import { upsertObligation } from '@/lib/repo'
+import { act } from '@/lib/usage'
 import { ALL_DOCS, REQUIRED_DOCS, findDoc, requiredDocsDone, type DocKey } from '@/lib/renewal'
 import { dayLabel } from '@/lib/format'
 import styles from '@/styles/documents.module.css'
 
 const ICONS: Record<DocKey, typeof IdCard> = { student_pass: IdCard, passport: BookOpen, insurance: ShieldPlus, ikad: CreditCard }
 
-export function AddDocumentsScreen({ openType }: { openType: string | null }) {
+export function AddDocumentsScreen({ openType, manage = false }: { openType: string | null; manage?: boolean }) {
   const t = useTranslations('documents2')
   const locale = useLocale()
   const router = useRouter()
@@ -32,9 +33,9 @@ export function AddDocumentsScreen({ openType }: { openType: string | null }) {
   return (
     <div className={styles.page}>
       <header className={styles.intro}>
-        <span className={styles.kicker}>{t('kicker')}</span>
-        <h1 className={styles.title}>{name ? t('titleNamed', { name }) : t('title')}</h1>
-        <p className={styles.lead}>{t('lead')}</p>
+        <span className={styles.kicker}>{manage ? t('manage.kicker') : t('kicker')}</span>
+        <h1 className={styles.title}>{manage ? t('manage.title') : name ? t('titleNamed', { name }) : t('title')}</h1>
+        <p className={styles.lead}>{manage ? t('manage.lead') : t('lead')}</p>
       </header>
 
       <section className={styles.card} aria-labelledby="docs-title">
@@ -80,7 +81,7 @@ export function AddDocumentsScreen({ openType }: { openType: string | null }) {
                       </>
                     ) : (
                       <>
-                        <Link href={`/documents/scan?type=${key}&from=/welcome/documents`} className={styles.scanBtn}>
+                        <Link href={`/documents/scan?type=${key}&from=${manage ? '/documents' : '/welcome/documents'}`} className={styles.scanBtn}>
                           <ScanLine size={16} strokeWidth={2} aria-hidden="true" />
                           {t('scan')}
                         </Link>
@@ -105,8 +106,8 @@ export function AddDocumentsScreen({ openType }: { openType: string | null }) {
       </section>
 
       <div className={styles.footer}>
-        <button type="button" className={styles.build} disabled={!ready} onClick={() => router.push('/roadmap')}>
-          {t('build')}
+        <button type="button" className={styles.build} disabled={!ready && !manage} onClick={() => router.push(manage ? '/plan' : '/roadmap')}>
+          {manage ? t('manage.open') : t('build')}
           <ArrowRight size={18} strokeWidth={2} aria-hidden="true" className={styles.flip} />
         </button>
         <span className={styles.footNote} role="status">
@@ -132,6 +133,7 @@ function TypeDates({ docKey, onDone }: { docKey: DocKey; onDone: () => void }) {
     setTried(true)
     if (!isValidDay(expiry) || !pagesOk) return
     upsertObligation({ type: docKey, expiry, blankPages: docKey === 'passport' ? pagesNum : null })
+    act(`document_saved_${docKey}`)
     onDone()
   }
 

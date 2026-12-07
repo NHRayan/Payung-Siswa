@@ -7,9 +7,10 @@
 import { route } from '@/lib/server/http'
 import { env } from '@/lib/server/env'
 import { sql } from '@/lib/server/sql'
-import { answerQuestion, DEFAULT_MODELS, type ProviderConfig } from '@/lib/server/nhr-ai'
+import { answerQuestion, DEFAULT_MODELS, redactForModel, type ProviderConfig } from '@/lib/server/nhr-ai'
 import { getMemory, getPrefs, loadKnowledge, logQuestion, memoryContext, rememberTurn } from '@/lib/server/nhr-store'
 import { ChatRequestSchema, type ChatRequest } from '@/lib/nhr/types'
+import { clientOf, injectionSigns, record } from '@/lib/server/security'
 
 export const maxDuration = 30
 
@@ -33,9 +34,13 @@ const quiet = <T>(p: Promise<T>) => p.catch((e: unknown) => {
 
 export const POST = route<ChatRequest>({ name: 'assistant.chat', auth: 'user', stateChanging: true, body: ChatRequestSchema, maxBytes: 8_192,
   rate: { scope: 'assistant.chat', max: 20, windowSec: 600, by: 'user' } },
-  async ({ body, ipHash, user }) => {
+  async ({ body, ipHash, user, req }) => {
     const started = performance.now()
     const db = sql()
+    // Red-team probing is answered normally (rules decide, output is validated) but made visible.
+    const signs = injectionSigns(body.question)
+    if (signs.length) await quiet(record(db, { kind: 'prompt_injection', severity: signs.length > 1 ? 'high' : 'medium', client: clientOf(req), userId: user!.id, email: user!.email ?? null,
+      detail: { signs, sample: redactForModel(body.question).slice(0, 160) } }))
     const provider = providerConfig()
     const cap = Number(env().ASSISTANT_DAILY_CAP) || 45
     const [withinCap, knowledge, prefs] = await Promise.all([
