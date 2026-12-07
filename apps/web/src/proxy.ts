@@ -54,8 +54,7 @@ function requireAccount(request: NextRequest): NextResponse | null {
   return NextResponse.redirect(url)
 }
 
-function cspFor(dev: boolean): string {
-  const nonce = Buffer.from(crypto.randomUUID()).toString('base64')
+function cspFor(dev: boolean, nonce = Buffer.from(crypto.randomUUID()).toString('base64')): string {
   return [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ''}`,
@@ -79,10 +78,12 @@ function cspFor(dev: boolean): string {
 function security(request: NextRequest) {
   const headers = new Headers(request.headers)
   const nonce = Buffer.from(crypto.randomUUID()).toString('base64')
+  // One nonce per request: the page is rendered with the same nonce the browser is told to trust.
+  const csp = cspFor(process.env.NODE_ENV !== 'production', nonce)
   headers.set('x-nonce', nonce)
-  headers.set('Content-Security-Policy', cspFor(process.env.NODE_ENV !== 'production'))
+  headers.set('Content-Security-Policy', csp)
   const response = NextResponse.next({ request: { headers } })
-  response.headers.set('Content-Security-Policy', cspFor(process.env.NODE_ENV !== 'production'))
+  response.headers.set('Content-Security-Policy', csp)
   return response
 }
 
