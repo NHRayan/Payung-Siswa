@@ -15,6 +15,7 @@ import { setCatOn, setProfile, PROGRAMME_CODES, STUDY_STAGES, type Profile } fro
 import { buildSchedule, currentPushState, disablePush, enablePush, testPush, type PushState } from '@/lib/push'
 import { SiteCredit } from '@/components/site/SiteCredit'
 import s from '@/styles/settings.module.css'
+import fb from '@/styles/feedback.module.css'
 
 const LOCALE_NAMES: Record<string, string> = { en: 'English', ms: 'Bahasa Melayu', 'zh-Hans': '中文', ar: 'العربية' }
 
@@ -286,7 +287,7 @@ function AccountCard() {
       <h2 id="acct-h" className={s.cardTitle}><KeyRound size={18} aria-hidden="true" />{t('account')}</h2>
       <nav className={s.links} aria-labelledby="acct-h">
         <Link href="/me/password" className={s.linkRow}><KeyRound size={16} aria-hidden="true" />{t('changePassword')}</Link>
-        <Link href="/feedback" className={s.linkRow}><MessageSquareHeart size={16} aria-hidden="true" />{t('feedback')}</Link>
+        <Link href="/feedback" className={`${s.linkRow} ${fb.glow}`}><MessageSquareHeart size={16} aria-hidden="true" />{t('feedback')}<span className={fb.glowBadge}>{t('feedbackBadge')}</span></Link>
       </nav>
       <button type="button" className={s.btnSignOut} onClick={() => void signOut()} disabled={busy} aria-busy={busy}><LogOut size={16} aria-hidden="true" />{t('signOut')}</button>
     </section>

@@ -39,9 +39,10 @@ function fluff(cx: number, cy: number, rx: number, ry: number, bumps: number, de
 const BODY = fluff(31, 29, 17, 10.5, 16, 2.2)
 const HEAD = fluff(48, 19, 10.5, 9.5, 13, 1.8)
 
-function CatSvg() {
+/** Amber herself. Also shown, larger, on the feedback thank-you page. */
+export function CatSvg({ width = W, height = H, className = styles.svg }: { width?: number; height?: number; className?: string } = {}) {
   return (
-    <svg viewBox="0 0 64 48" width={W} height={H} className={styles.svg} aria-hidden="true" focusable="false">
+    <svg viewBox="0 0 64 48" width={width} height={height} className={className} aria-hidden="true" focusable="false">
       <g className={styles.tail}>
         <path d="M15 28 C 8 26, 4 18, 7 9" fill="none" stroke="var(--night)" strokeWidth="9" strokeLinecap="round" />
         <path d="M15 28 C 8 26, 4 18, 7 9" fill="none" stroke="var(--sun)" strokeWidth="6" strokeLinecap="round" />

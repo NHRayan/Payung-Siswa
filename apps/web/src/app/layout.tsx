@@ -16,6 +16,11 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
 }
 
+// Every page renders per request. The CSP trusts only scripts carrying that request's nonce, and a
+// page prebuilt at deploy time has none, so the browser would refuse its scripts (the landing page
+// and the staff workspace were stuck before their code could run).
+export const dynamic = 'force-dynamic'
+
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,

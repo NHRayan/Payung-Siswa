@@ -1,0 +1,37 @@
+/* Author: Nahid Hasan Rayan (NHR) */
+/* Feedback form and Amber's thank-you. */
+.form { display: flex; flex-direction: column; gap: 22px; }
+.optional { font-weight: 400; color: var(--txt-muted); font-size: 13px; }
+.segment { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.segment button {
+  min-height: 48px; padding: 6px 8px; border-radius: 14px; border: 1px solid var(--otl-default); background: var(--bg-surface);
+  color: inherit; font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer;
+}
+.segment button[aria-pressed='true'] { background: var(--canopy); border-color: var(--canopy); color: var(--on-night); }
+
+.thanks { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 32px 20px 28px; }
+.catStage { position: relative; width: 180px; height: 140px; display: grid; place-items: end center; }
+.cat { display: block; overflow: visible; animation: hop 1.6s ease-in-out infinite; }
+.amber { margin: 0; padding: 10px 16px; border-radius: 16px; background: color-mix(in srgb, var(--sun) 16%, var(--bg-surface)); font-size: 14.5px; color: var(--txt-primary); }
+.heart { position: absolute; color: var(--ember); opacity: 0; animation: rise 2.4s ease-out infinite; }
+.h1 { left: 58%; bottom: 70%; animation-delay: 0.2s; }
+.h2 { left: 72%; bottom: 62%; animation-delay: 0.9s; }
+.h3 { left: 44%; bottom: 66%; animation-delay: 1.5s; }
+@keyframes hop { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-8px); } 60% { transform: translateY(0); } }
+@keyframes rise { 0% { opacity: 0; transform: translateY(0) scale(0.7); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-46px) scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .cat, .heart { animation: none; } .heart { opacity: 1; } }
+
+/* Settings: the feedback link glows softly so it is easy to find. */
+.glow {
+  position: relative; border-radius: var(--radius-card, 16px);
+  background: color-mix(in srgb, var(--sun) 14%, var(--bg-surface));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--sun) 55%, transparent), 0 0 14px 2px color-mix(in srgb, var(--sun) 45%, transparent);
+  animation: glow 2.6s ease-in-out infinite;
+  font-weight: 600;
+}
+.glowBadge { margin-inline-start: auto; padding: 2px 9px; border-radius: 999px; background: var(--sun); color: var(--night); font-size: 11.5px; font-weight: 700; }
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--sun) 55%, transparent), 0 0 10px 1px color-mix(in srgb, var(--sun) 35%, transparent); }
+  50% { box-shadow: 0 0 0 1px var(--sun), 0 0 22px 5px color-mix(in srgb, var(--sun) 60%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) { .glow { animation: none; } }
