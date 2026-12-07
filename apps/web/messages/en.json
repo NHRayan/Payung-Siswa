@@ -737,9 +737,14 @@
     "typeInstead": "Type the dates instead",
     "reading": "Reading on your phone…",
     "review": {
-      "title": "Pick the expiry date",
-      "lead": "We read the photo on your phone. Tap the date printed as the expiry, or type it. Nothing is saved until you choose.",
+      "title": "Confirm document details",
+      "lead": "Check the suggested document type and expiry date. Correct either one before saving.",
       "document": "Document",
+      "documentType": "Confirm document type",
+      "detected": "Suggested from photo: {doc}",
+      "notDetected": "We could not identify the document confidently. Choose the correct type.",
+      "confidenceHigh": "High confidence",
+      "confidenceMedium": "Possible match",
       "expiry": "Expiry date",
       "check": "Check it matches",
       "expiryRequired": "Enter the expiry date.",
@@ -747,11 +752,12 @@
       "nextToExpiry": "Next to “expiry” or “valid until”",
       "latest": "Latest date on the photo",
       "alsoFound": "Also on the photo",
-      "fromMrz": "From the lines of code at the bottom of the passport page"
+      "fromMrz": "From the lines of code at the bottom of the passport page",
+      "expired": "Expired — verify this date"
     },
     "failed": {
-      "title": "We could not read a date",
-      "lead": "Type the expiry date from the document, or retake the photo closer, in good light, without glare."
+      "title": "We could not fully read this document",
+      "lead": "Choose the document type and enter its expiry date manually, or retake the photo in good light without glare."
     },
     "deleted": "The photo has been deleted. Only these details are saved.",
     "retake": "Retake",
