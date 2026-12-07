@@ -9,6 +9,7 @@ import { isValidDay } from '@payung/engine'
 import { Link, useRouter } from '@/i18n/navigation'
 import { StatusChip } from '@/components/canopy/Canopy'
 import type { Suggestion } from '@/lib/ocrDates'
+import type { DocumentDetection } from '@/lib/documentDetection'
 import { dayLabel } from '@/lib/format'
 import { upsertObligation, readStore } from '@/lib/repo'
 import { useToday } from '@/lib/useToday'
@@ -25,10 +26,12 @@ export function ScanScreen({ type: rawType, returnTo }: { type: string; returnTo
   const router = useRouter()
   const locale = useLocale()
   const today = useToday()
-  const type: DocKey = (TYPES as string[]).includes(rawType) ? (rawType as DocKey) : 'student_pass'
+  const initialType: DocKey = (TYPES as string[]).includes(rawType) ? (rawType as DocKey) : 'student_pass'
   const fileRef = useRef<HTMLInputElement>(null)
   const pickRef = useRef<HTMLInputElement>(null)
   const [phase, setPhase] = useState<Phase>('capture')
+  const [selectedType, setSelectedType] = useState<DocKey>(initialType)
+  const [detection, setDetection] = useState<DocumentDetection | null>(null)
   const [preview, setPreview] = useState<string | null>(null)
   const [progress, setProgress] = useState(0)
   const [expiry, setExpiry] = useState('')
@@ -42,9 +45,9 @@ export function ScanScreen({ type: rawType, returnTo }: { type: string; returnTo
   useEffect(() => () => { if (preview) URL.revokeObjectURL(preview) }, [preview])
 
   useEffect(() => {
-    const existing = readStore().obligations.find((o) => o.type === type)
-    if (existing?.blankPages != null) setPages(String(existing.blankPages))
-  }, [type])
+    const existing = readStore().obligations.find((o) => o.type === selectedType)
+    setPages(existing?.blankPages != null ? String(existing.blankPages) : '')
+  }, [selectedType])
 
   async function onFile(file: File | undefined) {
     if (!file) return
@@ -52,13 +55,19 @@ export function ScanScreen({ type: rawType, returnTo }: { type: string; returnTo
     setPreview(url)
     setPhase('reading')
     setProgress(0)
+    setDetection(null)
+    setSuggestions([])
     try {
-      const { suggestions: found } = await scanLazy(file, today, setProgress)
+      const result = await scanLazy(file, today, setProgress)
       setExpiry('')
       setPicked(null)
-      setSuggestions(found)
-      setPhase(found.length ? 'review' : 'failed')
+      setDetection(result.detection)
+      if (result.detection.type) setSelectedType(result.detection.type)
+      setSuggestions(result.suggestions)
+      setPhase(result.suggestions.length > 0 || result.detection.type !== null ? 'review' : 'failed')
     } catch {
+      setDetection(null)
+      setSuggestions([])
       setPhase('failed')
     } finally {
       // The photo is gone the moment reading ends, whatever the result.
@@ -70,18 +79,18 @@ export function ScanScreen({ type: rawType, returnTo }: { type: string; returnTo
   }
 
   const pagesNum = pages === '' ? null : Number(pages)
-  const pagesOk = type !== 'passport' || (pagesNum !== null && Number.isInteger(pagesNum) && pagesNum >= 0 && pagesNum <= 80)
+  const pagesOk = selectedType !== 'passport' || (pagesNum !== null && Number.isInteger(pagesNum) && pagesNum >= 0 && pagesNum <= 80)
   const valid = isValidDay(expiry) && pagesOk
 
   function save(e: FormEvent) {
     e.preventDefault()
     setTried(true)
     if (!valid) return
-    upsertObligation({ type, expiry, blankPages: type === 'passport' ? pagesNum : null })
+    upsertObligation({ type: selectedType, expiry, blankPages: selectedType === 'passport' ? pagesNum : null })
     router.push(returnTo)
   }
 
-  const docName = td(`types.${type}.name`)
+  const docName = td(`types.${selectedType}.name`)
 
   return (
     <div className={styles.screen}>
@@ -100,7 +109,7 @@ export function ScanScreen({ type: rawType, returnTo }: { type: string; returnTo
             {preview ? (
               <img src={preview} alt="" className={styles.preview} />
             ) : (
-              <span className={styles.frameHint}>{t(`frame.${type}`)}</span>
+              <span className={styles.frameHint}>{t(`frame.${selectedType}`)}</span>
             )}
             <span className={`${styles.corner} ${styles.tl}`} aria-hidden="true" />
             <span className={`${styles.corner} ${styles.tr}`} aria-hidden="true" />
@@ -141,7 +150,7 @@ export function ScanScreen({ type: rawType, returnTo }: { type: string; returnTo
                 <ImageUp size={18} strokeWidth={2} aria-hidden="true" />
                 {t('choose')}
               </label>
-              <Link href={`${returnTo}${returnTo.includes('?') ? '&' : '?'}type=${type}`} className={styles.typeInstead}>{t('typeInstead')}</Link>
+              <Link href={`${returnTo}${returnTo.includes('?') ? '&' : '?'}type=${selectedType}`} className={styles.typeInstead}>{t('typeInstead')}</Link>
             </>
           )}
         </section>
@@ -159,6 +168,29 @@ export function ScanScreen({ type: rawType, returnTo }: { type: string; returnTo
             </div>
           </dl>
 
+          <div className={styles.field}>
+            <label htmlFor="document-type">{t('review.documentType')}</label>
+            <select
+              id="document-type"
+              className={styles.input}
+              value={selectedType}
+              onChange={(e) => setSelectedType(e.target.value as DocKey)}
+            >
+              {TYPES.map((option) => (
+                <option key={option} value={option}>{td(`types.${option}.name`)}</option>
+              ))}
+            </select>
+            {detection?.type ? (
+              <p className={styles.help}>
+                {t('review.detected', { doc: td(`types.${detection.type}.name`) })}
+                {' · '}
+                {detection.confidence === 'high' ? t('review.confidenceHigh') : t('review.confidenceMedium')}
+              </p>
+            ) : (
+              <p className={styles.help}>{t('review.notDetected')}</p>
+            )}
+          </div>
+
           {suggestions.length > 0 && (
             <fieldset className={styles.choices}>
               <legend>{t('review.pick')}</legend>
@@ -166,7 +198,10 @@ export function ScanScreen({ type: rawType, returnTo }: { type: string; returnTo
                 <button key={sug.date} type="button" className={styles.choice} aria-pressed={picked === sug.date}
                   onClick={() => { setExpiry(sug.date); setPicked(sug.date) }}>
                   <span className={styles.choiceDate}>{dayLabel(sug.date, locale, { year: true })}</span>
-                  <span className={styles.choiceWhy}>{sug.reason === 'mrz' ? t('review.fromMrz') : sug.reason === 'label' ? t('review.nextToExpiry') : i === 0 ? t('review.latest') : t('review.alsoFound')}</span>
+                  <span className={styles.choiceWhy}>
+                    {sug.reason === 'mrz' ? t('review.fromMrz') : sug.reason === 'label' ? t('review.nextToExpiry') : i === 0 ? t('review.latest') : t('review.alsoFound')}
+                    {sug.expired ? ` · ${t('review.expired')}` : ''}
+                  </span>
                 </button>
               ))}
             </fieldset>
@@ -182,7 +217,7 @@ export function ScanScreen({ type: rawType, returnTo }: { type: string; returnTo
             {tried && !isValidDay(expiry) && <p className={styles.error}>{t('review.expiryRequired')}</p>}
           </div>
 
-          {type === 'passport' && (
+          {selectedType === 'passport' && (
             <div className={styles.field}>
               <label htmlFor="pages">{td('blankPages')}</label>
               <input id="pages" type="number" inputMode="numeric" min={0} max={80} className={styles.input} value={pages}
@@ -197,7 +232,7 @@ export function ScanScreen({ type: rawType, returnTo }: { type: string; returnTo
           </p>
 
           <div className={styles.actions}>
-            <button type="button" className={styles.ghost} onClick={() => { setPhase('capture'); setTried(false); setExpiry(''); setPicked(null); setSuggestions([]) }}>
+            <button type="button" className={styles.ghost} onClick={() => { setPhase('capture'); setTried(false); setExpiry(''); setPicked(null); setSuggestions([]); setDetection(null); setSelectedType(initialType); setProgress(0) }}>
               <RotateCcw size={16} strokeWidth={2} aria-hidden="true" />
               {t('retake')}
             </button>
