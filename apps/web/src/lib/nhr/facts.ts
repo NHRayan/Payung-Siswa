@@ -7,10 +7,10 @@ import { SOURCES } from '../renewal'
 export type Intent =
   | 'renewal' | 'documents' | 'fees' | 'submit' | 'collect' | 'travel'
   | 'insurance' | 'letters' | 'offices' | 'medical' | 'emergency' | 'academic' | 'software' | 'library'
-  | 'passport' | 'hospital' | 'app' | 'reminders' | 'requests' | 'privacy' | 'account'
+  | 'passport' | 'hospital' | 'app' | 'reminders' | 'requests' | 'privacy' | 'account' | 'care'
 
 export const INTENTS: Intent[] = ['renewal', 'documents', 'fees', 'submit', 'collect', 'travel', 'insurance', 'letters', 'offices',
-  'medical', 'emergency', 'academic', 'software', 'library', 'passport', 'hospital', 'app', 'reminders', 'requests', 'privacy', 'account']
+  'medical', 'emergency', 'academic', 'software', 'library', 'passport', 'hospital', 'app', 'reminders', 'requests', 'privacy', 'account', 'care']
 
 export interface Fact {
   id: string
@@ -66,8 +66,23 @@ export const FACTS: Fact[] = [
   },
   {
     id: 'letters', title: 'Verification and attendance letters', url: SOURCES.letterForm, intents: ['letters', 'documents'],
-    text: 'The MJIIT Academic Office issues student status and attendance letters. Request them with the MJIIT Google Form; they are ready in 3 working days. Type your passport number into the form only. MJIIT Building Level 2, +60 3-2203 1517.',
-    keywords: ['letter', 'letters', 'verification', 'attendance', 'status', 'mjiit', 'form', 'confirmation', 'academic office'],
+    text: 'Your own faculty issues student status and attendance letters. MJIIT students use the MJIIT Google Form; letters are ready in 3 working days at the MJIIT Building Level 2, +60 3-2203 1517. FAI students email the FAI undergraduate academic office at fai-acad-ug@utm.my (Level 7, Menara Razak, +60 3-4819 9080); FAI does not publish a processing time, so ask early. In Payung, New request then Request a verification letter prepares either one. Never type your passport number anywhere except the official form.',
+    keywords: ['letter', 'letters', 'verification', 'attendance', 'status', 'mjiit', 'fai', 'form', 'confirmation', 'academic office'],
+  },
+  {
+    id: 'fai-office', title: 'FAI Academic Office', url: 'https://fai.utm.my/contact/', intents: ['offices', 'letters', 'academic'],
+    text: 'Faculty of Artificial Intelligence (FAI) academic office: Level 7, Menara Razak (Razak Tower), UTM Kuala Lumpur. Phone +60 3-4819 9080. Undergraduate academic email fai-acad-ug@utm.my, general fai@utm.my. FAI does not publish counter hours, so call or email first.',
+    keywords: ['fai', 'faculty of artificial intelligence', 'artificial intelligence', 'ai faculty', 'industrial design', 'razak tower', 'menara razak', 'level 7', 'academic office'],
+  },
+  {
+    id: 'mjiit-care', title: 'MJIIT Care: complaints, concerns and suggestions', url: null, intents: ['care'],
+    text: 'MJIIT Care is MJIIT\'s dedicated email channel for complaints, concerns and suggestions: mjiitcare@utm.my. In Payung, New request then Raise a concern helps you write a clear email (what happened, where, when, what would help) and opens it in your email app. Payung does not send or keep it. For danger or urgent help, call 999 instead.',
+    keywords: ['mjiit care', 'mjiitcare', 'complaint', 'complain', 'concern', 'suggestion', 'feedback', 'report', 'problem', 'issue', 'broken', 'aduan', 'cadangan'],
+  },
+  {
+    id: 'fai-care', title: 'FAI feedback and enquiries', url: 'https://fai.utm.my/contact/', intents: ['care'],
+    text: 'FAI students raise complaints, concerns and suggestions through the FAI Feedback & Enquiries form at fai.utm.my/contact or by email to fai@utm.my. In Payung, New request then Raise a concern prepares the email for you and links the form.',
+    keywords: ['fai', 'complaint', 'complain', 'concern', 'suggestion', 'feedback', 'enquiry', 'report', 'problem', 'issue', 'aduan', 'cadangan'],
   },
   {
     id: 'mjiit-office', title: 'MJIIT Academic Office hours', url: 'https://mjiit.utm.my/', intents: ['offices', 'letters', 'academic'],

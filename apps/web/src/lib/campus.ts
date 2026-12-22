@@ -2,11 +2,14 @@
 // Verified campus facts for UTM Kuala Lumpur (plan section 10). Shown as written; anything not
 // verified says "check with the office" instead. Office hours live in officeHours.ts.
 import type { OfficeHours } from './officeHours'
+import type { Faculty } from './faculty'
 
 const maps = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`
 
 export interface Office {
-  id: OfficeHours['id'] | 'iss'
+  id: OfficeHours['id'] | 'iss' | 'fai-office'
+  /** Faculty offices are listed for every student, with the student's own faculty first. */
+  faculty?: Faculty
   location: string
   phone: string | null
   phoneLabel: string | null
@@ -28,10 +31,18 @@ export const OFFICES: Office[] = [
     action: 'book',
   },
   {
-    id: 'mjiit-office', location: 'MJIIT Building, Level 2',
+    id: 'mjiit-office', faculty: 'MJIIT', location: 'MJIIT Building, Level 2',
     phone: '+60322031517', phoneLabel: '+60 3-2203 1517', email: 'mjiit@utm.my', map: maps('MJIIT UTM Kuala Lumpur'), web: 'https://mjiit.utm.my/',
     services: ['letters', 'courses', 'forms'],
     hours: [['monThu', '8:30–1:00 · 2:00–4:00'], ['fri', '8:30–12:30 · 2:30–4:00'], ['weekend', 'closed']],
+    action: 'letter',
+  },
+  {
+    // fai.utm.my/contact: academic office address, phone and emails. FAI does not publish counter hours.
+    id: 'fai-office', faculty: 'FAI', location: 'Level 7, Menara Razak (Razak Tower)',
+    phone: '+60348199080', phoneLabel: '+60 3-4819 9080', email: 'fai-acad-ug@utm.my', map: maps('Menara Razak UTM Kuala Lumpur'), web: 'https://fai.utm.my/',
+    services: ['letters', 'courses', 'forms'],
+    hours: [['any', 'askOffice']],
     action: 'letter',
   },
   {
@@ -100,17 +111,21 @@ export const hospitalMap = (name: string) => maps(`${name} Kuala Lumpur`)
 export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, '').replace(/^0/, '+60')}`
 
 export type LinkKind = 'app' | 'portal' | 'form' | 'pdf' | 'guide' | 'web' | 'image'
-export interface AcademicLink { key: string; url: string; kind: LinkKind; inApp?: boolean; newStudents?: boolean }
+/** `faculty` marks a link that only one faculty's students see; untagged links are UTM-wide. */
+export interface AcademicLink { key: string; url: string; kind: LinkKind; inApp?: boolean; newStudents?: boolean; faculty?: Faculty }
 export type AcademicSection = 'semester' | 'forms' | 'guides' | 'software' | 'people'
 
 /** The Academic hub, by type of document. Each section has its own page at /academic/<section>. */
 export const ACADEMIC: { section: AcademicSection; links: AcademicLink[] }[] = [
   { section: 'semester', links: [
     { key: 'calendar', kind: 'web', url: 'https://amd.utm.my/academic-calendar/' },
-    { key: 'timetable', kind: 'portal', url: 'https://mjiittimetable.utm.my/timetableutm/index.php?option=com_checker&action=student' },
-    { key: 'courses', kind: 'pdf', url: 'https://mjiit.utm.my/wp-content/uploads/2026/09/2.-List-of-Course-Offered-1.pdf' },
-    { key: 'classLinks', kind: 'web', url: 'https://docs.google.com/spreadsheets/d/1tpvZkJVE2yyEpaZlZtKGpXumiDi69t0n/edit?usp=sharing&ouid=107554364367163267416&rtpof=true&sd=true' },
+    { key: 'timetable', kind: 'portal', url: 'https://mjiittimetable.utm.my/timetableutm/index.php?option=com_checker&action=student', faculty: 'MJIIT' },
+    { key: 'courses', kind: 'pdf', url: 'https://mjiit.utm.my/wp-content/uploads/2026/09/2.-List-of-Course-Offered-1.pdf', faculty: 'MJIIT' },
+    { key: 'classLinks', kind: 'web', url: 'https://docs.google.com/spreadsheets/d/1tpvZkJVE2yyEpaZlZtKGpXumiDi69t0n/edit?usp=sharing&ouid=107554364367163267416&rtpof=true&sd=true', faculty: 'MJIIT' },
     { key: 'register', kind: 'portal', url: 'https://my.utm.my/login' },
+    // FAI undergraduate registration kit (fai.utm.my/undergraduate-registration-kit).
+    { key: 'faiCalendar', kind: 'pdf', url: 'https://drive.google.com/file/d/13Iy8RyO2eh6LfwJq92yan1Gq_YBy66fF/view', faculty: 'FAI' },
+    { key: 'faiDates', kind: 'web', url: 'https://drive.google.com/drive/folders/1UTMJ6voDeY0D7cA3dI5id3HUg35N83QE', faculty: 'FAI' },
   ] },
   { section: 'forms', links: [
     { key: 'letter', kind: 'app', url: '/requests/new/letter', inApp: true },
@@ -123,21 +138,35 @@ export const ACADEMIC: { section: AcademicSection; links: AcademicLink[] }[] = [
     { key: 'allForms', kind: 'web', url: 'https://amd.utm.my/undergraduate-form/' },
   ] },
   { section: 'guides', links: [
-    { key: 'handbook', kind: 'pdf', url: 'https://mjiit.utm.my/wp-content/uploads/2026/10/UG_HANDBOOK_2026_2027_LATEST.pdf' },
-    { key: 'howRegister', kind: 'guide', url: 'https://mjiit.utm.my/wp-content/uploads/2026/10/1.-Guideline-for-Course-Registration-v2.pdf' },
-    { key: 'howCredit', kind: 'guide', url: 'https://mjiit.utm.my/wp-content/uploads/2024/08/CREDIT-TRANSFER-APPLICATION-PROCESS.pdf' },
-    { key: 'howGrad', kind: 'image', url: 'https://mjiit.utm.my/wp-content/uploads/2024/08/Verification-UG-infografik.jpg' },
+    { key: 'handbook', kind: 'pdf', url: 'https://mjiit.utm.my/wp-content/uploads/2026/10/UG_HANDBOOK_2026_2027_LATEST.pdf', faculty: 'MJIIT' },
+    { key: 'howRegister', kind: 'guide', url: 'https://mjiit.utm.my/wp-content/uploads/2026/10/1.-Guideline-for-Course-Registration-v2.pdf', faculty: 'MJIIT' },
+    { key: 'howCredit', kind: 'guide', url: 'https://mjiit.utm.my/wp-content/uploads/2024/08/CREDIT-TRANSFER-APPLICATION-PROCESS.pdf', faculty: 'MJIIT' },
+    { key: 'howGrad', kind: 'image', url: 'https://mjiit.utm.my/wp-content/uploads/2024/08/Verification-UG-infografik.jpg', faculty: 'MJIIT' },
     { key: 'regulations', kind: 'pdf', url: 'https://mjiit.utm.my/wp-content/uploads/2025/03/TNCAA-2025-Pindaan-Peraturan-Akademik-Program-Sarjana-Muda.pdf' },
     { key: 'newStudent', kind: 'web', url: 'https://admission.utm.my/registrationkit/', newStudents: true },
+    { key: 'faiHandbookAI', kind: 'pdf', url: 'https://drive.google.com/file/d/1coXIUom2QVI_YlUtQ0CjFeNkZU2xOPy3/view', faculty: 'FAI' },
+    { key: 'faiHandbookID', kind: 'pdf', url: 'https://drive.google.com/file/d/1XzsZDqB-kVNyThhKJtT7SNFgmovZq7hN/view', faculty: 'FAI' },
+    { key: 'faiRules', kind: 'pdf', url: 'https://drive.google.com/file/d/1MKWo-wUZzrHM9PZBNO2S8qZiVVhB-oTh/view', faculty: 'FAI' },
+    { key: 'faiGrading', kind: 'pdf', url: 'https://drive.google.com/file/d/1ZffeyDdZTQL0B-Ewxue_GTQll9EHu4wJ/view', faculty: 'FAI' },
+    { key: 'faiBriefing', kind: 'pdf', url: 'https://drive.google.com/file/d/12B9es2qLtUG6k4p29tqSXisukpZRt_rA/view', faculty: 'FAI', newStudents: true },
+    { key: 'faiKit', kind: 'web', url: 'https://fai.utm.my/undergraduate-registration-kit', faculty: 'FAI' },
   ] },
   { section: 'people', links: [
-    { key: 'coordinators', kind: 'pdf', url: 'https://mjiit.utm.my/wp-content/uploads/2026/03/LIST-OF-PROGRAMME-COORDINATORS-SEM-2-20252026.Final_-1.pdf' },
+    { key: 'coordinators', kind: 'pdf', url: 'https://mjiit.utm.my/wp-content/uploads/2026/03/LIST-OF-PROGRAMME-COORDINATORS-SEM-2-20252026.Final_-1.pdf', faculty: 'MJIIT' },
     { key: 'workSchedule', kind: 'web', url: 'https://amd.utm.my/work-schedule/' },
+    { key: 'faiCoordinators', kind: 'pdf', url: 'https://drive.google.com/file/d/1dKIW1NSK7XajexV9XbNVyOrPT5xCLr2Q/view', faculty: 'FAI' },
+    { key: 'faiContact', kind: 'web', url: 'https://fai.utm.my/contact/', faculty: 'FAI' },
   ] },
 ]
 export const ACADEMIC_SECTIONS: AcademicSection[] = ['semester', 'forms', 'guides', 'software', 'people']
-/** The four things students open most, shown first. */
-export const ACADEMIC_QUICK = ['letter', 'register', 'timetable', 'calendar'] as const
+/** The four things students open most, shown first, per faculty. */
+export const ACADEMIC_QUICK: Record<Faculty, readonly string[]> = {
+  MJIIT: ['letter', 'register', 'timetable', 'calendar'],
+  FAI: ['letter', 'register', 'faiDates', 'faiCalendar'],
+}
+
+/** Links a student of this faculty sees: UTM-wide ones plus their own faculty's. */
+export const forFaculty = (faculty: Faculty) => (l: AcademicLink) => !l.faculty || l.faculty === faculty
 export const SOFTWARE = ['m365', 'adobe', 'matlab', 'spss', 'nvivo', 'endnote', 'abaqus'] as const
 export const SOFTWARE_URL = 'https://digital.utm.my/software/'
 export const OLDER_HANDBOOKS: [string, string][] = [

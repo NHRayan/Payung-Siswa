@@ -831,14 +831,23 @@
         "final": "Final semester"
       },
       "stageHelp": "New students get arrival steps. Final-semester students get pass cancellation steps.",
-      "stageRequired": "Choose where you are in your studies."
+      "stageRequired": "Choose where you are in your studies.",
+      "faculty": "Your faculty",
+      "faculties": {
+        "MJIIT": "MJIIT · Malaysia-Japan International Institute of Technology",
+        "FAI": "FAI · Faculty of Artificial Intelligence"
+      },
+      "facultyRequired": "Choose your faculty.",
+      "facultyFirst": "Choose your faculty first"
     },
     "programmes": {
       "SECJH": "Computer Science (Software Engineering)",
       "SCSEH": "Software Engineering",
       "SMJCH": "Chemical Process Engineering",
       "SMJEH": "Electronic Systems Engineering",
-      "SMJMH": "Mechanical Precision Engineering"
+      "SMJMH": "Mechanical Precision Engineering",
+      "SAIAH": "Bachelor in Artificial Intelligence",
+      "SRTIH": "Bachelor of Science (Industrial Design)"
     },
     "privacy": {
       "title": "Your privacy, your choice",
@@ -922,7 +931,7 @@
       "signIn": "Sign in"
     },
     "hero": {
-      "kicker": "For international students at UTM Kuala Lumpur",
+      "kicker": "For MJIIT and FAI international students at UTM Kuala Lumpur",
       "title": "Know what to do",
       "titleEm": "next.",
       "lead": "Payung turns your student pass, insurance and passport dates into one calm plan, with every document, fee and office in the right order.",
@@ -986,7 +995,8 @@
       "utmi": "UTM International",
       "emgs": "EMGS",
       "pku": "UTM KL Health Centre",
-      "mjiit": "MJIIT Academic Office"
+      "mjiit": "MJIIT Academic Office",
+      "fai": "FAI Academic Office"
     },
     "final": {
       "title": "Your next step is already waiting."
@@ -1309,7 +1319,7 @@
       "todo": "What to do",
       "mark": "Mark as done",
       "undo": "Mark as not done",
-      "letters": "Open the MJIIT letter form",
+      "letters": "Request the letters",
       "directions": "Directions",
       "book": "Book UTM International",
       "ask": "Ask NHR about this",
@@ -1623,6 +1633,10 @@
       "letter": {
         "title": "Request a verification letter",
         "sub": "Student status or attendance, from the MJIIT Academic Office."
+      },
+      "concern": {
+        "title": "Raise a concern, complaint or suggestion",
+        "sub": "Through MJIIT Care, your faculty’s official channel. Payung helps you write it."
       }
     },
     "topicLabel": "Topic",
@@ -1889,6 +1903,46 @@
       "workSchedule": {
         "title": "Work schedule",
         "sub": "Academic office schedule"
+      },
+      "faiCalendar": {
+        "title": "FAI academic calendar",
+        "sub": "FAI registration kit"
+      },
+      "faiDates": {
+        "title": "Important dates",
+        "sub": "FAI, by semester"
+      },
+      "faiHandbookAI": {
+        "title": "Handbook: Artificial Intelligence",
+        "sub": "SAIAH programme handbook"
+      },
+      "faiHandbookID": {
+        "title": "Handbook: Industrial Design",
+        "sub": "SRTIH programme handbook"
+      },
+      "faiRules": {
+        "title": "Academic rules",
+        "sub": "FAI registration kit"
+      },
+      "faiGrading": {
+        "title": "Grading system",
+        "sub": "How FAI grades are worked out"
+      },
+      "faiBriefing": {
+        "title": "New student briefing",
+        "sub": "Slides from the programme coordinators"
+      },
+      "faiKit": {
+        "title": "FAI registration kit",
+        "sub": "Every FAI undergraduate document in one place"
+      },
+      "faiCoordinators": {
+        "title": "Programme coordinators",
+        "sub": "Who to ask in FAI"
+      },
+      "faiContact": {
+        "title": "FAI office contacts",
+        "sub": "Phone, email and the feedback form"
       }
     },
     "software": {
@@ -1961,7 +2015,8 @@
       "utmdigital-kl": "UTMDigital Kuala Lumpur",
       "iss": "International Student Society",
       "utmkl-library": "UTM KL Library",
-      "menara-razak-library": "Menara Razak Library"
+      "menara-razak-library": "Menara Razak Library",
+      "fai-office": "FAI Academic Office"
     },
     "services": {
       "visa": "Visa",
@@ -2011,7 +2066,9 @@
     "email": "Email",
     "directions": "Directions",
     "website": "Website",
-    "note": "Hours shown in Kuala Lumpur time. Public holidays may differ. Student services are at the Level 2 counter in Menara Razak."
+    "note": "Hours shown in Kuala Lumpur time. Public holidays may differ. Student services are at the Level 2 counter in Menara Razak.",
+    "askOffice": "Not published. Call or email first",
+    "concern": "Raise a concern"
   },
   "medical": {
     "title": "Medical",
@@ -2585,7 +2642,7 @@
       },
       "offices": {
         "title": "Offices, open or closed",
-        "body": "Live hours for UTM International, MJIIT and the Health Centre. Book a visit and follow it to the end."
+        "body": "Live hours for UTM International, MJIIT, FAI and the Health Centre. Book a visit and follow it to the end."
       },
       "care": {
         "title": "Care when you need it",
@@ -2609,7 +2666,8 @@
       "utmi": "UTM International",
       "emgs": "EMGS",
       "pku": "UTM KL Health Centre",
-      "mjiit": "MJIIT Academic Office"
+      "mjiit": "MJIIT Academic Office",
+      "fai": "FAI Academic Office"
     },
     "final": {
       "title": "Your next step is already waiting.",
@@ -2624,7 +2682,7 @@
   "home4": {
     "language": "Language",
     "signIn": "Sign in",
-    "kicker": "For international students at UTM Kuala Lumpur",
+    "kicker": "For MJIIT and FAI international students at UTM Kuala Lumpur",
     "title": "Know what to do",
     "em": "next.",
     "lead": "Your student pass, insurance and passport in one calm plan, with every date, document and office in the right order.",
@@ -2642,7 +2700,7 @@
       },
       "offices": {
         "title": "Offices, open or closed",
-        "body": "Live hours for UTM International, MJIIT and the Health Centre. Book a visit and follow it to the end."
+        "body": "Live hours for UTM International, MJIIT, FAI and the Health Centre. Book a visit and follow it to the end."
       },
       "care": {
         "title": "Care at night",
@@ -2666,7 +2724,8 @@
       "utmi": "UTM International",
       "emgs": "EMGS",
       "pku": "UTM KL Health Centre",
-      "mjiit": "MJIIT Academic Office"
+      "mjiit": "MJIIT Academic Office",
+      "fai": "FAI Academic Office"
     },
     "try": {
       "label": "Student pass expiry",
@@ -2705,7 +2764,7 @@
         },
         {
           "q": "Where do I submit my renewal?",
-          "a": "At the UTMKL Services counter, Menara Razak, Level 2. Bring your passport, two photos and both MJIIT letters."
+          "a": "At the UTMKL Services counter, Menara Razak, Level 2. Bring your passport, two photos and both letters from your faculty."
         },
         {
           "q": "I feel unwell at night. Where do I go?",
@@ -2922,5 +2981,159 @@
     "turnOn": "Turn on reminders",
     "how": "Show me how",
     "dismiss": "Not now"
+  },
+  "facultyOverlay": {
+    "FAI": {
+      "roadmap": {
+        "bring": {
+          "verification": {
+            "where": "FAI Academic Office, Level 7, Menara Razak"
+          },
+          "attendance": {
+            "where": "Over 80% attendance, FAI Academic Office"
+          }
+        }
+      },
+      "home2": {
+        "hero": {
+          "lettersReason": "Takes two minutes. Ask the FAI Academic Office early so the letters are ready before your renewal starts on {start}."
+        }
+      },
+      "journey": {
+        "detail": {
+          "letters": "Request the letters"
+        },
+        "steps": {
+          "letters": {
+            "why": "The FAI Academic Office prepares both letters. FAI does not publish a processing time, so ask early.",
+            "who": "FAI Academic Office, Level 7, Menara Razak",
+            "todo": [
+              "Email the FAI undergraduate academic office for a student status letter and an attendance letter.",
+              "Attendance must be over 80% for taught programmes.",
+              "Collect both letters when the office confirms they are ready."
+            ]
+          }
+        }
+      },
+      "ready": {
+        "items": {
+          "verification_letter": {
+            "hint": "FAI Academic Office"
+          },
+          "attendance_letter": {
+            "hint": "FAI Academic Office, over 80%"
+          }
+        }
+      },
+      "requests": {
+        "next": {
+          "letter": {
+            "requested": "The FAI Academic Office prepares the letters. Collect them at Level 7, Menara Razak, when they confirm they are ready."
+          }
+        }
+      },
+      "newRequest": {
+        "kinds": {
+          "letter": {
+            "sub": "Student status or attendance, from the FAI Academic Office."
+          },
+          "concern": {
+            "sub": "Through FAI Feedback & Enquiries, your faculty’s official channel. Payung helps you write it."
+          }
+        },
+        "topics": {
+          "question": {
+            "academic": "Academic (FAI)"
+          }
+        }
+      },
+      "letter": {
+        "titles": {
+          "form": "Email the FAI Academic Office"
+        },
+        "leads": {
+          "letter": "The FAI Academic Office prepares these letters. FAI does not publish a processing time, so ask early.",
+          "form": "Open the email we prepared, check it, and send it from your UTM email. Then come back and tell us you sent it."
+        },
+        "passportNote": "If the office asks for your passport number, give it to them directly. Payung never asks for it or stores it.",
+        "openForm": "Open email to the FAI Academic Office",
+        "copyHelp": "The email already contains these details. Copy any of them if you prefer to write your own.",
+        "submitted": "I have sent the email",
+        "openFirst": "Open the email first.",
+        "submittedNote": "Requested by email to the FAI Academic Office.",
+        "reminderNote": "Check with the FAI Academic Office, Level 7, Menara Razak",
+        "done": {
+          "ready": "Check back around {date}. Collect them at the FAI Academic Office, Level 7, Menara Razak, once they confirm.",
+          "holidays": "FAI does not publish a processing time. If you have not heard back, email or call the office."
+        }
+      },
+      "academic": {
+        "kicker": "FAI undergraduate",
+        "lead": "Everything for your studies at FAI in one place: semester dates, forms, guides, free software and who to ask.",
+        "note": "Links go to official UTM and FAI pages. If one is broken or out of date, tell us through Send feedback.",
+        "sectionLead": {
+          "semester": "The academic calendar, FAI important dates and course registration."
+        }
+      }
+    }
+  },
+  "concern": {
+    "back": "New request",
+    "title": "Raise a concern",
+    "lead": "Facing an issue, or have an idea? {care} is the official {faculty} channel for complaints, concerns and suggestions. Payung helps you write a clear email, and you send it from your own email.",
+    "urgent": "In danger or need urgent help? Do not wait for an email. Call",
+    "pku": "Health Centre",
+    "kindLabel": "What is it?",
+    "kinds": {
+      "complaint": "Complaint",
+      "concern": "Concern",
+      "suggestion": "Suggestion",
+      "compliment": "Compliment"
+    },
+    "areaLabel": "What is it about?",
+    "areas": {
+      "facilities": "Facilities and maintenance",
+      "teaching": "Teaching and courses",
+      "admin": "Administration and services",
+      "safety": "Safety and security",
+      "welfare": "Student welfare",
+      "it": "IT and Wi-Fi",
+      "other": "Something else"
+    },
+    "titleLabel": "Subject in a few words",
+    "titlePlaceholder": "For example: Air conditioning broken in lab 3.12",
+    "titleError": "Give it a short subject.",
+    "whereLabel": "Where",
+    "wherePlaceholder": "Building, level or room",
+    "whenLabel": "When",
+    "whatLabel": "What happened",
+    "whatPlaceholder": "Describe it clearly: what happened, how often, and who it affects. Stick to facts.",
+    "whatError": "Write at least a couple of sentences so the team can act on it.",
+    "outcomeLabel": "What would help",
+    "outcomePlaceholder": "The fix or answer you are hoping for",
+    "optional": "(optional)",
+    "identify": "Include my name, matric number and programme",
+    "identifyHelp": "Helps the team reply and follow up. Your email address shows who sent it either way.",
+    "preview": "Preview the email",
+    "previewTitle": "Your email",
+    "to": "To",
+    "subject": "Subject",
+    "open": "Open email to {care}",
+    "copy": "Copy email",
+    "copied": "Copied",
+    "form": "Use the online form instead",
+    "privacy": "Payung does not send or keep what you write here. It goes from your email app straight to {care}.",
+    "didSend": "I sent it",
+    "source": "Channel: {source}.",
+    "elsewhere": "Visa, student pass or something only the international office handles?",
+    "elsewhereLink": "Make a request instead",
+    "reminderNote": "Follow up with {care} if you have not heard back",
+    "sent": {
+      "title": "Thank you for speaking up",
+      "lead": "Your email is with {care}. Keep the sent email; if you need to follow up, reply to it so the history stays together.",
+      "remind": "Remind me to follow up on {date}",
+      "reminded": "Reminder added",
+      "home": "Back to Home"
+    }
   }
 }

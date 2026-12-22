@@ -33,14 +33,14 @@ export async function touchActivity(db: Sql, userId: string, nowMs = Date.now())
 
 export const PeopleQuerySchema = z.object({
   q: z.string().trim().max(100).optional(),
-  filter: z.enum(['all', 'today', 'week', 'month', 'dormant', 'never', 'staff', 'suspended']).catch('all'),
+  filter: z.enum(['all', 'today', 'week', 'month', 'dormant', 'never', 'staff', 'suspended', 'mjiit', 'fai']).catch('all'),
   sort: z.enum(['active', 'joined', 'name']).catch('active'),
   limit: z.coerce.number().int().min(1).max(200).catch(100),
 })
 export type PeopleQuery = z.infer<typeof PeopleQuerySchema>
 
 export interface Person {
-  id: string; email: string; name: string | null; matric: string | null
+  id: string; email: string; name: string | null; matric: string | null; faculty: string | null
   role: 'admin' | 'iss' | 'utm_staff' | 'student'; officeId: string | null
   disabled: boolean; joinedAt: string; lastActiveAt: string | null; lastSignInAt: string | null
   activeDays30: number; documents: number; requests: number; openRequests: number; authenticator: boolean
@@ -52,7 +52,7 @@ export async function listPeople(db: Sql, q: PeopleQuery): Promise<{ items: Pers
   const term = q.q ? `%${q.q.replace(/[%_\\]/g, (m) => '\\' + m)}%` : null
   const rows = await db<Person[]>`
     with base as (
-      select p.id, u.email, p.display_name as name, p.matric_no as matric, p.disabled,
+      select p.id, u.email, p.display_name as name, p.matric_no as matric, p.faculty, p.disabled,
         u.created_at as "joinedAt", u.last_sign_in_at as "lastSignInAt",
         greatest(p.last_seen_at, u.last_sign_in_at) as "lastActiveAt",
         case when exists (select 1 from public.admins a where a.user_id = p.id) then 'admin'
@@ -75,6 +75,8 @@ export async function listPeople(db: Sql, q: PeopleQuery): Promise<{ items: Pers
       when 'never' then "lastActiveAt" is null
       when 'staff' then role <> 'student'
       when 'suspended' then disabled
+      when 'mjiit' then faculty = 'MJIIT'
+      when 'fai' then faculty = 'FAI'
       else true end
     order by
       case when ${q.sort}::text = 'active' then "lastActiveAt" end desc nulls last,
@@ -90,7 +92,9 @@ export async function listPeople(db: Sql, q: PeopleQuery): Promise<{ items: Pers
       count(*) filter (where greatest(p.last_seen_at, u.last_sign_in_at) <= now() - interval '30 days')::int as dormant,
       count(*) filter (where greatest(p.last_seen_at, u.last_sign_in_at) is null)::int as never,
       count(*) filter (where exists (select 1 from public.admins a where a.user_id = p.id) or exists (select 1 from public.staff_roles r where r.user_id = p.id and r.status = 'active'))::int as staff,
-      count(*) filter (where p.disabled)::int as suspended
+      count(*) filter (where p.disabled)::int as suspended,
+      count(*) filter (where p.faculty = 'MJIIT')::int as mjiit,
+      count(*) filter (where p.faculty = 'FAI')::int as fai
     from public.profiles p join auth.users u on u.id = p.id`
   return { items: rows.map((r) => ({ ...r, joinedAt: iso(r.joinedAt)!, lastActiveAt: iso(r.lastActiveAt), lastSignInAt: iso(r.lastSignInAt) })), counts: c ?? {} }
 }

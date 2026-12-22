@@ -16,7 +16,7 @@ import { klSky } from '@/lib/server/weather'
 import s from '@/styles/landing.module.css'
 
 const PRIVACY = ['p1', 'p2', 'p3'] as const
-const SOURCES = ['registrar', 'utmi', 'emgs', 'pku', 'mjiit'] as const
+const SOURCES = ['registrar', 'utmi', 'emgs', 'pku', 'mjiit', 'fai'] as const
 
 export default async function Landing({ locale }: { locale: string }) {
   const [t, sky] = await Promise.all([getTranslations({ locale, namespace: 'home4' }), klSky()])

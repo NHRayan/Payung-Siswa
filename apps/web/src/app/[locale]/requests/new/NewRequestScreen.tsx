@@ -5,7 +5,7 @@
 import { act } from '@/lib/usage'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslations, useLocale } from 'next-intl'
-import { Building2, Users, MessageSquareText, FileText, ChevronRight, ArrowLeft, CircleCheck, Lock } from 'lucide-react'
+import { Building2, Users, MessageSquareText, FileText, ChevronRight, ArrowLeft, CircleCheck, Lock, MessageSquareWarning } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { StatusChip } from '@/components/canopy/Canopy'
 import { useStore } from '@/lib/useStore'
@@ -146,6 +146,12 @@ export function NewRequestScreen() {
             <span className={s.choiceTitle}>{t('kinds.letter.title')}</span>
             <ChevronRight size={18} aria-hidden="true" className={s.chev} />
             <span className={s.choiceSub}>{t('kinds.letter.sub')}</span>
+          </Link>
+          <Link href="/requests/new/concern" className={s.choice}>
+            <span className={s.choiceIcon}><MessageSquareWarning size={22} strokeWidth={1.75} aria-hidden="true" /></span>
+            <span className={s.choiceTitle}>{t('kinds.concern.title')}</span>
+            <ChevronRight size={18} aria-hidden="true" className={s.chev} />
+            <span className={s.choiceSub}>{t('kinds.concern.sub')}</span>
           </Link>
         </div>
       )}

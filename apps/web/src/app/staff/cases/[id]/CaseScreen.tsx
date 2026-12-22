@@ -44,7 +44,7 @@ function Detail({ id, status }: { id: string; status: Status }) {
         <span className={st.ref}>{k.ref} · {klTime(k.createdAt)}</span>
         <h1 className={ws.title}>{k.subject}</h1>
         {k.student && (k.student.name || k.student.matric) && (
-          <p className={st.meta}>From {k.student.name ?? 'a student'}{k.student.matric ? <> · <span dir="ltr">{k.student.matric}</span></> : null}</p>
+          <p className={st.meta}>From {k.student.name ?? 'a student'}{k.student.matric ? <> · <span dir="ltr">{k.student.matric}</span></> : null}{k.student.faculty ? ` · ${k.student.faculty}` : null}</p>
         )}
         <div className={s.actions}>
           <StatusChip tone={CASE_TONE[k.status] ?? 'neutral'}>{CASE_LABEL[k.status] ?? k.status}</StatusChip>

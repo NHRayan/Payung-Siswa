@@ -3,7 +3,7 @@
 // Roadmap ready: key dates, documents to bring, costs and reminders, plus the summary email.
 import { useEffect, useState, type FormEvent } from 'react'
 import { useTranslations, useLocale } from 'next-intl'
-import { CalendarPlus, Mail, ArrowRight, ExternalLink, Check, Plus, Trash2, MailCheck, Info } from 'lucide-react'
+import { CalendarPlus, Mail, ArrowRight, Check, Plus, Trash2, MailCheck, Info } from 'lucide-react'
 import { addDays, isValidDay } from '@payung/engine'
 import { Link } from '@/i18n/navigation'
 import { Sheet } from '@/components/Sheet'
@@ -160,10 +160,10 @@ export function RoadmapScreen() {
         <section className={styles.card} aria-labelledby="bring">
           <div className={styles.cardHead}>
             <h2 id="bring" className={styles.cardTitle}>{t('bring.title')}</h2>
-            <a href={SOURCES.letterForm} target="_blank" rel="noopener noreferrer" className={styles.linkBtn}>
+            <Link href="/requests/new/letter" className={styles.linkBtn}>
               {t('bring.letters')}
-              <ExternalLink size={14} strokeWidth={2} aria-hidden="true" />
-            </a>
+              <ArrowRight size={14} strokeWidth={2} aria-hidden="true" className={styles.flip} />
+            </Link>
           </div>
           <ul className={styles.rows}>
             {BRING.map((k) => (

@@ -7,6 +7,18 @@ const g = (f: Omit<Fact, 'url' | 'kind'>): Fact => ({ ...f, url: null, kind: 'gu
 
 export const GUIDE: Fact[] = [
   g({
+    id: 'app-faculties', title: 'Payung for MJIIT and FAI students', intents: ['app', 'academic'],
+    text: 'Payung serves international students at UTM Kuala Lumpur in MJIIT and in the Faculty of Artificial Intelligence (FAI). Your faculty follows from the programme in your profile (Settings, then Edit). It decides your Academic links, which academic office handles your letters, and where concerns go: MJIIT Care for MJIIT, FAI Feedback & Enquiries for FAI.',
+    keywords: ['faculty', 'fai', 'mjiit', 'artificial intelligence', 'industrial design', 'change programme', 'my faculty'],
+    phrases: ['can fai students use payung', 'how do I change my faculty', 'is payung only for mjiit'],
+  }),
+  g({
+    id: 'app-concern', title: 'Raising a concern in Payung', intents: ['app', 'care'],
+    text: 'Go to New request, then Raise a concern, complaint or suggestion (also on Offices). Choose what it is and what it is about, add a short subject, where and when, what happened and what would help. Payung shows the email, then opens it in your email app addressed to your faculty channel (MJIIT Care or FAI Feedback & Enquiries). Payung does not send or keep it, and can remind you to follow up after 7 working days.',
+    keywords: ['raise a concern', 'complaint', 'complain', 'suggestion', 'report a problem', 'mjiit care', 'feedback to faculty'],
+    phrases: ['how do I make a complaint', 'how do I contact mjiit care', 'where do I report a broken aircon'],
+  }),
+  g({
     id: 'app-ask-nhr', title: 'What NHR can do', intents: ['app'],
     text: 'NHR answers from checked facts about your student pass, documents, fees, offices, health care, academic links and how Payung works. It works out your own renewal dates from the expiry you saved. Longer "why" or "what if" questions get an AI explanation built only from those facts. When NHR is not sure, tap "Ask a person" and the right office replies.',
     keywords: ['nhr', 'assistant', 'who are you', 'what can you do', 'help', 'ai', 'chatbot', 'bot'],
@@ -50,13 +62,13 @@ export const GUIDE: Fact[] = [
   }),
   g({
     id: 'app-letter', title: 'Requesting a verification letter in Payung', intents: ['app', 'letters'],
-    text: 'Go to New request, then Request a verification letter. Pick the letters (student status, attendance), the purpose and who it is for. Payung fills your details and opens the official MJIIT form; copy each answer across, submit it, then tell Payung you sent it so it can track the 3 working days.',
+    text: 'Go to New request, then Request a verification letter. Pick the letters (student status, attendance), the purpose and who it is for. Payung fills your details and opens your faculty route: the official MJIIT form for MJIIT students (copy each answer across, submit it, then tell Payung you sent it, and it tracks the 3 working days), or a ready email to the FAI academic office for FAI students.',
     keywords: ['request letter', 'letter in payung', 'track letter', 'mjiit form', 'bank letter', 'embassy letter'],
     phrases: ['how do I request a letter in payung', 'where is my letter'],
   }),
   g({
     id: 'app-offices', title: 'Offices page', intents: ['app', 'offices'],
-    text: 'Offices shows each office with its hours and whether it is open right now in Kuala Lumpur time, plus buttons to call, email or get directions. It includes UTM International, the MJIIT Academic Office, PKU, UTMDigital and the libraries.',
+    text: 'Offices shows each office with its hours and whether it is open right now in Kuala Lumpur time, plus buttons to call, email or get directions. It includes UTM International, the MJIIT and FAI academic offices (your own faculty first), PKU, UTMDigital and the libraries.',
     keywords: ['offices page', 'open now', 'directions', 'map', 'call', 'is it open'],
     phrases: ['is utm international open now', 'how do I get to menara razak'],
   }),

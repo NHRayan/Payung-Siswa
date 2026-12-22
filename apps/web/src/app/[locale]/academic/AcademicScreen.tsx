@@ -7,14 +7,15 @@ import { useTranslations } from 'next-intl'
 import { Search, CalendarDays, FileSignature, BookOpen, Laptop, Users, ArrowRight, Sparkles, KeyRound, Clock } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { useStore } from '@/lib/useStore'
-import { ACADEMIC, ACADEMIC_QUICK, ACADEMIC_SECTIONS, ALL_ACADEMIC_LINKS, SOFTWARE, type AcademicSection } from '@/lib/campus'
+import { ACADEMIC, ACADEMIC_QUICK, ACADEMIC_SECTIONS, ALL_ACADEMIC_LINKS, SOFTWARE, forFaculty, type AcademicSection } from '@/lib/campus'
+import { facultyOf } from '@/lib/faculty'
 import { LinkRow } from './AcademicParts'
 import { act } from '@/lib/usage'
 import ws from '@/styles/workspace.module.css'
 import s from '@/styles/academic.module.css'
 
 export const SECTION_ICON: Record<AcademicSection, typeof BookOpen> = { semester: CalendarDays, forms: FileSignature, guides: BookOpen, software: Laptop, people: Users }
-const QUICK_ICON = { letter: Sparkles, register: KeyRound, timetable: Clock, calendar: CalendarDays } as const
+const QUICK_ICON: Record<string, typeof BookOpen> = { letter: Sparkles, register: KeyRound, timetable: Clock, calendar: CalendarDays, faiDates: Clock, faiCalendar: CalendarDays }
 
 export function AcademicScreen() {
   const t = useTranslations('academic')
@@ -22,7 +23,8 @@ export function AcademicScreen() {
   const { profile } = useStore()
   const [q, setQ] = useState('')
   const needle = q.trim().toLowerCase()
-  const visible = ALL_ACADEMIC_LINKS.filter((l) => !l.newStudents || profile?.stage !== 'continuing')
+  const faculty = facultyOf(profile?.programme)
+  const visible = ALL_ACADEMIC_LINKS.filter(forFaculty(faculty)).filter((l) => !l.newStudents || profile?.stage !== 'continuing')
   const results = needle ? visible.filter((l) => `${t(`links.${l.key}.title`)} ${t(`links.${l.key}.sub`)} ${t(`kinds.${l.kind}`)}`.toLowerCase().includes(needle)) : []
   const count = (sec: AcademicSection) => (sec === 'software' ? SOFTWARE.length : ACADEMIC.find((a) => a.section === sec)?.links.filter((l) => visible.includes(l)).length ?? 0)
 
@@ -49,9 +51,10 @@ export function AcademicScreen() {
       ) : (
         <>
           <ul className={s.quick} aria-label={t('quickTitle')}>
-            {ACADEMIC_QUICK.map((k) => {
-              const l = visible.find((x) => x.key === k)!
-              const Icon = QUICK_ICON[k]
+            {ACADEMIC_QUICK[faculty].map((k) => {
+              const l = visible.find((x) => x.key === k)
+              if (!l) return null
+              const Icon = QUICK_ICON[k] ?? BookOpen
               const inner = (<><span className={s.quickIcon}><Icon size={22} strokeWidth={1.6} aria-hidden="true" /></span><b>{t(`links.${k}.title`)}</b><small>{t(`links.${k}.sub`)}</small></>)
               return (
                 <li key={k}>
