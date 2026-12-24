@@ -1,6 +1,7 @@
 // Author: Nahid Hasan Rayan (NHR)
 // How Payung itself works. These describe the app's own features, so they need no official
 // source; they are shown as "Payung guide". Keep them in step with the screens they describe.
+import { FEATURES } from '@/lib/features'
 import type { Fact } from './facts'
 
 const g = (f: Omit<Fact, 'url' | 'kind'>): Fact => ({ ...f, url: null, kind: 'guide' })
@@ -50,7 +51,9 @@ export const GUIDE: Fact[] = [
   }),
   g({
     id: 'app-requests', title: 'Making a request', intents: ['app', 'requests'],
-    text: 'Tap New request and choose: visit UTM International (15 minutes, in person), talk to an International Student Society representative (20 minutes, online or on campus), ask a question in writing (reply in 1 to 2 working days), or request a verification letter. Before sending you see exactly what is shared. Follow every request in Requests.',
+    text: FEATURES.officeVisits
+      ? 'Tap New request and choose: visit UTM International (15 minutes, in person), talk to an International Student Society representative (20 minutes, online or on campus), ask a question in writing (reply in 1 to 2 working days), request a verification letter, or raise a concern with your faculty. Before sending you see exactly what is shared. Follow every request in Requests.'
+      : 'Tap New request and choose: talk to an International Student Society representative (20 minutes, online or on campus), ask a question in writing (reply in 1 to 2 working days), request a verification letter, or raise a concern with your faculty. Booking a visit to UTM International through Payung is not available yet: walk in during counter hours (see Offices) or email isckl@utm.my. Before sending you see exactly what is shared. Follow every request in Requests.',
     keywords: ['book', 'booking', 'appointment', 'visit', 'request', 'new request', 'society', 'representative', 'talk to someone', 'ask a person', 'ask a question'],
     phrases: ['how do I book an appointment', 'can I talk to someone', 'how do I contact utm international'],
   }),

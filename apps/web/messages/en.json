@@ -776,7 +776,7 @@
       "b2": "Know exactly what to bring",
       "b2body": "Step-by-step checklists, each linked to its source.",
       "b3": "Reach the right people",
-      "b3body": "Book UTM International or a Society representative and follow every request to the end.",
+      "b3body": "Talk to a Society representative, ask a question, raise a concern and follow every request to the end.",
       "foot": "Unofficial planning aid for international students at UTM Kuala Lumpur."
     },
     "steps": {
@@ -963,7 +963,7 @@
       "r02": "Submit too late and you pay RM154 for a Special Pass.",
       "c02": "A safe start date, a target date and reminders a week ahead.",
       "r03": "Offices close for lunch, and for longer on Fridays.",
-      "c03": "Live opening hours and bookable counter visits.",
+      "c03": "Live opening hours, so you arrive while the counter is open.",
       "r04": "When you are sick at night, you do not know which hospital takes your insurance.",
       "c04": "Care now: three questions, then the nearest panel hospital."
     },
@@ -979,7 +979,7 @@
       },
       "done": {
         "title": "Get it done",
-        "body": "Request letters, book the counter and get reminded before every deadline."
+        "body": "Request letters, check counter hours and get reminded before every deadline."
       }
     },
     "privacy": {
@@ -1324,7 +1324,8 @@
       "book": "Book UTM International",
       "ask": "Ask NHR about this",
       "askPrompt": "Help me with this renewal step: {step}",
-      "source": "Source:"
+      "source": "Source:",
+      "hours": "See counter hours"
     },
     "health": {
       "add": "Add date",
@@ -1502,7 +1503,8 @@
       "lead": "Ask NHR what to do, or ask a person at UTM International.",
       "ask": "Ask NHR",
       "prompt": "I am missing a document for my student pass renewal. What should I do?"
-    }
+    },
+    "hours": "See counter hours"
   },
   "requests": {
     "title": "Requests",
@@ -1516,7 +1518,7 @@
       "letter": "Letters"
     },
     "loading": "Loading your requests…",
-    "empty": "No requests yet. Book a visit, ask a question or request a letter, and follow it here.",
+    "empty": "No requests yet. Ask a question, request a letter or talk to a Society representative, and follow it here.",
     "emptyFilter": "Nothing here yet.",
     "signIn": "Sign in",
     "kind": {
@@ -2068,7 +2070,8 @@
     "website": "Website",
     "note": "Hours shown in Kuala Lumpur time. Public holidays may differ. Student services are at the Level 2 counter in Menara Razak.",
     "askOffice": "Not published. Call or email first",
-    "concern": "Raise a concern"
+    "concern": "Raise a concern",
+    "walkIn": "Walk in during counter hours. Online booking is not available yet."
   },
   "medical": {
     "title": "Medical",
@@ -2642,7 +2645,7 @@
       },
       "offices": {
         "title": "Offices, open or closed",
-        "body": "Live hours for UTM International, MJIIT, FAI and the Health Centre. Book a visit and follow it to the end."
+        "body": "Live hours for UTM International, MJIIT, FAI and the Health Centre, with directions and what to bring."
       },
       "care": {
         "title": "Care when you need it",
@@ -2700,7 +2703,7 @@
       },
       "offices": {
         "title": "Offices, open or closed",
-        "body": "Live hours for UTM International, MJIIT, FAI and the Health Centre. Book a visit and follow it to the end."
+        "body": "Live hours for UTM International, MJIIT, FAI and the Health Centre, with directions and what to bring."
       },
       "care": {
         "title": "Care at night",
@@ -2848,7 +2851,7 @@
       },
       "newRequest": {
         "label": "New request",
-        "hint": "Book a visit or ask a question"
+        "hint": "Ask a question, request a letter or raise a concern"
       },
       "letter": {
         "label": "Verification letter",

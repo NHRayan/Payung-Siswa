@@ -9,6 +9,7 @@ import { StatusChip } from '@/components/canopy/Canopy'
 import { OFFICES, telHref, type Office } from '@/lib/campus'
 import { facultyOf, type Faculty } from '@/lib/faculty'
 import { useStore } from '@/lib/useStore'
+import { FEATURES } from '@/lib/features'
 import { OFFICE_HOURS, openState, shortTime } from '@/lib/officeHours'
 import ws from '@/styles/workspace.module.css'
 import s from '@/styles/p3.module.css'
@@ -77,7 +78,8 @@ export function OfficesScreen() {
                 ))}
               </dl>
               <div className={s.actions}>
-                {o.action && <Link href={ACTION_HREF[o.action]} className={ws.btnPrimary}>{t(`actions.${o.action}`)}</Link>}
+                {o.action && (o.action !== 'book' || FEATURES.officeVisits) && <Link href={ACTION_HREF[o.action]} className={ws.btnPrimary}>{t(`actions.${o.action}`)}</Link>}
+                {o.action === 'book' && !FEATURES.officeVisits && <span className={ws.cardSub}>{t('walkIn')}</span>}
                 {o.faculty && <Link href="/requests/new/concern" className={ws.btn}><MessageSquareWarning size={16} aria-hidden="true" />{t('concern')}</Link>}
                 {o.phone && <a href={telHref(o.phone)} className={ws.btn}><Phone size={16} aria-hidden="true" />{o.phoneLabel}</a>}
                 {o.email && <a href={`mailto:${o.email}`} className={ws.btn}><Mail size={16} aria-hidden="true" />{t('email')}</a>}

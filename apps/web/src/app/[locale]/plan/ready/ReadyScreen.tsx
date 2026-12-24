@@ -1,6 +1,7 @@
 // Author: Nahid Hasan Rayan (NHR)
 'use client'
 // Ready to submit: the counter checklist in the order UTM International checks it.
+import { FEATURES } from '@/lib/features'
 import { useTranslations, useLocale } from 'next-intl'
 import { Printer, CalendarCheck, MessageCircle, CircleCheck } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
@@ -32,7 +33,7 @@ export function ReadyScreen() {
         </div>
         <div className={`${styles.actions} ${styles.noPrint}`}>
           <button type="button" className={styles.btn} onClick={() => window.print()}><Printer size={16} aria-hidden="true" />{t('print')}</button>
-          <Link href="/requests/new" className={styles.btnPrimary}><CalendarCheck size={16} aria-hidden="true" />{t('book')}</Link>
+          <Link href={FEATURES.officeVisits ? '/requests/new' : '/offices'} className={styles.btnPrimary}><CalendarCheck size={16} aria-hidden="true" />{t(FEATURES.officeVisits ? 'book' : 'hours')}</Link>
         </div>
       </header>
 

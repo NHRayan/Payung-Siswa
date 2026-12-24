@@ -104,6 +104,12 @@ describe('student appointments', () => {
     const { idempotencyKey: _k, ...noKey } = book
     expect((await bookPOST(post('/api/v1/appointments', noKey))).status).toBe(400)
   })
+  it('refuses UTM International visits while office visits are switched off', async () => {
+    state.rows = [{ role: 'utm_staff' }]
+    const res = await bookPOST(post('/api/v1/appointments', book))
+    expect(res.status).toBe(403)
+    expect(state.calls.some((c) => c.text.includes('private.book_appointment'))).toBe(false)
+  })
   it('answers 409 with a reason when the slot was just taken', async () => {
     state.dbError = { code: 'P0001', message: 'SLOT_FULL' }
     const res = await bookPOST(post('/api/v1/appointments', book))

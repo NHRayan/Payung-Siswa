@@ -11,6 +11,7 @@ import { useNhr } from '@/components/NhrSheet'
 import { usePlan, gaugeFor } from '@/lib/usePlan'
 import { STEPS, SOURCES, type StepId, type Phase } from '@/lib/renewal'
 import { facultyOf } from '@/lib/faculty'
+import { FEATURES } from '@/lib/features'
 import { readStore } from '@/lib/repo'
 import { setRenewalStep } from '@/lib/repo'
 import { dayLabel } from '@/lib/format'
@@ -144,7 +145,7 @@ export function PlanScreen() {
             {step.id === 'pay_fee' && <a href={SOURCES.payhub} target="_blank" rel="noopener noreferrer" className={styles.btn}>payhub.utm.my<ExternalLink size={14} aria-hidden="true" /></a>}
             {step.id === 'myutm_docs' && <a href={SOURCES.myutm} target="_blank" rel="noopener noreferrer" className={styles.btn}>MyUTM<ExternalLink size={14} aria-hidden="true" /></a>}
             {step.where && MAPS[step.where] && <a href={placeMap(step.where)} target="_blank" rel="noopener noreferrer" className={styles.btn}><MapPin size={16} aria-hidden="true" />{t('detail.directions')}</a>}
-            {step.id === 'submit' && <Link href="/requests/new" className={styles.btn}>{t('detail.book')}</Link>}
+            {step.id === 'submit' && <Link href={FEATURES.officeVisits ? '/requests/new' : '/offices'} className={styles.btn}>{t(FEATURES.officeVisits ? 'detail.book' : 'detail.hours')}</Link>}
             <button type="button" className={styles.btn} onClick={() => openNhr(null, t('detail.askPrompt', { step: t(`steps.${step.id}.title`) }))}>
               <MessageCircle size={16} aria-hidden="true" />{t('detail.ask')}
             </button>

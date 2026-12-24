@@ -151,7 +151,7 @@ const NEXT: Partial<Record<Intent, string[]>> = {
   medical: ['Is PKU open now?', 'Where do I go at night?'],
   passport: ['Do I copy all passport pages?', 'What if my passport is expiring?'],
   reminders: ['How do I test notifications?', 'What reminders will I get?'],
-  requests: ['What does Requested mean?', 'How do I book a visit?'],
+  requests: ['What does Requested mean?', 'When is UTM International open?'],
   academic: ['How do I register for courses?', 'Where is my timetable?'],
   app: ['How do I add my documents?', 'Is my data safe?'],
   privacy: ['Does the AI see my passport?', 'How do I download my data?'],
