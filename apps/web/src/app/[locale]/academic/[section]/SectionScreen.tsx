@@ -6,7 +6,8 @@ import { useTranslations } from 'next-intl'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { useStore } from '@/lib/useStore'
-import { ACADEMIC, ACADEMIC_SECTIONS, OLDER_HANDBOOKS, type AcademicSection } from '@/lib/campus'
+import { ACADEMIC, ACADEMIC_SECTIONS, OLDER_HANDBOOKS, forFaculty, type AcademicSection } from '@/lib/campus'
+import { facultyOf } from '@/lib/faculty'
 import { LinkRow, SoftwareGrid } from '../AcademicParts'
 import { SECTION_ICON } from '../AcademicScreen'
 import ws from '@/styles/workspace.module.css'
@@ -16,7 +17,8 @@ export function SectionScreen({ section }: { section: AcademicSection }) {
   const t = useTranslations('academic')
   const { profile } = useStore()
   const Icon = SECTION_ICON[section]
-  const links = (ACADEMIC.find((a) => a.section === section)?.links ?? []).filter((l) => !l.newStudents || profile?.stage !== 'continuing')
+  const faculty = facultyOf(profile?.programme)
+  const links = (ACADEMIC.find((a) => a.section === section)?.links ?? []).filter(forFaculty(faculty)).filter((l) => !l.newStudents || profile?.stage !== 'continuing')
 
   return (
     <div className={ws.page}>
@@ -38,7 +40,7 @@ export function SectionScreen({ section }: { section: AcademicSection }) {
         ) : (
           <ul className={s.rows}>{links.map((l) => <li key={l.key}><LinkRow l={l} /></li>)}</ul>
         )}
-        {section === 'guides' && (
+        {section === 'guides' && faculty === 'MJIIT' && (
           <details className={s.older}>
             <summary>{t('older')}</summary>
             <ul className={s.rows}>

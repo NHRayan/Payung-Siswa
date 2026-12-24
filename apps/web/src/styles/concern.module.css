@@ -1,0 +1,23 @@
+/* Author: Nahid Hasan Rayan (NHR) */
+/* Raise a concern: faculty channel (MJIIT Care, FAI Feedback & Enquiries). */
+.hero { position: relative; }
+.kicker {
+  display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px;
+  background: var(--canopy); color: var(--on-night); font-size: 12.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+}
+.form { display: flex; flex-direction: column; gap: 20px; }
+.two { display: grid; gap: 16px; }
+@media (min-width: 700px) { .two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.optional { font-weight: 400; color: var(--txt-muted); font-size: 13px; }
+.check { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--otl-subtle); border-radius: var(--radius-control); cursor: pointer; }
+.check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--canopy); flex: none; }
+.check span { display: grid; gap: 2px; }
+.check small { color: var(--txt-muted); font-size: 13px; }
+.preview { display: flex; flex-direction: column; gap: 14px; }
+.mail { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; font-size: 14px; }
+.mail dt { color: var(--txt-muted); }
+.mail dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.body {
+  margin: 0; padding: 14px 16px; border-radius: var(--radius-control); background: var(--bg-canvas); border: 1px solid var(--otl-subtle);
+  font: inherit; font-size: 14px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 360px; overflow: auto;
+}

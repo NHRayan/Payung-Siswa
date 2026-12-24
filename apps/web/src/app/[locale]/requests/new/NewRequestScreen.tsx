@@ -5,8 +5,9 @@
 import { act } from '@/lib/usage'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslations, useLocale } from 'next-intl'
-import { Building2, Users, MessageSquareText, FileText, ChevronRight, ArrowLeft, CircleCheck, Lock } from 'lucide-react'
+import { Building2, Users, MessageSquareText, FileText, ChevronRight, ArrowLeft, CircleCheck, Lock, MessageSquareWarning } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
+import { FEATURES } from '@/lib/features'
 import { StatusChip } from '@/components/canopy/Canopy'
 import { useStore } from '@/lib/useStore'
 import { useAppointmentTypes, useSlots, useOpenCase, useBook, newKey, sharedLines, errorKey, type Slot } from '@/lib/requests'
@@ -133,7 +134,7 @@ export function NewRequestScreen() {
 
       {current === 'what' && (
         <div className={s.choices}>
-          {([['visit', Building2], ['society', Users], ['question', MessageSquareText]] as const).map(([k, Icon]) => (
+          {([['visit', Building2], ['society', Users], ['question', MessageSquareText]] as const).filter(([k]) => k !== 'visit' || FEATURES.officeVisits).map(([k, Icon]) => (
             <button key={k} type="button" className={s.choice} aria-pressed={kind === k} onClick={() => { setKind(k); setTopic(null); setSlot(null); setStep(1) }}>
               <span className={s.choiceIcon}><Icon size={22} strokeWidth={1.75} aria-hidden="true" /></span>
               <span className={s.choiceTitle}>{t(`kinds.${k}.title`)}</span>
@@ -146,6 +147,12 @@ export function NewRequestScreen() {
             <span className={s.choiceTitle}>{t('kinds.letter.title')}</span>
             <ChevronRight size={18} aria-hidden="true" className={s.chev} />
             <span className={s.choiceSub}>{t('kinds.letter.sub')}</span>
+          </Link>
+          <Link href="/requests/new/concern" className={s.choice}>
+            <span className={s.choiceIcon}><MessageSquareWarning size={22} strokeWidth={1.75} aria-hidden="true" /></span>
+            <span className={s.choiceTitle}>{t('kinds.concern.title')}</span>
+            <ChevronRight size={18} aria-hidden="true" className={s.chev} />
+            <span className={s.choiceSub}>{t('kinds.concern.sub')}</span>
           </Link>
         </div>
       )}

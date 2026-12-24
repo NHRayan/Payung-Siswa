@@ -1,6 +1,7 @@
 // Author: Nahid Hasan Rayan (NHR)
 'use client'
 // One inbox for appointments, questions and letters, on the existing cases and appointments APIs.
+import { facultyOf } from './faculty'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { ApiError, NetworkError } from './api'
 import type { Profile } from './repo'
@@ -120,7 +121,7 @@ export const STATUS_TONE: Record<ShownStatus, 'ok' | 'soon' | 'late' | 'neutral'
 /** The lines a student explicitly shares with the office, shown to them before sending. */
 export function sharedLines(p: Profile | null): string[] {
   if (!p) return []
-  return [`Name: ${p.displayName}`, `Matric: ${p.matricNo}`, `Programme: ${p.programme}`]
+  return [`Name: ${p.displayName}`, `Matric: ${p.matricNo}`, `Programme: ${p.programme}`, `Faculty: ${facultyOf(p.programme)}`]
 }
 
 export function errorKey(e: unknown): 'signin' | 'offline' | 'tooMany' | 'generic' {

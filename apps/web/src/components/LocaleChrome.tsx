@@ -8,6 +8,7 @@ import { Providers } from '@/components/Providers'
 import { ConsentSheet } from '@/components/ConsentSheet'
 import { PwaRuntime } from '@/components/pwa'
 import { CatHost } from '@/components/pets/WalkingCat'
+import { FacultyMessages } from '@/components/FacultyMessages'
 import { PRIVACY_VERSION } from '@/lib/repo'
 import { view } from '@/lib/usage'
 import styles from '@/styles/locale-chrome.module.css'
@@ -59,13 +60,13 @@ export function LocaleChrome({ children, locale, staging, skipLabel }: LocaleChr
   if (isFocus) {
     return (
       <Providers>
-        <>
+        <FacultyMessages>
           <a href="#main" className="skip-link">{skipLabel}</a>
           <main id="main" className={styles.focusMain} tabIndex={-1}>
             {children}
           </main>
           <CatHost />
-        </>
+        </FacultyMessages>
       </Providers>
     )
   }
@@ -73,7 +74,7 @@ export function LocaleChrome({ children, locale, staging, skipLabel }: LocaleChr
   // App providers, local-store subscriptions, consent UI and PWA runtime mount only in the workspace.
   return (
     <Providers>
-      <>
+      <FacultyMessages>
         <a href="#main" className="skip-link">{skipLabel}</a>
         <AppShell locale={locale} staging={staging}>
           {children}
@@ -81,7 +82,7 @@ export function LocaleChrome({ children, locale, staging, skipLabel }: LocaleChr
         <ConsentSheet privacyVersion={PRIVACY_VERSION} remindersEnabled={false} />
         <PwaRuntime />
         <CatHost />
-      </>
+      </FacultyMessages>
     </Providers>
   )
 }

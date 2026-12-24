@@ -12,6 +12,8 @@ import { usePlan, gaugeFor, countdownKey } from '@/lib/usePlan'
 import { docHealth, STEPS, SOURCES, type StepId } from '@/lib/renewal'
 import { setRenewalStep, snoozeNextStep } from '@/lib/repo'
 import { OFFICE_HOURS, openState, shortTime } from '@/lib/officeHours'
+import { facultyOf } from '@/lib/faculty'
+import { useStore } from '@/lib/useStore'
 import { dayLabel, longDayLabel } from '@/lib/format'
 import { useCases, useAppointments, kindOf, shownStatus, STATUS_TONE } from '@/lib/requests'
 import { NightLayers } from '@/components/ui/night-field'
@@ -155,7 +157,7 @@ function NextStepHero({ plan, today, next, snoozed }: { plan: NonNullable<Return
   const value = String(plan.countdown.days)
   const unit = t(`gauge.${ck}`, { n: plan.countdown.days })
   const doIt = next === 'letters'
-    ? <a href={SOURCES.letterForm} target="_blank" rel="noopener noreferrer" className={styles.btnRain}>{t('hero.doIt')}<ArrowRight size={16} aria-hidden="true" className={styles.flip} /></a>
+    ? <Link href="/requests/new/letter" className={styles.btnRain}>{t('hero.doIt')}<ArrowRight size={16} aria-hidden="true" className={styles.flip} /></Link>
     : next === 'pay_fee'
       ? <a href={SOURCES.payhub} target="_blank" rel="noopener noreferrer" className={styles.btnRain}>{t('hero.doIt')}<ArrowRight size={16} aria-hidden="true" className={styles.flip} /></a>
       : <Link href={next ? `/plan?step=${next}` : '/plan'} className={styles.btnRain}>{t('hero.doIt')}<ArrowRight size={16} aria-hidden="true" className={styles.flip} /></Link>
@@ -227,6 +229,8 @@ function OpenNow() {
     return () => clearInterval(id)
   }, [])
   const days = t.raw('days') as string[]
+  // FAI publishes no counter hours, so FAI students do not see the MJIIT office as their own.
+  const faculty = facultyOf(useStore().profile?.programme)
   return (
     <section className={styles.card} aria-labelledby="open-now">
       <div className={styles.cardHead}>
@@ -234,7 +238,7 @@ function OpenNow() {
         <Link href="/offices" className={styles.linkBtn}>{t('open.all')}</Link>
       </div>
       <ul className={styles.rows}>
-        {OFFICE_HOURS.filter((o) => o.home).map((o) => {
+        {OFFICE_HOURS.filter((o) => o.home && !(o.id === 'mjiit-office' && faculty === 'FAI')).map((o) => {
           const s = now === null ? null : openState(o, now)
           return (
             <li key={o.id} className={styles.row}>

@@ -13,6 +13,7 @@ import { useOffline } from '@/components/Offline'
 import { useNhr } from '@/components/NhrSheet'
 import { PayungMark, Wordmark } from '@/components/canopy/Canopy'
 import { useStore } from '@/lib/useStore'
+import { facultyOf } from '@/lib/faculty'
 import { CommandPalette, usePaletteShortcut } from './CommandPalette'
 import { PushSync } from '@/components/PushSync'
 import { useStaffAccess } from '@/lib/useStaffAccess'
@@ -99,7 +100,7 @@ export function AppShell({ children, locale, staging }: { children: ReactNode; l
             <span className={styles.avatar} aria-hidden="true">{initials(profile?.displayName ?? '')}</span>
             <span className={styles.profileText}>
               <span className={styles.profileName}>{profile?.displayName ?? t('yourProfile')}</span>
-              <span className={styles.profileMeta}>{profile ? `${profile.programme} · ${t(`stage.${profile.stage}`)}` : t('finishSetup')}</span>
+              <span className={styles.profileMeta}>{profile ? `${facultyOf(profile.programme)} · ${profile.programme} · ${t(`stage.${profile.stage}`)}` : t('finishSetup')}</span>
             </span>
           </Link>
           <p className={styles.madeBy}>{t('madeBy')} · © 2026</p>

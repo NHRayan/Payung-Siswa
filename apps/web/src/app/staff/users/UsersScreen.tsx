@@ -12,9 +12,9 @@ import ws from '@/styles/workspace.module.css'
 import c from '@/styles/control.module.css'
 import p from '@/styles/people.module.css'
 
-type Filter = 'all' | 'today' | 'week' | 'month' | 'dormant' | 'never' | 'staff' | 'suspended'
+type Filter = 'all' | 'today' | 'week' | 'month' | 'dormant' | 'never' | 'staff' | 'suspended' | 'mjiit' | 'fai'
 type Role = Person['role']
-const FILTERS: Array<[Filter, string]> = [['all', 'Everyone'], ['today', 'Active today'], ['week', 'This week'], ['month', 'This month'], ['dormant', 'Inactive 30+ days'], ['never', 'Never active'], ['staff', 'Staff and admins'], ['suspended', 'Suspended']]
+const FILTERS: Array<[Filter, string]> = [['all', 'Everyone'], ['today', 'Active today'], ['week', 'This week'], ['month', 'This month'], ['dormant', 'Inactive 30+ days'], ['never', 'Never active'], ['staff', 'Staff and admins'], ['suspended', 'Suspended'], ['mjiit', 'MJIIT'], ['fai', 'FAI']]
 const ROLE: Record<Role, string> = { admin: 'Admin', iss: 'Society representative', utm_staff: 'UTM International staff', student: 'Student' }
 const ROLE_SHORT: Record<Role, string> = { admin: 'Admin', iss: 'Society rep', utm_staff: 'UTM staff', student: 'Student' }
 
@@ -135,6 +135,7 @@ function PersonPanel({ id, me, offices, onMsg }: { id: string; me: Status; offic
       <dl className={p.facts}>
         <div><dt>Email</dt><dd dir="ltr">{u.email}</dd></div>
         <div><dt>Matric</dt><dd dir="ltr">{u.matric ?? '—'}</dd></div>
+        <div><dt>Faculty</dt><dd>{u.faculty ?? 'Not set yet'}</dd></div>
         <div><dt>Joined</dt><dd>{klTime(u.joinedAt)}</dd></div>
         <div><dt>Last active</dt><dd>{u.lastActiveAt ? klTime(u.lastActiveAt) : 'Never'}</dd></div>
         <div><dt>Last sign-in</dt><dd>{u.lastSignInAt ? klTime(u.lastSignInAt) : 'Never'}</dd></div>
@@ -270,7 +271,7 @@ function People({ me }: { me: Status }) {
                 <span className={p.avatar} aria-hidden="true">{(u.name ?? u.email).slice(0, 1).toUpperCase()}</span>
                 <span className={p.who}>
                   <b>{u.name ?? u.email}</b>
-                  <small dir="ltr">{u.name ? u.email : ''}{u.matric ? `${u.name ? ' · ' : ''}${u.matric}` : ''}</small>
+                  <small dir="ltr">{u.name ? u.email : ''}{u.matric ? `${u.name ? ' · ' : ''}${u.matric}` : ''}{u.faculty ? ` · ${u.faculty}` : ''}</small>
                 </span>
                 <span className={p.role} data-role={u.role}>{ROLE_SHORT[u.role]}</span>
                 <span className={p.stat}><b title={u.lastActiveAt ? klTime(u.lastActiveAt) : undefined}>{lastActive(u.lastActiveAt)}</b><small>last active</small></span>

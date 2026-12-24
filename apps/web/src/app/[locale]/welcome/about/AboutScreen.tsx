@@ -9,6 +9,7 @@ import { CONSENT_SCHEMA_VERSION } from '@payung/contract'
 import { Link, useRouter, usePathname } from '@/i18n/navigation'
 import { LegalSheet } from '@/components/legal/LegalSheet'
 import { OnboardingFrame } from '@/components/onboarding/OnboardingFrame'
+import { FACULTIES, FACULTY_PROGRAMMES, facultyOf, pushFaculty, type Faculty } from '@/lib/faculty'
 import { PROGRAMME_CODES, STUDY_STAGES, PRIVACY_VERSION, readStore, setProfile, setConsent, type Profile } from '@/lib/repo'
 import styles from '@/styles/onboarding.module.css'
 
@@ -20,6 +21,7 @@ type Draft = {
   step: 'about' | 'privacy'
   displayName: string
   matricNo: string
+  faculty: Faculty | ''
   programme: string
   stage: string
   emailReminders: boolean
@@ -29,7 +31,7 @@ type Draft = {
 }
 
 const EMPTY: Draft = {
-  step: 'about', displayName: '', matricNo: '', programme: '', stage: '',
+  step: 'about', displayName: '', matricNo: '', faculty: '', programme: '', stage: '',
   emailReminders: true, saveToAccount: true, askAi: true, terms: false,
 }
 
@@ -40,7 +42,7 @@ function loadDraft(): Draft {
   } catch { /* unavailable */ }
   const p = readStore().profile
   return p
-    ? { ...EMPTY, displayName: p.displayName, matricNo: p.matricNo, programme: p.programme, stage: p.stage, ...p.prefs, terms: Boolean(p.termsAcceptedAt) }
+    ? { ...EMPTY, displayName: p.displayName, matricNo: p.matricNo, faculty: facultyOf(p.programme), programme: p.programme, stage: p.stage, ...p.prefs, terms: Boolean(p.termsAcceptedAt) }
     : EMPTY
 }
 
@@ -69,7 +71,8 @@ export function AboutScreen({ locale }: { locale: string }) {
   const errors = {
     displayName: !draft.displayName.trim(),
     matricNo: !MATRIC.test(draft.matricNo),
-    programme: !PROGRAMME_CODES.includes(draft.programme as Profile['programme']),
+    faculty: !draft.faculty,
+    programme: !PROGRAMME_CODES.includes(draft.programme as Profile['programme']) || (draft.faculty !== '' && facultyOf(draft.programme) !== draft.faculty),
     stage: !STUDY_STAGES.includes(draft.stage as Profile['stage']),
   }
   const aboutValid = !Object.values(errors).some(Boolean)
@@ -105,6 +108,7 @@ export function AboutScreen({ locale }: { locale: string }) {
       prefs: { emailReminders: draft.emailReminders, saveToAccount: draft.saveToAccount, askAi: draft.askAi },
     })
     setConsent({ analytics: true, assistantContext: draft.askAi, privacyVersion: PRIVACY_VERSION })
+    void pushFaculty(draft.programme)
     // Best effort: the account keeps the consent record when signed in. Offline or mock still continues.
     try {
       await fetch('/api/v1/consents', {
@@ -222,12 +226,26 @@ export function AboutScreen({ locale }: { locale: string }) {
           </p>
         </div>
 
+        <fieldset className={styles.field}>
+          <legend className={styles.label}>{t('about.faculty')}</legend>
+          <div className={styles.radioCards}>
+            {FACULTIES.map((f) => (
+              <label key={f} className={styles.radioCard}>
+                <input id={`faculty-${f}`} type="radio" name="faculty" value={f} checked={draft.faculty === f}
+                  onChange={() => setDraft((d) => ({ ...d, faculty: f, programme: facultyOf(d.programme) === f ? d.programme : '' }))} />
+                <span>{t(`about.faculties.${f}`)}</span>
+              </label>
+            ))}
+          </div>
+          {tried && errors.faculty && <p className={styles.error}>{t('about.facultyRequired')}</p>}
+        </fieldset>
+
         <div className={styles.field}>
           <label htmlFor="programme" className={styles.label}>{t('about.programme')}</label>
           <select id="programme" className={styles.input} value={draft.programme} onChange={(e) => set('programme', e.target.value)}
-            aria-invalid={tried && errors.programme}>
-            <option value="" disabled>{t('about.programmePick')}</option>
-            {PROGRAMME_CODES.map((code) => (
+            aria-invalid={tried && errors.programme} disabled={!draft.faculty}>
+            <option value="" disabled>{draft.faculty ? t('about.programmePick') : t('about.facultyFirst')}</option>
+            {(draft.faculty ? FACULTY_PROGRAMMES[draft.faculty] : PROGRAMME_CODES).map((code) => (
               <option key={code} value={code}>{code} · {t(`programmes.${code}`)}</option>
             ))}
           </select>

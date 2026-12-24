@@ -129,3 +129,16 @@ describe('learning', () => {
     expect(s1).toBeLessThan(s2)
   })
 })
+
+describe('faculty care and FAI', () => {
+  it('sends complaints to the faculty channels', () => {
+    const top = rank(new Knowledge([]), 'how do I make a complaint to MJIIT Care').map((s) => s.item.id)
+    expect(top.slice(0, 3)).toContain('mjiit-care')
+  })
+  it('understands Malay complaint words', () => {
+    expect(detectIntents('nak buat aduan pasal tandas rosak')).toContain('care')
+  })
+  it('knows the FAI office', () => {
+    expect(rank(new Knowledge([]), 'where is the FAI academic office')[0]!.item.id).toBe('fai-office')
+  })
+})

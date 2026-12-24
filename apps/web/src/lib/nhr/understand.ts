@@ -40,9 +40,12 @@ const SYNONYMS: Array<[RegExp, string]> = [
   [/\b(appt|appointment|booking|slot)\b/gi, 'book appointment'],
   [/\b(pw|pwd|passcode)\b/gi, 'password'],
   [/\b(ikad|i kad)\b/gi, 'i-kad'],
+  [/\b(aduan|rungutan)\b/gi, 'complaint'],
+  [/\b(cadangan)\b/gi, 'suggestion'],
 ]
 
 const INTENT_WORDS: Array<[Intent, RegExp]> = [
+  ['care', /\b(complain\w*|complaint|concern|suggestion|report (a |an )?(problem|issue)|broken|not working|mjiit ?care|unfair|harass\w*|grievance)\b/i],
   ['emergency', /\b(emergency|urgent help|ambulance|999|accident|bleeding|chest pain|can'?t breathe|cannot breathe|unconscious|danger|police|suicid\w*|kill myself|hurt myself|overdose)\b/i],
   ['travel', /\b(travel|trip|fly|flight|go home|go back|abroad|holiday|vacation|leave (the )?country|outside malaysia|balik kampung)\b/i],
   ['fees', /\b(fee|fees|pay|payment|cost|price|how much|rm\s?\d+|payhub|invoice|fine)\b/i],
@@ -148,12 +151,13 @@ const NEXT: Partial<Record<Intent, string[]>> = {
   medical: ['Is PKU open now?', 'Where do I go at night?'],
   passport: ['Do I copy all passport pages?', 'What if my passport is expiring?'],
   reminders: ['How do I test notifications?', 'What reminders will I get?'],
-  requests: ['What does Requested mean?', 'How do I book a visit?'],
+  requests: ['What does Requested mean?', 'When is UTM International open?'],
   academic: ['How do I register for courses?', 'Where is my timetable?'],
   app: ['How do I add my documents?', 'Is my data safe?'],
   privacy: ['Does the AI see my passport?', 'How do I download my data?'],
   account: ['I forgot my password', 'How do I change the language?'],
-  offices: ['Is UTM International open now?', 'Where is the MJIIT office?'],
+  offices: ['Is UTM International open now?', 'Where is the FAI office?'],
+  care: ['How do I email MJIIT Care?', 'How do FAI students give feedback?'],
 }
 
 export function suggestionsFor(intents: Intent[], asked: string): string[] {

@@ -1,6 +1,7 @@
 // Author: Nahid Hasan Rayan (NHR)
 'use client'
 // LocalRepository: localStorage, zod-validated, versioned schema + migrations, quota-safe.
+import { FACULTY_PROGRAMMES } from './faculty'
 import { z } from 'zod'
 import { DateStrSchema, ObligationTypeSchema, JourneyStepsSchema } from '@payung/contract'
 
@@ -21,7 +22,8 @@ const ObligationSchema = z.object({
 
 export type Obligation = z.infer<typeof ObligationSchema>
 
-export const PROGRAMME_CODES = ['SECJH', 'SCSEH', 'SMJCH', 'SMJEH', 'SMJMH'] as const
+/** Every programme Payung serves, MJIIT first then FAI (see lib/faculty.ts). */
+export const PROGRAMME_CODES = [...FACULTY_PROGRAMMES.MJIIT, ...FACULTY_PROGRAMMES.FAI] as const
 export const STUDY_STAGES = ['new', 'continuing', 'final'] as const
 
 // Onboarding answers stay on this device until the profile migration is approved (plan §8.2).

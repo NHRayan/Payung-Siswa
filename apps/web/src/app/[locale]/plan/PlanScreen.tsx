@@ -10,6 +10,9 @@ import { StatusChip, DateRail } from '@/components/canopy/Canopy'
 import { useNhr } from '@/components/NhrSheet'
 import { usePlan, gaugeFor } from '@/lib/usePlan'
 import { STEPS, SOURCES, type StepId, type Phase } from '@/lib/renewal'
+import { facultyOf } from '@/lib/faculty'
+import { FEATURES } from '@/lib/features'
+import { readStore } from '@/lib/repo'
 import { setRenewalStep } from '@/lib/repo'
 import { dayLabel } from '@/lib/format'
 import { buildEventsIcs, downloadIcs } from '@/lib/ics'
@@ -18,6 +21,10 @@ import js from '@/styles/journey.module.css'
 
 const PHASES: Phase[] = ['prepare', 'pay', 'collect']
 const MAPS: Partial<Record<string, string>> = { utmi: SOURCES.utmiMap, mjiit: SOURCES.mjiitMap }
+/** The letters step happens at the student's own faculty office: MJIIT Building, or Menara Razak for FAI. */
+function placeMap(where: string): string | undefined {
+  return where === 'mjiit' && facultyOf(readStore().profile?.programme) === 'FAI' ? SOURCES.utmiMap : MAPS[where]
+}
 
 export function PlanScreen() {
   const t = useTranslations('journey')
@@ -134,11 +141,11 @@ export function PlanScreen() {
             <button type="button" className={done.has(step.id) ? styles.btn : styles.btnPrimary} onClick={() => setRenewalStep(step.id, !done.has(step.id))}>
               <Check size={16} aria-hidden="true" />{done.has(step.id) ? t('detail.undo') : t('detail.mark')}
             </button>
-            {step.id === 'letters' && <a href={SOURCES.letterForm} target="_blank" rel="noopener noreferrer" className={styles.btn}>{t('detail.letters')}<ExternalLink size={14} aria-hidden="true" /></a>}
+            {step.id === 'letters' && <Link href="/requests/new/letter" className={styles.btn}>{t('detail.letters')}<ArrowRight size={14} aria-hidden="true" className={styles.flip} /></Link>}
             {step.id === 'pay_fee' && <a href={SOURCES.payhub} target="_blank" rel="noopener noreferrer" className={styles.btn}>payhub.utm.my<ExternalLink size={14} aria-hidden="true" /></a>}
             {step.id === 'myutm_docs' && <a href={SOURCES.myutm} target="_blank" rel="noopener noreferrer" className={styles.btn}>MyUTM<ExternalLink size={14} aria-hidden="true" /></a>}
-            {step.where && MAPS[step.where] && <a href={MAPS[step.where]} target="_blank" rel="noopener noreferrer" className={styles.btn}><MapPin size={16} aria-hidden="true" />{t('detail.directions')}</a>}
-            {step.id === 'submit' && <Link href="/requests/new" className={styles.btn}>{t('detail.book')}</Link>}
+            {step.where && MAPS[step.where] && <a href={placeMap(step.where)} target="_blank" rel="noopener noreferrer" className={styles.btn}><MapPin size={16} aria-hidden="true" />{t('detail.directions')}</a>}
+            {step.id === 'submit' && <Link href={FEATURES.officeVisits ? '/requests/new' : '/offices'} className={styles.btn}>{t(FEATURES.officeVisits ? 'detail.book' : 'detail.hours')}</Link>}
             <button type="button" className={styles.btn} onClick={() => openNhr(null, t('detail.askPrompt', { step: t(`steps.${step.id}.title`) }))}>
               <MessageCircle size={16} aria-hidden="true" />{t('detail.ask')}
             </button>

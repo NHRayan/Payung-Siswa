@@ -1,6 +1,7 @@
 // Author: Nahid Hasan Rayan (NHR)
 // Cases and appointments. All state changes run inside the private SQL functions from migration 0008,
 // which decide who the actor is and what they may do. This module only shapes requests and responses.
+import { FEATURES } from '@/lib/features'
 import { ApiError } from './errors'
 import { sql } from './sql'
 import type {
@@ -53,9 +54,11 @@ async function run<T>(studentSide: boolean, fn: () => Promise<T>): Promise<T> {
 
 // ---------------------------------------------------------------- student side
 
+/** Bookable types. Office visits (utm_staff) are left out while FEATURES.officeVisits is off. */
 export const listAppointmentTypes = () => sql()`
   select id, destination_role as "destinationRole", office_id as "officeId", title, duration_min as "durationMin"
-  from public.appointment_types where active order by destination_role, title`
+  from public.appointment_types where active and (${FEATURES.officeVisits} or destination_role <> 'utm_staff')
+  order by destination_role, title`
 
 /** Open slots only, with places left. Staff names are never exposed. */
 export const listOpenSlots = (typeId: string) => sql()`
@@ -67,6 +70,10 @@ export const listOpenSlots = (typeId: string) => sql()`
 
 export async function bookAppointment(studentId: string, b: AppointmentBookRequest) {
   return run(true, async () => {
+    if (!FEATURES.officeVisits) {
+      const [t] = await sql()<{ role: string }[]>`select destination_role as role from public.appointment_types where id = ${b.appointmentTypeId}`
+      if (t?.role === 'utm_staff') throw new ApiError('FORBIDDEN', 'Booking UTM International visits through Payung is not available. Check the walk-in hours on the Offices page.')
+    }
     const [r] = await sql()<{ out_appointment_id: string; out_case_id: string; out_public_ref: string; out_status: 'requested'; out_replayed: boolean }[]>`
       select * from private.book_appointment(${studentId}, ${b.appointmentTypeId}, ${b.slotId}, ${b.topic}, ${b.summary ?? null}, ${b.idempotencyKey})`
     return { appointmentId: r!.out_appointment_id, caseId: r!.out_case_id, ref: r!.out_public_ref, status: r!.out_status, replayed: r!.out_replayed }

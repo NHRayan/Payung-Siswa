@@ -1,24 +1,26 @@
 // Author: Nahid Hasan Rayan (NHR)
 'use client'
-// Verification letters: the official route stays the MJIIT Google Form. Payung prepares the
-// answers, opens the form, then tracks the three working days. The passport number is typed into
-// the MJIIT form only; Payung never asks for it or stores it.
+// Verification letters through the student's own faculty. MJIIT: the official MJIIT Google Form;
+// Payung prepares the answers, opens the form, then tracks the three working days. FAI: an email
+// to the FAI undergraduate academic office, prepared with the same details (FAI publishes no
+// processing time, so the check-back date is a suggestion). Payung never asks for the passport number.
 import { Fragment, useState } from 'react'
 import { useTranslations, useLocale } from 'next-intl'
-import { ArrowLeft, ExternalLink, Copy, Check, CircleCheck, Lock, BellPlus } from 'lucide-react'
+import { ArrowLeft, ExternalLink, Copy, Check, CircleCheck, Lock, BellPlus, Mail } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { StatusChip } from '@/components/canopy/Canopy'
 import { useStore } from '@/lib/useStore'
 import { useToday } from '@/lib/useToday'
 import { addCustomReminder } from '@/lib/repo'
-import { SOURCES } from '@/lib/renewal'
 import { addWorkingDays } from '@/lib/campus'
+import { FACULTY_INFO, facultyOf, letterMail } from '@/lib/faculty'
 import { dayLabel } from '@/lib/format'
 import { useOpenCase, newKey, errorKey } from '@/lib/requests'
 import ws from '@/styles/workspace.module.css'
 import s from '@/styles/p3.module.css'
 
 const LETTERS = ['status', 'attendance'] as const
+
 const PURPOSES = ['bank', 'visa', 'scholarship', 'job', 'other'] as const
 const STEPS = ['letter', 'recipient', 'details', 'form'] as const
 
@@ -39,6 +41,8 @@ export function LetterScreen() {
   const [done, setDone] = useState<{ ref: string; ready: string } | null>(null)
   const [key] = useState(newKey)
   const open = useOpenCase()
+  const faculty = facultyOf(profile?.programme)
+  const route = FACULTY_INFO[faculty].letters
 
   const current = STEPS[step]!
   const toggle = (l: string) => setLetters((x) => (x.includes(l) ? x.filter((y) => y !== l) : [...x, l]))
@@ -58,10 +62,10 @@ export function LetterScreen() {
     try { await navigator.clipboard.writeText(value); setCopied(label); setTimeout(() => setCopied(null), 1500) } catch { /* clipboard blocked */ }
   }
   const finish = () => {
-    const ready = addWorkingDays(today, 3)
+    const ready = addWorkingDays(today, faculty === 'MJIIT' ? 3 : 5)
     const body = [
       `${t('fields.letters')}: ${fields[5]![1]}`, `${t('fields.purpose')}: ${fields[6]![1]}`, `${t('fields.org')}: ${org}`, `${t('fields.address')}: ${address}`,
-      '', `Name: ${profile?.displayName ?? ''}`, `Matric: ${profile?.matricNo ?? ''}`, `Programme: ${profile?.programme ?? ''}`, t('submittedNote'),
+      '', `Name: ${profile?.displayName ?? ''}`, `Matric: ${profile?.matricNo ?? ''}`, `Programme: ${profile?.programme ?? ''}`, `Faculty: ${faculty}`, t('submittedNote'),
     ].join('\n')
     open.mutate(
       { type: 'service_request', routeTo: 'utm_staff', category: 'verification_letter', subject: t('subject', { letters: fields[5]![1] }).slice(0, 120), body, idempotencyKey: key },
@@ -157,9 +161,15 @@ export function LetterScreen() {
 
       {current === 'form' && (
         <section className={ws.card}>
-          <a href={SOURCES.letterForm} target="_blank" rel="noopener noreferrer" className={ws.btnPrimary} onClick={() => setOpened(true)}>
-            {t('openForm')}<ExternalLink size={16} aria-hidden="true" />
-          </a>
+          {route.kind === 'form' ? (
+            <a href={route.url} target="_blank" rel="noopener noreferrer" className={ws.btnPrimary} onClick={() => setOpened(true)}>
+              {t('openForm')}<ExternalLink size={16} aria-hidden="true" />
+            </a>
+          ) : (
+            <a href={letterMail(route.email, t('subject', { letters: fields[5]![1] }), fields)} className={ws.btnPrimary} onClick={() => setOpened(true)}>
+              {t('openForm')}<Mail size={16} aria-hidden="true" />
+            </a>
+          )}
           <p className={ws.cardSub}>{t('copyHelp')}</p>
           <ul className={s.links}>
             {fields.filter(([, v]) => v).map(([k, v]) => (

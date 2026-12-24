@@ -11,11 +11,12 @@ import { setDemoClock, useToday } from '@/lib/useToday'
 import { Sheet } from '@/components/Sheet'
 import { useToast } from '@/components/Toast'
 import { useStore } from '@/lib/useStore'
-import { setCatOn, setProfile, PROGRAMME_CODES, STUDY_STAGES, type Profile } from '@/lib/repo'
+import { setCatOn, setProfile, STUDY_STAGES, type Profile } from '@/lib/repo'
 import { buildSchedule, currentPushState, disablePush, enablePush, testPush, type PushState } from '@/lib/push'
 import { SiteCredit } from '@/components/site/SiteCredit'
 import s from '@/styles/settings.module.css'
 import fb from '@/styles/feedback.module.css'
+import { FACULTIES, FACULTY_PROGRAMMES, facultyOf, pushFaculty } from '@/lib/faculty'
 
 const LOCALE_NAMES: Record<string, string> = { en: 'English', ms: 'Bahasa Melayu', 'zh-Hans': '中文', ar: 'العربية' }
 
@@ -88,14 +89,14 @@ function ProfileCard() {
         <span className={s.avatar} aria-hidden="true">{initials}</span>
         <div className={s.profileText}>
           <h2 id="profile-h" className={s.profileName}>{profile.displayName}</h2>
-          <p className={s.muted}><span dir="ltr">{profile.matricNo}</span> · {profile.programme} · {ts(profile.stage)}</p>
+          <p className={s.muted}><span dir="ltr">{profile.matricNo}</span> · {facultyOf(profile.programme)} · {profile.programme} · {ts(profile.stage)}</p>
           {profile.email && <p className={s.muted} dir="ltr">{profile.email}</p>}
         </div>
         {!edit && <button type="button" className={s.iconBtn} onClick={() => { setEdit(profile); setSaved(false) }} aria-label={t('edit')}><Pencil size={16} aria-hidden="true" /></button>}
       </div>
       {saved && !edit && <p className={s.ok} role="status">{t('saved')}</p>}
       {edit && (
-        <form className={s.form} onSubmit={(e) => { e.preventDefault(); if (!valid) return; setProfile({ ...edit, displayName: edit.displayName.trim() }); setEdit(null); setSaved(true) }}>
+        <form className={s.form} onSubmit={(e) => { e.preventDefault(); if (!valid) return; setProfile({ ...edit, displayName: edit.displayName.trim() }); void pushFaculty(edit.programme); setEdit(null); setSaved(true) }}>
           <label className={s.field}><span className={s.label}>{t('name')}</span>
             <input className={s.input} value={edit.displayName} maxLength={60} onChange={(e) => setEdit({ ...edit, displayName: e.target.value })} />
           </label>
@@ -105,7 +106,11 @@ function ProfileCard() {
           <div className={s.two}>
             <label className={s.field}><span className={s.label}>{t('programme')}</span>
               <select className={s.input} value={edit.programme} onChange={(e) => setEdit({ ...edit, programme: e.target.value as Profile['programme'] })}>
-                {PROGRAMME_CODES.map((c) => <option key={c} value={c}>{c} · {tp(c)}</option>)}
+                {FACULTIES.map((f) => (
+                  <optgroup key={f} label={f}>
+                    {FACULTY_PROGRAMMES[f].map((c) => <option key={c} value={c}>{c} · {tp(c)}</option>)}
+                  </optgroup>
+                ))}
               </select>
             </label>
             <label className={s.field}><span className={s.label}>{t('stage')}</span>
